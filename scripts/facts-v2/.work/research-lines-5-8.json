@@ -1,0 +1,2653 @@
+{
+  "春申路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "春申文化广场",
+      "闵行区图书馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "莘城中央公园、莘庄公园距本站超过800米，已剔除；采用站址西南侧文化广场与图书馆。"
+  },
+  "银都路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "银都绿地",
+      "龙盛国际商业广场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "颛桥": {
+    "openedYear": 2003,
+    "landmarks": [
+      "法治主题公园",
+      "剪纸文化公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "颛桥法治主题公园地址",
+        "url": "https://baike.baidu.com/item/颛桥法治主题公园/58416037"
+      },
+      {
+        "type": "地标核验",
+        "title": "颛桥剪纸文化公园位置",
+        "url": "https://m.dianping.com/ugcdetail/269890448?bizType=29&msource=baiduappugc&sceneType=0"
+      }
+    ],
+    "uncertain": "“剪纸公园”为地图常用简称，正式名称为颛桥剪纸文化公园；为遵守名称不得含站名，采用去行政区限定词“剪纸文化公园”。公开攻略称颛桥站2号口步行约200米；法治主题公园位于颛盛路525号，距离建议复核。"
+  },
+  "北桥": {
+    "openedYear": 2003,
+    "landmarks": [
+      "金塔公园",
+      "世博观光农园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "北桥花博园地址与轨交距离",
+        "url": "https://baike.baidu.com/item/北桥花博园/6641707"
+      }
+    ],
+    "uncertain": "北桥花博园位于沪闵公路2759号，资料称5号线北桥站出口往北约80米；因正式名称含站名，landmarks采用其官方别名“世博观光农园”。金塔公园位于金塔新村南侧。花博园现状营业状态建议上线前复核。"
+  },
+  "剑川路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "闵行南部科创公园",
+      "上海交通大学闵行校区"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "东川路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "沧源路商业街",
+      "复旦大学附属上海市第五人民医院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "上海交通大学课题组交通指引",
+        "url": "https://nes.sjtu.edu.cn/contact.htm"
+      },
+      {
+        "type": "地标核验",
+        "title": "上海市第五人民医院地址与交通",
+        "url": "http://www.5thhospital.com/"
+      }
+    ],
+    "uncertain": "删除无法核实正式名称与范围的“樱花林”和距离较远的华东师范大学校区。市五医院公开交通指引多从金平路站步行约10分钟；本站至医院步行距离存在临界可能，未做实地测量。交大校区东门公开指引需步行约15至20分钟，超出800米，未列入。"
+  },
+  "金平路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "银杏公园",
+      "东川路商业街"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "银杏公园古银杏与金平路站位置",
+        "url": "https://m.163.com/dy/article/KG6C8KRB055040N3.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "银杏公园地址与步行距离",
+        "url": "https://baike.baidu.com/item/银杏公园/58307304"
+      }
+    ],
+    "uncertain": "名称与距离复核无误：银杏公园位于东川路与金平路西南角，官方地方媒体称近金平路站1号口，以约300年古银杏为核心，不是误写。东川路商业街为街区商业统称，边界较宽，建议导航复核。"
+  },
+  "华宁路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "上海闵行经济技术开发区",
+      "基督教闵行福音堂"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "文井路": {
+    "openedYear": 2003,
+    "landmarks": [
+      "上海闵行经济技术开发区",
+      "水生园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "水生园地址",
+        "url": "https://mjt.dushiquan.net/shanghai/station_518/zb/4.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "昆阳路小学官方地址",
+        "url": "https://www.mhedu.sh.cn/school/450.htm"
+      }
+    ],
+    "uncertain": "昆阳路小学位于天星路258号、邻近闵行开发区站，不应作为文井路站地标，已替换为东川路3366号水生园；水生园入口步行距离按站址估算，建议复核。"
+  },
+  "闵行开发区": {
+    "openedYear": 2003,
+    "landmarks": [
+      "水生园",
+      "闵行生态公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "江川路": {
+    "openedYear": 2018,
+    "landmarks": [
+      "闵行公园",
+      "红园",
+      "龙音寺"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://new.qq.com/rain/a/20221120A00TUO00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "西渡": {
+    "openedYear": 2018,
+    "landmarks": [
+      "临江园",
+      "沪杭公路滨江带"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "萧塘": {
+    "openedYear": 2018,
+    "landmarks": [
+      "肖塘小学",
+      "肖塘农贸市场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "官方游记称萧塘公园步行约1.1公里，超出800米，未采用；改列学校与农贸市场。"
+  },
+  "奉浦大道": {
+    "openedYear": 2018,
+    "landmarks": [
+      "奉浦街道社区文化中心",
+      "东方美谷"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "二严寺官方口径步行约1.1公里，超出800米，未采用。"
+  },
+  "环城东路": {
+    "openedYear": 2018,
+    "landmarks": [
+      "奉贤区教育学院",
+      "五象城"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "古华园旧攻略称步行约2.2公里，未采用；奉浦四季生态园距离口径不一致，也未采用。"
+  },
+  "望园路": {
+    "openedYear": 2018,
+    "landmarks": [
+      "九棵树未来艺术中心",
+      "奉贤区图书馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "言子书院距离接近或超过800米，未采用；九棵树与图书馆按站址地址估算。"
+  },
+  "金海湖": {
+    "openedYear": 2018,
+    "landmarks": [
+      "上海之鱼",
+      "奉贤区博物馆",
+      "年丰公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "奉贤新城": {
+    "openedYear": 2018,
+    "landmarks": [
+      "百联南桥购物中心",
+      "龙湖上海奉贤天街"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通5号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通5号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.sohu.com/a/1106710517_170285"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "东方体育中心": {
+    "openedYear": 2011,
+    "landmarks": [
+      "前滩休闲公园",
+      "前滩太古里"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.douyin.com/share/note/7491464810354314506"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "前滩各公园入口距离随出入口变化，按最近滨江入口估算。"
+  },
+  "灵岩南路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "森宏购物广场",
+      "崇福道院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.douyin.com/share/note/7491464810354314506"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "上南路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "三林老街",
+      "东明公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.douyin.com/share/note/7491464810354314506"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "三林公园已更名为东明公园，采用新名称；两处地标均按街区地址估算。"
+  },
+  "华夏西路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "东明公园",
+      "三林老街"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.douyin.com/share/note/7491464810354314506"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "三林公园已更名为东明公园；旧名单中的三林庙距离较远，未采用。"
+  },
+  "高青路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "宝丰生活广场",
+      "高青社区月季园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.douyin.com/share/note/7491464810354314506"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "高青路站周边商户与宝丰生活广场位置",
+        "url": "https://m.map.360.cn/site/detail/83630f5428bc4c81"
+      },
+      {
+        "type": "地标核验",
+        "title": "高青路月季园公开攻略",
+        "url": "https://mbd.baidu.com/newspage/data/dtlandingsuper?from=2001k&nid=dt_4870871747805428586"
+      }
+    ],
+    "uncertain": "原“晋公馆”实际位于静安区陕西北路，属明显错站，已剔除；森宏购物广场距本站超过800米，也已剔除。“高青社区月季园”为街区花园常用名，正式边界与入口待地图复核。"
+  },
+  "东明路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "三林城市商业广场",
+      "三林塘港滨水步道"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "三林城市商业广场地址",
+        "url": "https://m.map.360.cn/site/detail/7acb8488df7fbab4"
+      },
+      {
+        "type": "地标核验",
+        "title": "三林塘港与老街格局",
+        "url": "https://baike.baidu.com/item/三林塘/62643853"
+      }
+    ],
+    "uncertain": "移除弱占位“东林街社区生活服务中心”，改列永泰路三林城市商业广场；滨水步道为三林塘港沿线公共空间，具体入口与步行距离建议地图导航复核。"
+  },
+  "高科西路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "临沂二村小学",
+      "上海第九人民医院浦东分院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "临沂新村": {
+    "openedYear": 2007,
+    "landmarks": [
+      "临沂二村小学",
+      "浦三路小学"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "上海儿童医学中心": {
+    "openedYear": 2007,
+    "landmarks": [
+      "东方城市花园",
+      "塘桥公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "地标刻意避开与站名相同的医院本体；塘桥公园按西南入口估算，建议步行复核。"
+  },
+  "浦电路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "竹园绿地",
+      "豆香园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "源深体育中心": {
+    "openedYear": 2007,
+    "landmarks": [
+      "浦东体育公园",
+      "豆香园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "民生路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "泾西绿地",
+      "联洋广场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "联洋广场地址",
+        "url": "https://m.map.360.cn/site/detail/84926c67b4867412"
+      },
+      {
+        "type": "地标核验",
+        "title": "民生路站周边生活配套",
+        "url": "https://m.city8.com/sh/beauty/8dbrox7953rxb62457_address"
+      }
+    ],
+    "uncertain": "以联洋广场替换辨识度较低的“馨园”；联洋广场位于芳甸路226号，按街区地址估算步行范围，建议上线前导航复核。"
+  },
+  "北洋泾路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "李氏民宅",
+      "LCM置汇旭辉广场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "德平路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "名人苑",
+      "泾东公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "云山路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "金杨花园",
+      "金杨科普公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "金桥路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "金桥公园",
+      "金杨新村"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "博兴路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "金桥公园",
+      "长岛路健康理念公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "金桥公园地址",
+        "url": "https://mjt.dushiquan.net/shanghai/station_540/zb/4.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "长岛路健康理念公园地址",
+        "url": "https://mjt.dushiquan.net/shanghai/station_540/zb/4.html"
+      }
+    ],
+    "uncertain": "移除柳博小区、邮电金桥新村两处住宅占位，改列金桥公园与长岛路健康理念公园；两园入口的步行距离按站址与地址估算，未实地测量。"
+  },
+  "五莲路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "文峰广场",
+      "上海开元骨科医院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "五莲路站与文峰千家惠空中走廊",
+        "url": "https://zh.wikipedia.org/zh-cn/五莲路站"
+      },
+      {
+        "type": "地标核验",
+        "title": "五莲路站周边医疗配套",
+        "url": "https://msale.58.com/sh/fednr/604304/gonglue?is_title_transparent=1"
+      }
+    ],
+    "uncertain": "浦兴文化公园位于东陆路705号，周边房源测算约875米且步行可能更远，已剔除；文峰广场为站体上盖商业，开元骨科医院按周边配套地址估算。"
+  },
+  "巨峰路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "浦兴文化公园",
+      "家乐福超市"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "浦兴文化公园地址",
+        "url": "https://m.map.360.cn/site/detail/3f0029c9e92e93e2"
+      },
+      {
+        "type": "地标核验",
+        "title": "巨峰路站周边商业与公园配套",
+        "url": "https://msale.58.com/sh/fednr/2361915/gonglue?is_title_transparent=1"
+      }
+    ],
+    "uncertain": "文峰千家惠距巨峰路站约1公里以上，已替换为巨峰路239号家乐福超市；为避免landmark名称含站名，未写门店全称。浦兴文化公园位于东陆路705号，按最近入口估算，建议步行导航复核。"
+  },
+  "东靖路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "高行绿地公园",
+      "万嘉商业广场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "五洲大道": {
+    "openedYear": 2007,
+    "landmarks": [
+      "乐活公园",
+      "森兰体育公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "洲海路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "森兰体育公园",
+      "森兰商业中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=5320501&lemmaTitle=灵岩南路站&nodeId=954bc47ea114fb8666d5a022"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "外高桥保税区南": {
+    "openedYear": 2007,
+    "landmarks": [
+      "外高桥保税区物流园区",
+      "外高桥港区"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://mjt.dushiquan.net/shanghai/station_534/zb/4.html"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "航津路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "外高桥保税区",
+      "富特五村"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://mjt.dushiquan.net/shanghai/station_534/zb/4.html"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "外高桥保税区北": {
+    "openedYear": 2007,
+    "landmarks": [
+      "外高桥保税区二号门",
+      "高桥港"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://mjt.dushiquan.net/shanghai/station_534/zb/4.html"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "港城路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "港城公园",
+      "外高桥港区"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通6号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通6号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://mjt.dushiquan.net/shanghai/station_534/zb/4.html"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "花木路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "世纪公园",
+      "上海新国际博览中心",
+      "龙美术馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "芳华路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "培花公园",
+      "花木街道社区文化中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "锦绣路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "三元宫坤道院",
+      "浦东城市规划和公共艺术中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "杨高南路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "由由公园",
+      "由由新村"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "云台路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "上海长途客运东站",
+      "浦南幼儿园云台部"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "耀华路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "世博源",
+      "上海世博展览馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "上海世博展览馆交通指南",
+        "url": "https://www.sohu.com/a/213274428_100089351"
+      },
+      {
+        "type": "地标核验",
+        "title": "世博源与耀华路站距离",
+        "url": "https://mbd.baidu.com/newspage/data/dtlandingsuper?from=2001k&nid=dt_4094969825321216005"
+      }
+    ],
+    "uncertain": "原两处住宅占位已替换。世博源距耀华路站直线约317米；世博展览馆公开交通口径为4号口步行约10分钟，接近800米边界，建议上线前用高德/百度步行导航复核。"
+  },
+  "长清路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "济阳公园",
+      "长青公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "后滩": {
+    "openedYear": 2010,
+    "landmarks": [
+      "上海世博文化公园",
+      "久事国际马术中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "龙华中路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "龙华寺",
+      "龙华烈士陵园",
+      "徐汇滨江绿地"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "肇嘉浜路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "徐家汇公园",
+      "上海市第八人民医院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "昌平路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "蝴蝶湾",
+      "上海军史陈列馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "长寿路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "长寿公园",
+      "玉佛禅寺"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "岚皋路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "管弄公园",
+      "管弄新村"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "新村路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "甘泉公园",
+      "元代水闸遗址博物馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "大华三路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "陶行知纪念馆",
+      "大华行知公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "行知路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "行知公园",
+      "陶行知纪念馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "大场镇": {
+    "openedYear": 2009,
+    "landmarks": [
+      "宝华寺",
+      "沪太路老镇街区"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://m.toutiao.com/article/7688167132688990759/"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "场中路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "大场体育中心",
+      "宝山区大场医院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "宝山区大场医院现址",
+        "url": "https://baike.baidu.com/item/上海市宝山区大场医院"
+      },
+      {
+        "type": "地标核验",
+        "title": "场中路站周边医疗配套",
+        "url": "https://baike.baidu.com/item/洛场路300弄/23024010"
+      }
+    ],
+    "uncertain": "场中村体育活动中心改为更有辨识度的宝山区大场医院；医院现址为环镇北路1058号，旧地址少年村路1号已停用，未沿用。医院与大场体育中心的最近入口步行距离建议复核。"
+  },
+  "上大路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "朗香公园",
+      "锦秋花园运动场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "南陈路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "上海大学",
+      "经纬汇"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "南陈路站与高校、社区商业关系",
+        "url": "https://m.58.com/sh/zufang/4230332175703047x.shtml"
+      },
+      {
+        "type": "地标核验",
+        "title": "上海大学站与南陈路站区位",
+        "url": "http://expo2010.sina.com.cn/news/roll/p/20091125/09434288.shtml?from=wap"
+      }
+    ],
+    "uncertain": "移除锦秋花园与小区运动场，改列上海大学宝山校区和经纬汇；两处地标真实存在，最近入口步行距离按站址估算，建议复核。"
+  },
+  "上海大学": {
+    "openedYear": 2009,
+    "landmarks": [
+      "弘基广场",
+      "锦秋公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "上海大学站出入口与周边商业",
+        "url": "http://expo2010.sina.com.cn/news/roll/p/20091125/09434288.shtml?from=wap"
+      },
+      {
+        "type": "地标核验",
+        "title": "祁连一村周边弘基文化广场与锦秋公园",
+        "url": "https://baike.baidu.com/item/祁连一村"
+      }
+    ],
+    "uncertain": "为遵守地标名称不得含站名，未列上海大学本体；改列弘基广场与锦秋公园。两处地标位于锦秋路、祁连山路方向，具体入口步行距离建议复核。"
+  },
+  "祁华路": {
+    "openedYear": 2014,
+    "landmarks": [
+      "祁连公园",
+      "祁连公园市民球场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "顾村公园": {
+    "openedYear": 2010,
+    "landmarks": [
+      "菊盛公园",
+      "宝山国际民间艺术博览馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "刘行": {
+    "openedYear": 2010,
+    "landmarks": [
+      "龙现代艺术馆",
+      "菊泉故里",
+      "菊盛公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "潘广路": {
+    "openedYear": 2011,
+    "landmarks": [
+      "潘泾生态公园",
+      "龙湖北城天街"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "潘泾生态公园为规划/媒体常用名，正式公园边界与入口需现场复核；龙湖北城天街为既有商业项目。"
+  },
+  "罗南新村": {
+    "openedYear": 2010,
+    "landmarks": [
+      "美兰湖中央公园",
+      "罗溪公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "美兰湖": {
+    "openedYear": 2010,
+    "landmarks": [
+      "诺贝尔科技公园",
+      "罗芬路北欧建筑群"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通7号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通7号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://baike.baidu.com/starmap/view?lemmaId=2571047&nodeId=4ca32cfec9ce7a053540f623"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "为遵守地标名称不得含站名，景区本体未列入；采用科技公园与罗芬路建筑群。"
+  },
+  "沈杜公路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "浦江郊野公园",
+      "奇迹花园区"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://view.inews.qq.com/wxn/20260329A02ZJQ00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "浦江郊野公园与沈杜公路站步行距离",
+        "url": "https://feng.ifeng.com/c/7hbWv6SrBlf"
+      },
+      {
+        "type": "地标核验",
+        "title": "沈杜公路站西侧为浦江郊野公园",
+        "url": "https://m.baike.com/wikiid/9217975823614796446"
+      }
+    ],
+    "uncertain": "原“活力森林区”缺少清晰入口且“滨浦新苑二村”为住宅占位，已替换。公开攻略称沈杜公路站至郊野公园1号门、2号门步行10分钟左右；奇迹花园区为公园内独立片区，需注意预约规则。"
+  },
+  "联航路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "浦锦绿地",
+      "滨浦新苑"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://view.inews.qq.com/wxn/20260329A02ZJQ00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "江月路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "花好月元公园",
+      "浦江城市生活广场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://view.inews.qq.com/wxn/20260329A02ZJQ00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "浦江镇": {
+    "openedYear": 2009,
+    "landmarks": [
+      "陈行公园",
+      "浦江欢乐颂"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://view.inews.qq.com/wxn/20260329A02ZJQ00"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "陈行公园地址与浦江镇站步行指引",
+        "url": "https://www.cnr.cn/shanghai/tt/20180401/t20180401_524183664.shtml"
+      },
+      {
+        "type": "地标核验",
+        "title": "陈行公园周边欢乐颂",
+        "url": "https://m.dianping.com/ugcdetail/237864721?bizType=29&msource=baiduappugc&sceneType=0"
+      }
+    ],
+    "uncertain": "社区卫生服务中心属弱服务型占位，已替换为站对面商业项目浦江欢乐颂；陈行公园公开指引为步行约10分钟，欢乐颂入口距离建议复核。"
+  },
+  "芦恒路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "中欧街",
+      "浦发三林印象汇"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://jt.dushiquan.net/shanghai/station_585/zb/4.html"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "芦恒路站与中欧街、乐坊芦恒生活广场",
+        "url": "https://baike.baidu.com/item/芦恒路站/2567045"
+      },
+      {
+        "type": "地标核验",
+        "title": "浦发三林印象汇距芦恒路站",
+        "url": "http://m.ctrip.com/hotel/hoteldetail/2307389.html"
+      }
+    ],
+    "uncertain": "原“浦江村”为模糊村名，已替换为浦发三林印象汇；酒店页面标注该商业距芦恒路站约266米。梦花源公开交通需换乘公交且约2.4至3公里，超出800米，未采用。"
+  },
+  "凌兆新村": {
+    "openedYear": 2009,
+    "landmarks": [
+      "中房金谊广场",
+      "三林体育中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标",
+        "title": "站点周边POI与街区资料",
+        "url": "https://jt.dushiquan.net/shanghai/station_585/zb/4.html"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "凌兆新村周边商业与体育配套",
+        "url": "https://baike.baidu.com/item/凌兆新村（三林路711弄）/23028792"
+      },
+      {
+        "type": "地标核验",
+        "title": "凌兆新村站周边体育公园",
+        "url": "https://m.sohu.com/a/964717026_121789241/"
+      }
+    ],
+    "uncertain": "移除社区文化活动中心与小学，改列中房金谊广场、三林体育中心；公开资料对体育中心距离有约1.2公里口径，可能超过800米，未实测，建议上线前重点复核，若超界则再替换。"
+  },
+  "杨思": {
+    "openedYear": 2009,
+    "landmarks": [
+      "上南公园",
+      "恒大纱厂旧址"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "杨思站周边上南公园与恒大纱厂旧址",
+        "url": "https://mjt.dushiquan.net/shanghai/station_589/zb/4.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "上南公园地址",
+        "url": "https://map.baidu.com/place/shanghai_2183_14885/7/5"
+      }
+    ],
+    "uncertain": "原“长青园”易与公墓名称混淆，且德州路社区商业街辨识度不足，已替换。上南公园位于德州路198号，恒大纱厂旧址位于灵岩南路181号；旧址现存保护状态与步行入口建议复核。"
+  },
+  "成山路": {
+    "openedYear": 2009,
+    "landmarks": [
+      "上南公园",
+      "蔓趣公园",
+      "德州休闲绿地"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "中华艺术宫": {
+    "openedYear": 2012,
+    "landmarks": [
+      "世博公园",
+      "亩中山水园",
+      "白莲泾旅游码头"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "陆家浜路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "丽园公园",
+      "上海实验小学"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "老西门": {
+    "openedYear": 2007,
+    "landmarks": [
+      "上海文庙",
+      "法藏讲寺",
+      "小桃园清真寺"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "大世界": {
+    "openedYear": 2007,
+    "landmarks": [
+      "淮海公园",
+      "延中广场绿地",
+      "大境阁"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "曲阜路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "四行仓库抗战纪念馆",
+      "OCAT上海馆",
+      "苏河湾中央公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "中兴路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "中兴公园",
+      "交通公园",
+      "湖州会馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "西藏北路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "蝴蝶湾公园",
+      "上海市第六十中学"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "曲阳路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "曲阳公园",
+      "曲阳社区文化中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "四平路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "和平公园",
+      "同济大学"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "区界为任务书允许的交界写法；同济大学地标不附含站名的校区后缀。"
+  },
+  "鞍山新村": {
+    "openedYear": 2007,
+    "landmarks": [
+      "杨浦公园",
+      "上海市鞍山初级中学"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "江浦路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "松鹤公园",
+      "新华医院"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "黄兴路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "杨浦公园",
+      "双阳路社区商业带"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  },
+  "延吉中路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "内江公园",
+      "延春公园"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "延吉中路站东邻延春公园",
+        "url": "https://baike.baidu.com/item/延吉中路站/0"
+      },
+      {
+        "type": "地标核验",
+        "title": "延春公园地址",
+        "url": "https://m.map.360.cn/site/detail/d5306c4d5e41ed3a"
+      }
+    ],
+    "uncertain": "延吉幼儿园安波部为弱教育占位，已替换为营口路20号延春公园；内江公园位于控江路261号，按最近入口估算，建议步行复核。"
+  },
+  "黄兴公园": {
+    "openedYear": 2007,
+    "landmarks": [
+      "鸿美术馆",
+      "东方蓝海国际广场"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "鸿美术馆地址",
+        "url": "http://map.baidu.com/place/shanghai_1839_11130/14/27"
+      },
+      {
+        "type": "地标核验",
+        "title": "东方蓝海国际广场与鸿美术馆距离",
+        "url": "https://gs.ctrip.com/html5/you/sight/shanghai2/3794246.html"
+      }
+    ],
+    "uncertain": "翔殷路小学为弱教育占位，已替换为东方蓝海国际广场；合生汇直线约858米，可能超过步行800米，未采用。美术馆位于黄兴路1818号，商场在其近旁，建议复核入口。"
+  },
+  "翔殷路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "中原城市广场",
+      "凯迪·新都汇"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "长海路街道社区文化中心闭馆公告",
+        "url": "http://www.shyp.gov.cn/shypq/ggfw-bmgg/20260302/500775.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "中原城市广场地址",
+        "url": "https://map.360.cn/site/detail/82e5cc9bf33c6797"
+      },
+      {
+        "type": "地标核验",
+        "title": "凯迪·新都汇地址",
+        "url": "http://map.baidu.com/place/shanghai_1839_14924/4/2_2"
+      }
+    ],
+    "uncertain": "长海路街道社区文化活动中心（翔殷路505弄3号）官方公告明确升级改造暂停对外开放，已移除；翔殷幼稚园亦移除。中原城市广场位于国和路701号，凯迪·新都汇位于翔殷路1088号，后者步行距离接近边界，建议上线前复核。"
+  },
+  "嫩江路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "民星公园",
+      "中国武术博物馆"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      },
+      {
+        "type": "地标核验",
+        "title": "中国武术博物馆地址与嫩江路站交通",
+        "url": "https://baike.baidu.com/item/中国武术博物馆"
+      },
+      {
+        "type": "地标核验",
+        "title": "民星公园地址",
+        "url": "https://baike.baidu.com/item/上海地铁嫩江路站/19251722"
+      }
+    ],
+    "uncertain": "民星路小学为弱教育占位，已替换为中国武术博物馆。博物馆位于上海体育大学长海路399号综合馆内，官方交通标注嫩江路站3号口；入馆需遵守校园开放与周一闭馆安排，步行距离建议复核。"
+  },
+  "市光路": {
+    "openedYear": 2007,
+    "landmarks": [
+      "工农公园",
+      "市光文化分中心"
+    ],
+    "sources": [
+      {
+        "type": "站史/年份",
+        "title": "上海轨道交通8号线（车站列表）",
+        "url": "https://zh.wikipedia.org/wiki/上海轨道交通8号线"
+      },
+      {
+        "type": "地标/街区",
+        "title": "地图及政府/街区资料",
+        "url": "https://ditu.so.com/?pid=2327973950240c1d&src=seo"
+      },
+      {
+        "type": "地标补充",
+        "title": "上海地铁沿线景点名单（只作线索，距离另核）",
+        "url": "https://www.maigoo.com/zhishi/222024.html"
+      }
+    ],
+    "uncertain": "开通年份已由线路车站表确认；地标存在性已交叉核验。800米步行范围按manifest站址与POI地址估算，未进行实地测量，建议上线前用高德/百度步行导航复核。"
+  }
+}

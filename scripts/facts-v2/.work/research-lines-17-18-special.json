@@ -1,0 +1,366 @@
+{
+  "国家会展中心(17号线)": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://3g.163.com/news/article/JJ2AEGQ00514KKJO.html",
+      "https://baike.baidu.com/item/%E5%9B%BD%E5%AE%B6%E4%BC%9A%E5%B1%95%E4%B8%AD%E5%BF%83%E7%AB%99/64925072",
+      "https://auto2023.autoshanghai.org/news/644880def25b953ffcf7a99f.html"
+    ],
+    "uncertain": "仅保留国家会展中心(上海)：上海地铁官方车展指引记17号线2号口步行约15分钟到西入口。原“诸光路通道”属于通行设施而非独立地标，已移除；未找到第二个可核实且不含站名的800米步行地标。"
+  },
+  "蟠龙路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://zh.wikipedia.org/wiki/%E8%9F%A0%E9%BE%99%E8%B7%AF%E7%AB%99",
+      "https://baike.quark.cn/baike?id=3968e562b2e24ae699e67e0959040e2a"
+    ],
+    "uncertain": "蟠龙天地与蟠龙庵位于站区附近；未逐出入口实测步行距离。"
+  },
+  "徐盈路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://m.sohu.com/a/1007570390_121256727/",
+      "https://m.163.com/dy/article/JLST4KM705564414.html"
+    ],
+    "uncertain": "天空万科广场为站区上盖商业，万科天空之城为同一TOD社区的不同业态名称。"
+  },
+  "徐泾北城": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://bkso.baidu.com/item/%E5%BE%90%E6%B3%BE%E5%8C%97%E5%9F%8E%E7%AB%99/21883830",
+      "https://m.thepaper.cn/newsDetail_forward_29593990",
+      "https://baike.baidu.com/item/%E5%BE%90%E6%B3%BE%E5%8C%97%E5%9F%8E%E9%A6%A8%E6%B5%A0%E8%8A%B1%E5%9B%AD/23024815"
+    ],
+    "uncertain": "银杏园(尚茂公园)在乐高路尚茂路一带，周边小区资料记距公园约155—257米，但未逐出入口实测；原“北城广场”为模糊商业占位符，已移除，暂仅保留公园一项。"
+  },
+  "嘉松中路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://www.gzw.sh.gov.cn/shgzw_zxzx_gqdt/20241231/9edaf159dc7d47e882a25f5489226d03.html",
+      "https://m.jiemian.com/article/12186084.html"
+    ],
+    "uncertain": "绿洲智谷·花园里位于站点南北两侧，1号口连通口开放时间以现场为准。"
+  },
+  "赵巷": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://jt.dushiquan.net/shanghai/station_797/zb/16.html",
+      "https://gs.ctrip.com/html5/you/article/detail/57067683.html",
+      "https://baike.baidu.com/item/%E5%B7%B7%E4%BD%B3%E5%8D%8E%E8%8B%91%EF%BC%88%E4%BA%8C%E6%9C%9F%EF%BC%89/23032484",
+      "https://m.map.360.cn/site/detail/d3bcd56c5cb0a7ae"
+    ],
+    "uncertain": "以赵巷公园替换住宅小区合生御廷后，发现“赵巷公园”含站名，已移除。公园位于巷业路，周边小区资料称距公园约500米；现仅保留朋联国际购物中心(赵重店)，未逐出入口测距。"
+  },
+  "汇金路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://m.baike.so.com/doc/26571257-28109700.html",
+      "https://m.163.com/dy/article_cambrian/JTB5A0JC053494QU.html",
+      "https://m.weibo.cn/detail/5216511184864743"
+    ],
+    "uncertain": "上海地铁官方微博记4号口步行约12分钟到上海中华印刷博物馆，处于800米量级但未取得精确米数；原毓秀学校为普通学校，已替换。崧泽遗址博物馆仍需公交换乘。"
+  },
+  "青浦新城": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://www.thepaper.cn/newsDetail_forward_4983738",
+      "https://www.shqp.gov.cn/shqp/ggfw/bmts/20250207/1234191.html"
+    ],
+    "uncertain": "青浦博物馆官方交通指南记为步行约1.6公里，夏阳湖更远，故未纳入landmarks。"
+  },
+  "漕盈路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://urlou.com/mobile/show.php?itemid=2208",
+      "http://001zf.com/listing/item-21984.html",
+      "https://www.shanghai.gov.cn/nw17239/20260309/00ce63b82cda433ba8fcfd86ae47238a.html"
+    ],
+    "uncertain": "长岛公园以上达河为基底，官方指南明确记“距离漕盈路地铁较近，漫步可至”，但未给精确米数；原清河湾中学为普通学校，已替换。"
+  },
+  "淀山湖大道": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://zhidao.baidu.com/question/597308010885946005.html",
+      "https://www.sohu.com/a/431247342_353578/",
+      "https://mfang.58.com/song/loupan/59000491/",
+      "https://bkso.baidu.com/item/%E6%B7%80%E5%B1%B1%E6%B9%96%E5%A4%A7%E9%81%93/22212858"
+    ],
+    "uncertain": "青浦万达茂为站区上盖商业；东渡悦来城地址淀山湖大道866号，房源资料记步行约238米到站。原青浦吾悦广场不同来源距离口径差异大，已替换；淀山湖本体不纳入步行地标。"
+  },
+  "朱家角": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://baike.baidu.com/item/%E6%9C%B1%E5%AE%B6%E8%A7%92%E7%AB%99",
+      "https://view.inews.qq.com/wxn/20260307A04GA200",
+      "https://m.thepaper.cn/newsDetail_forward_32942314",
+      "https://www.zhujiajiao.com/cn/boad/"
+    ],
+    "uncertain": "2026年官方报道确认1号口旁景区直通船码头，船程1.6公里，故将模糊的“1号口游船码头”改为“景区直通船码头”；运营以现场为准。古镇核心放生桥仍非800米步行地标，地铁万科广场未逐口测距。"
+  },
+  "东方绿舟": {
+    "sources": [
+      "http://service.shmetro.com/yygg/1572.htm",
+      "https://baike.baidu.com/item/%E4%B8%9C%E6%96%B9%E7%BB%BF%E8%88%9F%E7%AB%99",
+      "https://new.qq.com/rain/a/20240723A05RLL00",
+      "https://www.thepaper.cn/newsDetail_forward_27062224",
+      "https://web.shobserver.com/sgh/detail?id=797354"
+    ],
+    "uncertain": "因landmarks不得含站名，不能直接列同名景区。原公交站已移除；淀山湖滨湖绿地缺少从本站出入口出发的官方精确步行米数，可能受出入口与园内路径影响，暂保留为唯一待核项，不确认其满足800米。"
+  },
+  "西岑": {
+    "sources": [
+      "http://service.shmetro.com/yygg/4679.htm",
+      "https://www.shqp.gov.cn/shqp/qpzdjcbs/szgx/20250227/1271844.html",
+      "https://baike.baidu.com/item/%E4%B8%8A%E6%B5%B7%E5%B8%82%E8%BD%A8%E9%81%93%E4%BA%A4%E9%80%9A17%E5%8F%B7%E7%BA%BF%E8%A5%BF%E5%BB%B6%E4%BC%B8/69492328"
+    ],
+    "uncertain": "官方采访明确1号口过街天桥穿过沿河公园，步行约200米到研发中心F区西3门；园区是否接待访客以管理方为准。原“科创中心沿河公园”缺少正式名称与边界，已移除，暂仅保留研发中心。"
+  },
+  "康文路": {
+    "sources": [
+      "https://www.shanghai.gov.cn/nw17239/20260112/8a7a57212c78409192cfb3ccefb8b9c7.html",
+      "https://m.thepaper.cn/newsDetail_forward_32253109",
+      "https://m.focus.cn/a/1088662171_124720",
+      "https://view.inews.qq.com/wxn/20260602A04QB000"
+    ],
+    "uncertain": "上海宝山官方攻略确认庙行体育中心与青甲橄榄球场均在康文路站南侧，但未给精确米数；原普通学校已移除，两项均需现场导引核验800米范围。"
+  },
+  "爱辉路": {
+    "sources": [
+      "https://www.shanghai.gov.cn/nw17239/20260112/8a7a57212c78409192cfb3ccefb8b9c7.html",
+      "https://ditu.so.com/?pid=a7a7751ed8a68664&src=seo",
+      "https://www.bilibili.com/video/BV1tzvSBkEZw"
+    ],
+    "uncertain": "求真中学虽与2号口站房结合，但属普通学校，已从landmarks移除。泗塘公园、无名英雄墓遗址以地图地址核验，未逐一实测出入口距离。"
+  },
+  "长江西路": {
+    "sources": [
+      "https://www.shanghai.gov.cn/nw17239/20260112/8a7a57212c78409192cfb3ccefb8b9c7.html",
+      "https://ditu.so.com/?pid=9f01cae81cda6e09&src=seo",
+      "https://www.bilibili.com/video/BV1tzvSBkEZUx"
+    ],
+    "uncertain": "后工业生态景观公园地址为长江西路101号，泗塘篮球公园地址为共江路152号；步行距离未取得官方数值。"
+  },
+  "通南路": {
+    "sources": [
+      "https://www.shanghai.gov.cn/nw17239/20260112/8a7a57212c78409192cfb3ccefb8b9c7.html",
+      "https://baike.baidu.com/item/%E9%94%A6%E9%80%9A%E8%8B%91/14126334",
+      "https://www.bilibili.com/video/BV1G7BzBZEUx",
+      "https://shangban.58.com/nj/xiezilou/loupan-l1727576536695042.shtml",
+      "https://www.xyzfang.com/node/2155"
+    ],
+    "uncertain": "以939红街坊、祥腾生活广场替换住宅与普通小学。祥腾生活广场地址淞发路901弄，周边资料列为通南路站一街之隔商业；未取得官方精确步行米数。"
+  },
+  "殷高路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://mjt.dushiquan.net/shanghai/station_803/zb/4.html",
+      "https://ditu.so.com/?pid=b471db697bb71e03&src=seo"
+    ],
+    "uncertain": "高境庙实际靠近3号线殷高西路站，未纳入；彩虹湾公园部分资料称约1公里，未纳入。保留第三中学与高境镇第六幼儿园；后者位于殷高路21弄，靠近本站，但未逐出入口测距。"
+  },
+  "上海财经大学": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://baike.baidu.com/starmap/view?lemmaId=13009149&lemmaTitle=%E6%B1%9F%E6%B5%A6%E5%85%AC%E5%9B%AD%E7%AB%99&nodeId=7a442b4092cb09c8e0b3fb2e",
+      "https://www.shyp.gov.cn/shypq/ggfw-bmgg/20220104/400267.html"
+    ],
+    "uncertain": "老校门与校训为车站设计元素；为避免普通学校占位并遵守landmarks不得含站名，移除政立路小学，未将上海财经大学校园全称重复列入，暂仅保留老校门。"
+  },
+  "复旦大学": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://www.shyp.gov.cn/shypq/ggfw-bmgg/20220104/400267.html",
+      "https://m.baike.com/wikiid/3313936123677970774"
+    ],
+    "uncertain": "1号口直通校园有杨浦区政府资料佐证；相辉堂、校史馆均在邯郸校区内，校外访客入校以学校规定为准。"
+  },
+  "抚顺路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://bkso.baidu.com/item/%E6%8A%9A%E9%A1%BA%E8%B7%AF/24147734",
+      "https://baike.baidu.com/item/%E6%81%92%E8%81%94%E6%96%B0%E5%A4%A9%E5%9C%B0%E8%8A%B1%E5%9B%AD%E4%BA%8C%E6%9C%9F/15613745",
+      "https://ditu.so.com/?pid=8391f56a2c2a4ca5",
+      "https://you.ctrip.com/sight/shanghai2/111410.html"
+    ],
+    "uncertain": "以法善庵替换铁岭中学与住宅小区。法善庵地址政本路338号，地图资料记靠近抚顺路站；松鹤公园地址抚顺路240号，均未逐出入口实测。"
+  },
+  "平凉路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://baike.baidu.com/starmap/view?lemmaId=13009149&lemmaTitle=%E6%B1%9F%E6%B5%A6%E5%85%AC%E5%9B%AD%E7%AB%99&nodeId=7a442b4092cb09c8e0b3fb2e",
+      "https://ditu.so.com/?pid=3e1d316de5948ab3&src=seo",
+      "https://m.sohu.com/a/991040280_122475911/"
+    ],
+    "uncertain": "以杨浦区中心医院平凉分院替换普通中学。周边资料称步行约10分钟，但未取得医院官方测距；惠民公园地址惠民路724号，未逐口核验。"
+  },
+  "丹阳路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://wuu.wikipedia.org/wiki/%E4%B8%B9%E9%98%B3%E8%B7%AF%E7%AB%99",
+      "https://www.shyp.gov.cn/shypq/ggfw-bmgg/20220104/400267.html"
+    ],
+    "uncertain": "展示馆与自来水科技馆位于杨浦滨江，靠近2、3号口；未取得逐一精确步行米数。"
+  },
+  "迎春路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://bkso.baidu.com/item/%E8%BF%8E%E6%98%A5%E8%B7%AF%E7%AB%99/24559191",
+      "https://news.qq.com/rain/a/20211229A09OTF00"
+    ],
+    "uncertain": "世纪公园距站超过800米，未纳入；图书馆东馆、浦东展览馆为站区周边文化设施。"
+  },
+  "芳芯路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://jt.dushiquan.net/shanghai/station_810/zb/4.html",
+      "https://ditu.so.com/?pid=e9076afed8180355&src=seo",
+      "https://map.360.cn/site/detail/959f7f299ca63bc5"
+    ],
+    "uncertain": "北蔡健康主题公园地址北中路571号，以地图地址核验；芳芯路站至公园的实际步行路线未逐口实测。培花公园同为站区公园，未取得官方精确米数。"
+  },
+  "北中路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3541.htm",
+      "https://baike.baidu.com/starmap/view?lemmaId=13009149&lemmaTitle=%E6%B1%9F%E6%B5%A6%E5%85%AC%E5%9B%AD%E7%AB%99&nodeId=7a442b4092cb09c8e0b3fb2e",
+      "https://sh.esf.fang.com/loupan/1210667522/strategy.htm",
+      "https://map.360.cn/site/detail/959f7f299ca63bc5",
+      "https://baike.baidu.com/item/%E5%8C%97%E8%94%A1%E4%BC%91%E9%97%B2%E5%B9%BF%E5%9C%BA/23059654"
+    ],
+    "uncertain": "北蔡健康主题公园与北蔡休闲绿地均位于北中路571号，属于同一公共绿地不同地图名称，已替换模糊的“北蔡休闲广场”；公园存在，未逐出入口测距。"
+  },
+  "康桥": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://jt.dushiquan.net/shanghai/station_812/zb/7.html",
+      "https://baike.baidu.com/item/%E7%BB%BF%E5%9C%B0%E5%BA%B7%E6%A1%A5%E6%96%B0%E8%8B%91/4175838",
+      "https://m.city8.com/sh/shopping/8dc942792tm0ba97e3",
+      "https://www.bangcity.cn/index.php/pudongxintianchaoliudibiaoxintian360guangchangshanghaikangqiaodianyaomudengchang/"
+    ],
+    "uncertain": "新田360广场(上海康桥店)真实且位于秀浦路668号，但全称含站名，已移除；改保留一王庙道观。该道观在站区周边名单中，未取得从本站出入口出发的精确步行米数，800米范围待核。"
+  },
+  "周浦": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://baike.baidu.com/starmap/view?lemmaId=13009149&lemmaTitle=%E6%B1%9F%E6%B5%A6%E5%85%AC%E5%9B%AD%E7%AB%99&nodeId=7a442b4092cb09c8e0b3fb2e",
+      "https://sh.zu.fang.com/house1-j0314/p215-i32-t01/",
+      "https://bkso.baidu.com/item/%E4%B8%8A%E6%B5%B7%E5%91%A8%E6%B5%A6%E4%B8%87%E8%BE%BE%E5%B9%BF%E5%9C%BA/5241753",
+      "https://m.163.com/dy/article/JGAQ5QQ405566VOL.html"
+    ],
+    "uncertain": "万达广场(上海周浦店)真实且资料记距18号线站180米，但全称含站名，已移除；小上海旅游文化城为老街商业，来源记约900米，接近800米上限且未逐口实测，暂仅保留并明确距离不确定。"
+  },
+  "繁荣路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://www.163.com/dy/article/KMSE35E305565QXD.html",
+      "https://m.163.com/dy/article/KUNTDMUN0556ATVJ.html",
+      "https://baike.quark.cn/baike?id=7c17f2ee3d7d4811b3a89de0f85cba6a"
+    ],
+    "uncertain": "车站资料记东侧距华东师范大学附属周浦中学约400米；进才繁荣实验中学位于繁荣路，但未取得官方精确步行米数。原周浦体育中心距离证据不足，已替换。"
+  },
+  "沈梅路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://product.11467.com/info/20895259.htm",
+      "https://mjt.dushiquan.net/shanghai/station_815/zb/16.html",
+      "https://m.baike.so.com/doc/28609045.html",
+      "https://shanghai0693179.11467.com/m/news/3705300.asp"
+    ],
+    "uncertain": "星月智汇湾地址沈梅路123弄，多来源记距站约100—327米；上海健康医学院(浦东校区)为周边教育配套，但未取得从站口出发的官方步行米数。原住宅公寓已移除。"
+  },
+  "鹤涛路": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://mjt.dushiquan.net/shanghai/station_816/zb/13.html",
+      "http://www.why.com.cn/wx/article/2020/12/18/16082700271115793921.html",
+      "https://mjt.dushiquan.net/shanghai/station_816/zb/4.html"
+    ],
+    "uncertain": "航城公园位于鹤韵路，以地图地址核验；三所学校已作为普通学校占位符移除。公园到鹤涛路站各出入口的步行距离未取得官方数值，暂仅保留一项。"
+  },
+  "下沙": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://www.shanghai.gov.cn/pdxqywjy/20230426/b2dc42656bc64e3d9635d89fdfba2079.html",
+      "http://www.why.com.cn/wx/article/2020/12/18/16082700271115793921.html",
+      "https://baike.baidu.com/item/%E4%B8%8B%E6%B2%99%E8%80%81%E8%A1%97/67691800"
+    ],
+    "uncertain": "老街入口资料记从2号口向南约300米；因landmarks不得含站名，不能列“下沙老街”，改保留老街内具体地标“众安桥”。桥的准确入口距离未逐口实测；原两个住宅小区已移除。"
+  },
+  "航头": {
+    "sources": [
+      "http://service.shmetro.com/yygg/3077.htm",
+      "https://m.163.com/dy/article/LDK9MJC90556DHV6.html",
+      "https://www.163.com/dy/article/LC61HIEF0556O2RS.html",
+      "https://baike.baidu.com/item/%E8%88%AA%E5%A4%B4%E7%AB%99/24558174"
+    ],
+    "uncertain": "车站资料记2号口通往上海苏航生活广场、3号口邻咸塘小镇商业步行街；普通幼儿园已移除，未取得商场精确步行米数。"
+  },
+  "三鲁公路": {
+    "sources": [
+      "https://www.shhk.gov.cn/xwzx/002014/20180328/97666155-6563-4989-a9ea-33c375f7beda.html",
+      "https://mjt.dushiquan.net/shanghai/station_829/zb/",
+      "https://m.map.360.cn/site/detail/a48d8e6bdb3dd626",
+      "https://mjt.dushiquan.net/shanghai/station_829/zb/4.html",
+      "https://m.ctrip.com/html5/hotel/hoteldetail/1287428.html"
+    ],
+    "uncertain": "以夏威夷商业广场替换与江玮公园重叠的江玮绿地。江玮公园地址江玮路269号；商场在江文路一带，酒店资料记距公园不足100米、距站约800—910米，商场本身未逐口测距。"
+  },
+  "闵瑞路": {
+    "sources": [
+      "https://www.shhk.gov.cn/xwzx/002014/20180328/97666155-6563-4989-a9ea-33c375f7beda.html",
+      "https://m.baike.so.com/doc/205099-216895.html",
+      "https://sh.zu.fang.com/house1-j0300-a213-p23/"
+    ],
+    "uncertain": "未找到可核实的公园、商圈或文体场馆替代项，保留水月锦绣苑与闵浦新苑一村两个最近社区，均非高辨识度地标；来源距离分别约377米、338米，需现场核验。"
+  },
+  "浦航路": {
+    "sources": [
+      "https://www.shhk.gov.cn/xwzx/002014/20180328/97666155-6563-4989-a9ea-33c375f7beda.html",
+      "https://mjt.dushiquan.net/shanghai/station_829/zb/",
+      "https://sh.zu.fang.com/house1-j0300-a213-p23/"
+    ],
+    "uncertain": "满天星生活广场地址浦航路211号，未逐出入口测距；原住宅浦润苑已移除。未找到第二个可核实的800米内地标，暂仅保留商业广场。"
+  },
+  "东城一路": {
+    "sources": [
+      "https://www.shhk.gov.cn/xwzx/002014/20180328/97666155-6563-4989-a9ea-33c375f7beda.html",
+      "https://baike.quark.cn/baike?id=7b46c74c2e254e7c94fed6ee1b7a4490",
+      "https://m.fang.com/xiaoqu/strategy/sh/1210200544.html"
+    ],
+    "uncertain": "车站周边以工业和农业用地为主，未找到可核查的公园或商圈；保留浦江瑞和城柒街区与幼儿园作为社区配套，均非高辨识度地标，未取得官方精确步行距离。"
+  },
+  "汇臻路": {
+    "sources": [
+      "https://www.shhk.gov.cn/xwzx/002014/20180328/97666155-6563-4989-a9ea-33c375f7beda.html",
+      "https://m.baike.com/wikiid/5567397891577060100",
+      "https://m.map.360.cn/site/k/%E6%B1%87%E8%87%BB%E8%B7%AF%E7%AB%99_%E4%B8%8A%E6%B5%B7%E5%B8%82"
+    ],
+    "uncertain": "第三幼儿园地址鲁南路979号，五艺业余学校地址汇臻路924号，均为普通教育设施；原住宅已移除。未找到第二个合格公共地标，保留两项并明确距离待核。"
+  },
+  "三林南": {
+    "sources": [
+      "https://www.chinanews.com.cn/sh/shipin/cns-d/2024/12-27/news1008974.shtml",
+      "https://baike.baidu.com/item/%E4%B8%89%E6%9E%97%E5%8D%97%E7%AB%99/57011435",
+      "https://www.archdaily.cn/cn/1027554/ru-lin-star-shang-hai-ji-chang-lian-luo-xian-san-lin-nan-zhan-di-mian-zhan-dian-tong-ji-yuan-zuo-she-ji-gong-zuo-shi"
+    ],
+    "uncertain": "上师大附中三林校区位于站东约700米；观音堂为2号口指引目的地，未逐口测距。"
+  },
+  "康桥东": {
+    "sources": [
+      "https://www.chinanews.com.cn/sh/shipin/cns-d/2024/12-27/news1008974.shtml",
+      "https://bkso.baidu.com/item/%E5%BA%B7%E6%A1%A5%E4%B8%9C%E7%AB%99/64696132",
+      "https://baike.baidu.com/item/%E5%BA%B7%E6%A1%A5%E9%91%AB%E9%83%BD/4340899",
+      "https://baijiahao.baidu.com/s?id=1862564382443182072",
+      "https://m.toutiao.com/article/7709015137641873954/"
+    ],
+    "uncertain": "以横沔公园替换普通学校。公园地址康人路570号/康新公路5777号，报道明确康桥东站4号口在公园东门附近；具体步行米数未取得。汤巷公园在康新公路西侧，需按现场导引。"
+  },
+  "上海国际旅游度假区": {
+    "sources": [
+      "https://www.chinanews.com.cn/sh/shipin/cns-d/2024/12-27/news1008974.shtml",
+      "https://zh.wikipedia.org/zh-cn/%E4%B8%8A%E6%B5%B7%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%BA%A6%E5%81%87%E5%8C%BA%E7%AB%99",
+      "https://m.weibo.cn/status/P6QV8Fe2G",
+      "https://map.360.cn/site/detail/b6617f33cd1a3678"
+    ],
+    "uncertain": "原“合园”“金家村”为模糊住宅/村落地名，已移除。光明生态园地址申迪东路399弄188号，真实存在，但从市域机场线本站出入口出发的步行距离未核实，不确认800米内；迪士尼核心区需公交接驳，不纳入。"
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * 基于 lines.js、stationIntros.js 与 station-facts-*.js 自动生成全网 418 站问答题库
+ * 基于结构化事实库 scripts/facts-v2/*.js 与 lines.js 生成全网 418 站高质量问答题库
  * 运行: node scripts/generate-station-quizzes.js
  * 输出: miniprogram/data/stationQuizzes.js
  */
@@ -7,13 +7,22 @@
 const fs = require('fs');
 const path = require('path');
 const { allLines } = require('../miniprogram/data/lines.js');
-const { stationIntros } = require('../miniprogram/data/stationIntros.js');
 const { formatLineLabel } = require('../miniprogram/utils/lineLabels.js');
 
-const DISTRICTS = [
+const PURE_DISTRICTS = [
   '黄浦区', '徐汇区', '长宁区', '静安区', '普陀区', '虹口区', '杨浦区',
   '闵行区', '宝山区', '嘉定区', '浦东新区', '松江区', '青浦区', '奉贤区'
 ];
+
+function loadAllFactsV2() {
+  return Object.assign({},
+    require('./facts-v2/lines-1-4.js'),
+    require('./facts-v2/lines-5-8.js'),
+    require('./facts-v2/lines-9-12.js'),
+    require('./facts-v2/lines-13-16.js'),
+    require('./facts-v2/lines-17-18-special.js')
+  );
+}
 
 function hashStr(str) {
   let h = 2166136261;
@@ -46,160 +55,158 @@ function shuffleWithRng(arr, rng) {
   return out;
 }
 
-function loadExtraFacts() {
-  const files = [
-    'station-facts-line1.js',
-    'station-facts-lines2-6.js',
-    'station-facts-lines7-11.js',
-    'station-facts-lines12-18.js'
-  ];
-  const merged = {};
-  files.forEach(f => {
-    const p = path.join(__dirname, f);
-    if (fs.existsSync(p)) {
-      Object.assign(merged, require(p));
-    }
-  });
-  return merged;
-}
-
-function extractLandmarks(text, stationName) {
-  if (!text) return [];
-  const res = [];
-  const re = /周边以([^；。，]+?)较为知名/g;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    m[1].split(/[、，,]/).forEach(item => {
-      const clean = item.trim();
-      if (clean.length >= 3 && clean.length <= 16 && !clean.includes(stationName)) {
-        res.push(clean);
-      }
-    });
-  }
-  return [...new Set(res)];
-}
-
-function extractSingleDistrict(text) {
-  if (!text) return '';
-  const hits = DISTRICTS.filter(d => text.includes(d));
-  return hits.length === 1 ? hits[0] : '';
-}
-
-function buildStationMeta() {
-  const extraFacts = loadExtraFacts();
+function buildStationPool(facts) {
   const meta = new Map();
   const allLineKeys = Object.keys(allLines);
   Object.entries(allLines).forEach(([lineKey, list]) => {
     list.forEach((st, idx) => {
       if (!meta.has(st.name)) {
-        const text = `${stationIntros[st.name] || ''}；${extraFacts[st.name] || ''}`;
         meta.set(st.name, {
           name: st.name,
+          fact: facts[st.name],
           lines: [],
           neighbors: new Set(),
           primaryLine: lineKey,
-          primaryNeighbors: [],
-          text,
-          landmarks: extractLandmarks(text, st.name),
-          district: extractSingleDistrict(text)
+          primaryNeighbors: []
         });
       }
       const m = meta.get(st.name);
       if (!m.lines.includes(lineKey)) m.lines.push(lineKey);
       const adj = [];
-      if (idx > 0) adj.push(list[idx - 1].name);
-      if (idx < list.length - 1) adj.push(list[idx + 1].name);
-      adj.forEach(n => {
-        if (n !== st.name) m.neighbors.add(n);
-      });
+      if (idx > 0 && list[idx - 1].name !== st.name) adj.push(list[idx - 1].name);
+      if (idx < list.length - 1 && list[idx + 1].name !== st.name) adj.push(list[idx + 1].name);
+      adj.forEach(n => m.neighbors.add(n));
       if (lineKey === m.primaryLine && !m.primaryNeighbors.length) {
-        m.primaryNeighbors = adj.filter(n => n !== st.name);
+        m.primaryNeighbors = adj;
       }
     });
   });
   return { meta, allLineKeys };
 }
 
-function buildQuizForStation(st, allStations, allLandmarks, allLineKeys) {
-  const rng = createRng(hashStr(`quiz:${st.name}`));
-  const pick3 = (pool) => shuffleWithRng(pool, rng).slice(0, 3);
-  const makeEntry = (q, correct, distractors, tip) => {
+function pickYearDistractors(year, rng) {
+  const offsets = [-7, -4, -3, 3, 4, 7, 10, -10];
+  const valid = offsets
+    .map(d => year + d)
+    .filter(y => y >= 1993 && y <= 2025 && y !== year);
+  return shuffleWithRng([...new Set(valid)], rng).slice(0, 3).map(y => `${y}年`);
+}
+
+function buildQuizForStation(st, allNames, allLandmarks, allLineKeys) {
+  const { name, fact } = st;
+  const rng = createRng(hashStr(`quiz-v2:${name}`));
+  const pick3 = pool => shuffleWithRng(pool, rng).slice(0, 3);
+  const makeEntry = (q, correct, distractors, tip, kind) => {
     const opts = shuffleWithRng([correct, ...distractors], rng);
-    return { q, opts, ans: opts.indexOf(correct), tip };
+    return { kind, quiz: { q, opts, ans: opts.indexOf(correct), tip } };
   };
 
-  // 1. 地标题（优先，趣味最强）
-  if (st.landmarks.length > 0) {
-    const correct = st.landmarks[0];
-    const pool = allLandmarks.filter(lm => lm !== correct && !st.text.includes(lm));
-    if (pool.length >= 3) {
-      return makeEntry(
-        `「${st.name}」站周边，以下哪处地标较为知名？`,
-        correct,
-        pick3(pool),
-        `「${st.name}」站附近有${st.landmarks.slice(0, 2).join('、')}等地标。`
-      );
-    }
-  }
+  const lmSet = new Set(fact.landmarks || []);
+  const triviaText = fact.trivia || '';
 
-  // 2. 换乘线路题
-  if (st.lines.length >= 2) {
+  const tryLandmark = () => {
+    if (!fact.landmarks || !fact.landmarks.length) return null;
+    const correct = fact.landmarks[0];
+    const pool = allLandmarks.filter(lm =>
+      lm !== correct && !lmSet.has(lm) && !triviaText.includes(lm) && !lm.includes(name)
+    );
+    if (pool.length < 3) return null;
+    return makeEntry(
+      `「${name}」站出站步行可达以下哪处地标？`,
+      correct,
+      pick3(pool),
+      `${triviaText} 周边地标包括${fact.landmarks.join('、')}。`,
+      'landmark'
+    );
+  };
+
+  const tryYear = () => {
+    if (!fact.openedYear) return null;
+    const distractors = pickYearDistractors(fact.openedYear, rng);
+    if (distractors.length < 3) return null;
+    return makeEntry(
+      `「${name}」站最早开通于哪一年？`,
+      `${fact.openedYear}年`,
+      distractors,
+      `${name}于${fact.openedYear}年投用。${triviaText}`,
+      'year'
+    );
+  };
+
+  const tryTransfer = () => {
+    if (st.lines.length < 2) return null;
     const baseLine = st.lines[0];
     const targetLine = st.lines[1];
     const otherLines = allLineKeys.filter(k => !st.lines.includes(k));
-    if (otherLines.length >= 3) {
-      return makeEntry(
-        `除${formatLineLabel(baseLine)}外，「${st.name}」站还可换乘哪条线路？`,
-        formatLineLabel(targetLine),
-        pick3(otherLines).map(formatLineLabel),
-        `「${st.name}」站为换乘枢纽，可换乘${st.lines.map(formatLineLabel).join('、')}。`
-      );
-    }
-  }
-
-  // 3. 行政区题（与相邻站题交替，增加丰富度）
-  const preferDistrict = (hashStr(st.name) % 2 === 0);
-  if (preferDistrict && st.district) {
-    const otherDistricts = DISTRICTS.filter(d => d !== st.district);
+    if (otherLines.length < 3) return null;
     return makeEntry(
-      `「${st.name}」地铁站位于上海哪个行政区？`,
-      st.district,
-      pick3(otherDistricts),
-      `「${st.name}」站地处${st.district}，途经${formatLineLabel(st.primaryLine)}。`
+      `除${formatLineLabel(baseLine)}外，「${name}」站还可以换乘哪条线路？`,
+      formatLineLabel(targetLine),
+      pick3(otherLines).map(formatLineLabel),
+      `${name}可换乘${st.lines.map(formatLineLabel).join('、')}。${triviaText}`,
+      'transfer'
     );
-  }
+  };
 
-  // 4. 相邻车站题（兜底 100% 覆盖）
-  const correctAdj = st.primaryNeighbors[0] || Array.from(st.neighbors)[0];
-  const nonAdj = allStations.filter(n => n !== st.name && !st.neighbors.has(n));
-  return makeEntry(
-    `乘坐${formatLineLabel(st.primaryLine)}经过「${st.name}」站时，以下哪站与其直接相邻？`,
-    correctAdj,
-    pick3(nonAdj),
-    `在${formatLineLabel(st.primaryLine)}上，「${st.name}」站紧邻${st.primaryNeighbors.join('与')}。`
-  );
+  const tryDistrict = () => {
+    if (!PURE_DISTRICTS.includes(fact.district)) return null;
+    const others = PURE_DISTRICTS.filter(d => d !== fact.district);
+    return makeEntry(
+      `「${name}」地铁站位于上海哪个行政区？`,
+      fact.district,
+      pick3(others),
+      `${name}地处${fact.district}。${triviaText}`,
+      'district'
+    );
+  };
+
+  const tryNeighbor = () => {
+    const correctAdj = st.primaryNeighbors[0] || Array.from(st.neighbors)[0];
+    const nonAdj = allNames.filter(n => n !== name && !st.neighbors.has(n));
+    return makeEntry(
+      `乘坐${formatLineLabel(st.primaryLine)}经过「${name}」站时，以下哪站与其直接相邻？`,
+      correctAdj,
+      pick3(nonAdj),
+      `${formatLineLabel(st.primaryLine)}上「${name}」相邻站为${st.primaryNeighbors.join('与')}。`,
+      'neighbor'
+    );
+  };
+
+  const bucket = hashStr(name) % 10;
+  const order = bucket < 5
+    ? [tryLandmark, tryTransfer, tryYear, tryDistrict, tryNeighbor]
+    : (bucket < 7
+      ? [tryYear, tryLandmark, tryDistrict, tryNeighbor]
+      : (bucket < 9
+        ? [tryTransfer, tryDistrict, tryLandmark, tryNeighbor]
+        : [tryDistrict, tryLandmark, tryYear, tryNeighbor]));
+
+  for (const fn of order) {
+    const res = fn();
+    if (res) return res;
+  }
+  return tryNeighbor();
 }
 
 function main() {
-  const { meta, allLineKeys } = buildStationMeta();
+  const facts = loadAllFactsV2();
+  const { meta, allLineKeys } = buildStationPool(facts);
   const names = Array.from(meta.keys()).sort((a, b) => a.localeCompare(b, 'zh-CN'));
-  const allLandmarks = [...new Set(names.flatMap(n => meta.get(n).landmarks))];
+  const allLandmarks = [...new Set(names.flatMap(n => (meta.get(n).fact.landmarks || [])))];
 
   const quizzes = {};
-  const stats = { landmark: 0, transfer: 0, district: 0, neighbor: 0 };
+  const stats = { landmark: 0, year: 0, transfer: 0, district: 0, neighbor: 0 };
   names.forEach(name => {
     const st = meta.get(name);
-    const quiz = buildQuizForStation(st, names, allLandmarks, allLineKeys);
+    if (!st.fact) throw new Error(`Missing facts-v2 for station: ${name}`);
+    const { kind, quiz } = buildQuizForStation(st, names, allLandmarks, allLineKeys);
     quizzes[name] = quiz;
-    if (quiz.q.includes('地标')) stats.landmark += 1;
-    else if (quiz.q.includes('换乘')) stats.transfer += 1;
-    else if (quiz.q.includes('行政区')) stats.district += 1;
-    else stats.neighbor += 1;
+    stats[kind] += 1;
   });
 
   const outPath = path.join(__dirname, '../miniprogram/data/stationQuizzes.js');
   const lines = [
-    '// 由 scripts/generate-station-quizzes.js 自动生成，请勿手动编辑',
+    '// 由 scripts/generate-station-quizzes.js 基于 facts-v2 自动生成，请勿手动编辑',
     'const stationQuizzes = {'
   ];
   names.forEach(name => {
@@ -208,7 +215,7 @@ function main() {
   lines.push('};', '', 'function getStationQuiz(name) {', '  return stationQuizzes[name] || null;', '}', '', 'module.exports = {', '  stationQuizzes,', '  getStationQuiz', '};', '');
 
   fs.writeFileSync(outPath, lines.join('\n'), 'utf8');
-  console.log(`已生成 ${names.length} 站问答题库 -> ${outPath}`);
+  console.log(`已生成 ${names.length} 站全新问答题库 -> ${outPath}`);
   console.log('题型分布:', stats);
 }
 
