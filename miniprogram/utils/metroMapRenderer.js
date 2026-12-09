@@ -260,18 +260,74 @@ function drawStar(ctx, x, y, outerR, innerR, rotation) {
   ctx.closePath();
 }
 
-function drawLitStar(ctx, st, tick) {
+function drawQuizHaloRing(ctx, x, y, r, tick) {
+  const pulse = 0.85 + 0.15 * Math.sin(tick * 0.003 + x * 0.01);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(-0.42);
+  ctx.globalAlpha = 0.78 * pulse;
+  ctx.strokeStyle = '#7CE8FF';
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, r * 1.45, r * 0.62, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawStellarFlare(ctx, x, y, arm, tick) {
+  const pulse = 0.8 + 0.2 * Math.sin(tick * 0.005 + y * 0.01);
+  ctx.save();
+  ctx.globalAlpha = 0.72 * pulse;
+  ctx.strokeStyle = '#FFF3B0';
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x - arm, y);
+  ctx.lineTo(x + arm, y);
+  ctx.moveTo(x, y - arm);
+  ctx.lineTo(x, y + arm);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawDailyTaskMarker(ctx, st, tick) {
+  const pulse = 0.5 + 0.5 * Math.sin(tick * 0.005 + st.x * 0.02);
+  const r = 17 + pulse * 5;
+  ctx.save();
+  ctx.globalAlpha = 0.75 - pulse * 0.25;
+  ctx.strokeStyle = '#FFB84D';
+  ctx.lineWidth = 2.4;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  ctx.arc(st.x, st.y, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function drawLitStar(ctx, st, tick, options = {}) {
+  const visits = options.visits || 1;
+  const level = visits >= 10 ? 3 : (visits >= 3 ? 2 : 1);
+  const sizeMul = level === 3 ? 1.35 : (level === 2 ? 1.12 : 0.92);
   const pulse = 0.9 + 0.1 * Math.sin(tick * 0.004 + st.x * 0.01);
-  const outer = 13 * pulse;
-  const inner = 5.5 * pulse;
+  const outer = 13 * sizeMul * pulse;
+  const inner = 5.5 * sizeMul * pulse;
 
   ctx.save();
-  ctx.globalAlpha = 0.65;
+  if (level >= 2) {
+    ctx.globalAlpha = level === 3 ? 0.36 : 0.22;
+    ctx.fillStyle = level === 3 ? '#FFCC4D' : '#FFE566';
+    ctx.beginPath();
+    ctx.arc(st.x, st.y, outer + (level === 3 ? 11 : 6), 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = level === 1 ? 0.52 : 0.72;
   ctx.fillStyle = '#FFE566';
   drawStar(ctx, st.x, st.y, outer + 6, inner + 3, tick * 0.001);
   ctx.fill();
 
-  ctx.globalAlpha = 0.85;
+  ctx.globalAlpha = level === 1 ? 0.78 : 0.9;
   ctx.fillStyle = '#FFF4C2';
   drawStar(ctx, st.x, st.y, outer + 2, inner + 1, tick * 0.001);
   ctx.fill();
@@ -284,33 +340,50 @@ function drawLitStar(ctx, st, tick) {
   ctx.fillStyle = '#FFFFFF';
   drawStar(ctx, st.x, st.y, outer * 0.5, inner * 0.5, tick * 0.001);
   ctx.fill();
+
+  if (level === 3) {
+    drawStellarFlare(ctx, st.x, st.y, outer + 10, tick);
+  }
+  if (options.hasRing) {
+    drawQuizHaloRing(ctx, st.x, st.y, outer + 3, tick);
+  }
   ctx.restore();
 }
 
-function drawLitMoon(ctx, st, tick) {
+function drawLitMoon(ctx, st, tick, options = {}) {
+  const visits = options.visits || 1;
+  const level = visits >= 10 ? 3 : (visits >= 3 ? 2 : 1);
+  const sizeMul = level === 3 ? 1.28 : (level === 2 ? 1.1 : 0.96);
   const pulse = 0.97 + 0.03 * Math.sin(tick * 0.003 + st.y * 0.01);
-  const r = 11 * pulse;
+  const r = 11 * sizeMul * pulse;
 
   ctx.save();
-  ctx.globalAlpha = 0.28;
+  ctx.globalAlpha = level === 3 ? 0.42 : (level === 2 ? 0.34 : 0.24);
   ctx.fillStyle = '#E8D48A';
   ctx.beginPath();
-  ctx.arc(st.x, st.y, r + 3.5, 0, Math.PI * 2);
+  ctx.arc(st.x, st.y, r + (level === 3 ? 8 : 3.5), 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.globalAlpha = 0.62;
+  ctx.globalAlpha = 0.65;
   ctx.fillStyle = '#F0E6C4';
   ctx.beginPath();
   ctx.arc(st.x, st.y, r + 0.5, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.globalAlpha = 0.88;
+  ctx.globalAlpha = 0.92;
   ctx.fillStyle = '#F5EFDA';
   ctx.beginPath();
   ctx.arc(st.x, st.y, r, -0.5, Math.PI * 1.5);
   ctx.arc(st.x + r * 0.55, st.y - r * 0.12, r * 0.88, Math.PI * 0.55, -Math.PI * 0.35, true);
   ctx.closePath();
   ctx.fill();
+
+  if (level === 3) {
+    drawStellarFlare(ctx, st.x, st.y, r + 10, tick);
+  }
+  if (options.hasRing) {
+    drawQuizHaloRing(ctx, st.x, st.y, r + 4, tick);
+  }
   ctx.restore();
 }
 
@@ -607,6 +680,7 @@ module.exports = {
   drawDarkStation,
   drawLitStar,
   drawLitMoon,
+  drawDailyTaskMarker,
   drawSelectedStationHighlight,
   drawStationLabel,
   drawStationLabels,

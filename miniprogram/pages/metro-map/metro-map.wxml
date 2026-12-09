@@ -46,7 +46,53 @@
       bindtouchmove="onTouchMove"
       bindtouchend="onTouchEnd"
       bindtouchcancel="onTouchEnd" />
-    <view class="night-reset-btn" bindtap="onResetView">复位</view>
+    <view class="night-fab-group">
+      <view class="night-poster-btn" bindtap="onGeneratePoster">生成海报</view>
+      <view class="night-reset-btn" bindtap="onResetView">复位</view>
+    </view>
+  </view>
+
+  <canvas type="2d" id="posterCanvas" class="poster-hidden-canvas" />
+
+  <view wx:if="{{showPosterModal}}" class="poster-overlay" catchtap="closePosterModal">
+    <view class="poster-panel" catchtap="noop">
+      <view class="poster-header">
+        <text class="poster-title">我的城市星图海报</text>
+        <view class="poster-close" bindtap="closePosterModal">✕</view>
+      </view>
+      <image wx:if="{{posterTempPath}}" class="poster-preview-img" src="{{posterTempPath}}" mode="aspectFit" />
+      <view class="poster-actions">
+        <view class="poster-btn poster-btn--secondary" bindtap="closePosterModal">关闭</view>
+        <view class="poster-btn poster-btn--primary" bindtap="savePosterToAlbum">保存到相册</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showQuizModal && quizData}}" class="poster-overlay" catchtap="closeQuizModal">
+    <view class="night-quiz-panel" catchtap="noop">
+      <view class="poster-header">
+        <text class="poster-title">{{quizData.stationName}} · 站点小问答</text>
+        <view class="poster-close" bindtap="closeQuizModal">✕</view>
+      </view>
+      <text class="night-quiz-q">{{quizData.q}}</text>
+      <view class="night-quiz-opts">
+        <view
+          wx:for="{{quizData.opts}}"
+          wx:key="*this"
+          wx:for-index="idx"
+          class="night-quiz-opt {{quizResult && idx === quizResult.correctIndex ? 'is-correct' : ''}} {{quizResult && quizSelectedIdx === idx && !quizResult.correct ? 'is-wrong' : ''}}"
+          bindtap="onSelectQuizOption"
+          data-idx="{{idx}}">
+          <text class="night-quiz-letter">{{idx === 0 ? 'A' : (idx === 1 ? 'B' : (idx === 2 ? 'C' : 'D'))}}</text>
+          <text>{{item}}</text>
+        </view>
+      </view>
+      <view wx:if="{{quizResult}}" class="night-quiz-fb {{quizResult.correct ? 'is-correct' : 'is-wrong'}}">
+        <text class="night-quiz-fb-title">{{quizResult.newlyPassed ? '◎ 星环已点亮！' : (quizResult.correct ? '✓ 回答正确' : '✕ 差一点，下次再来')}}</text>
+        <text class="night-quiz-fb-tip">{{quizResult.tip}}</text>
+      </view>
+      <view wx:if="{{quizResult}}" class="poster-btn poster-btn--primary" bindtap="closeQuizModal">返回星图</view>
+    </view>
   </view>
 
   <station-sheet
@@ -55,8 +101,10 @@
     station="{{stationSheetData}}"
     showUndo="{{true}}"
     showCheckinLink="{{stationSheetData && !stationSheetData.checked}}"
+    showQuizLink="{{true}}"
     bind:close="closeStationSheet"
     bind:undo="onUndoCheckin"
     bind:checkin="onGoCheckin"
+    bind:quiz="onOpenQuizFromSheet"
   />
 </view>

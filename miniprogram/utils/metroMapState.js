@@ -2,6 +2,8 @@ const { allLines } = require('../data/lines.js');
 const { getStationIntro, getStationHighlight } = require('../data/stationIntros.js');
 const stationGraph = require('./stationGraph.js');
 const { formatLineLabel, formatLineList } = require('./lineLabels.js');
+const { getStarTier } = require('./starGrowth.js');
+const checkin = require('./checkin.js');
 
 function formatCheckTime(ts) {
   const d = new Date(ts);
@@ -31,6 +33,14 @@ function getStationDetail(name, records, transferMap) {
     return a.localeCompare(b);
   }) : [];
 
+  let quizPassed = false;
+  try {
+    const qMap = wx.getStorageSync('quiz_records') || {};
+    quizPassed = !!(qMap[name] && qMap[name].correct);
+  } catch (e) {
+    // ignore
+  }
+
   if (related.length === 0) {
     return {
       name,
@@ -39,6 +49,9 @@ function getStationDetail(name, records, transferMap) {
       lineText: formatLineList(lines),
       checkTimeText: '',
       memo: '',
+      visitCount: 0,
+      starTier: getStarTier(0),
+      quizPassed,
       intro: getStationIntro(name)
     };
   }
@@ -48,6 +61,7 @@ function getStationDetail(name, records, transferMap) {
     related[0]
   );
   const memoRecord = related.find(r => (r.memo || '').trim());
+  const visitCount = related.reduce((max, r) => Math.max(max, checkin.getVisitCount(r)), 1);
 
   return {
     name,
@@ -56,6 +70,9 @@ function getStationDetail(name, records, transferMap) {
     lineText: formatLineList(lines),
     checkTimeText: formatCheckTime(earliest.checkInTime),
     memo: memoRecord ? memoRecord.memo : '',
+    visitCount,
+    starTier: getStarTier(visitCount),
+    quizPassed,
     intro: getStationIntro(name)
   };
 }

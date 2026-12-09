@@ -1,7 +1,8 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/metro-map/metro-map"
+    "pages/metro-map/metro-map",
+    "pages/stamp-book/stamp-book"
   ],
   "window": {
     "backgroundColor": "#FAF7F2",

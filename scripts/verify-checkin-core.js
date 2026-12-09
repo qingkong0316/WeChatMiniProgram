@@ -128,6 +128,23 @@ assert(checkin.getRecords().length === 0, '空存储 getRecords 返回空数组'
 assert(checkin.isCheckedByName('不存在的站') === false, '空存储 isCheckedByName 返回 false');
 assert(checkin.getRecordByName('不存在的站') === null, '空存储 getRecordByName 返回 null');
 
+// 11. 隔日重访与同日防刷
+checkin.saveRecords([]);
+const day1 = new Date(2026, 11, 1, 9, 0, 0).getTime();
+const day1Later = new Date(2026, 11, 1, 18, 0, 0).getTime();
+const day2 = new Date(2026, 11, 2, 10, 0, 0).getTime();
+const first = checkin.addRecord(113, '人民广场', '1', day1);
+assert(first.success && !first.isRevisit && first.visitCount === 1, '首次打卡 visitCount 为 1');
+assert(!checkin.canRevisitToday('人民广场', day1Later), '同日不可重访');
+const dupSameDay = checkin.addRecord(113, '人民广场', '1', day1Later);
+assert(!dupSameDay.success && dupSameDay.reason === 'duplicate', '同日重复打卡被拒绝');
+assert(checkin.canRevisitToday('人民广场', day2), '隔日允许重访');
+const revisit = checkin.addRecord(113, '人民广场', '1', day2);
+assert(revisit.success && revisit.isRevisit && revisit.visitCount === 2, '隔日重访成功且 visitCount 递增为 2');
+const recAfter = checkin.getRecordByName('人民广场');
+assert(recAfter.checkInTime === day1 && recAfter.lastCheckInTime === day2, '重访保留首次时间并更新最近时间');
+assert(checkin.getRecords().length === 1, '重访保持单站单记录');
+
 if (failed > 0) {
   console.error(`\n${failed} 项未通过`);
   process.exit(1);

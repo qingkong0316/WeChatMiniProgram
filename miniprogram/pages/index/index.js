@@ -11,6 +11,10 @@ const { formatLineLabel } = require('../../utils/lineLabels.js');
 const backupUtil = require('../../utils/backup.js');
 const { evaluateUnlockedIds } = require('../../utils/achievementRules.js');
 const { statsSheetMethods } = require('./statsSheet.js');
+const { exploreMixin, DRAW_FILTERS } = require('./exploreMixin.js');
+const dailyTasks = require('../../utils/dailyTasks.js');
+const starGrowth = require('../../utils/starGrowth.js');
+const stampMeta = require('../../utils/stampMeta.js');
 const { schematicStations } = require('../../data/metroSchematic.js');
 
 const CHECKIN_RADIUS = 200;
@@ -209,6 +213,7 @@ function extractIntroQuote(name) {
 
 Page({
   ...statsSheetMethods,
+  ...exploreMixin,
 
   data: {
     stations: [],
@@ -243,6 +248,11 @@ Page({
     checkinSuccessStation: '',
     checkinSuccessQuote: '',
     checkinSuccessUnlocks: '',
+    checkinSuccessDailyBadge: '',
+    checkinSuccessStarBadge: '',
+    checkinSuccessStampColor: '#C17F59',
+    checkinSuccessStampDate: '',
+    checkinSuccessIsRevisit: false,
     locationFailed: false,
     locationFarAway: false,
     checkinButtonText: '请靠近站点（200米内）',
@@ -274,6 +284,20 @@ Page({
     statsSheetList: [],
     statsSheetSections: [],
     statsCalendar: null,
+    dailyTasks: [],
+    dailyTasksDoneCount: 0,
+    dailyTasksTotal: 3,
+    dailyTasksAllDone: false,
+    drawFilters: DRAW_FILTERS,
+    drawFilter: 'all',
+    drawResult: null,
+    drawShaking: false,
+    showDrawModal: false,
+    drawOverlayVisible: false,
+    showQuizModal: false,
+    quizData: null,
+    quizSelectedIdx: -1,
+    quizResult: null,
     weekDayLabels: ['日', '一', '二', '三', '四', '五', '六'],
     developerPrefaceTitle: '开发者序言',
     developerPrefaceContent: `一切想法的开端，不过是地铁站里一张普通的线路图。
@@ -303,6 +327,7 @@ Qingkong
     this.setData({ lineKeys: sortLineKeys(Object.keys(allLines)), feedbackEnabled: isFeedbackEnabled() });
     checkin.getRecords();
     this.loadLineData('1');
+    this.refreshDailyTasks();
     this.refreshNearestStation();
     this.checkAchievements(true);
   },
@@ -327,6 +352,7 @@ Qingkong
     }
     if (this.allLines) {
       this.loadLineData(this.data.currentLine);
+      this.refreshDailyTasks();
       this.refreshNearestStation();
       this.refreshStatsSheetData();
     }
@@ -392,15 +418,23 @@ Qingkong
     }
 
     const first = nearestStations[0];
-    const canCheckIn = nearestStations.some(
-      s => s.distance <= CHECKIN_RADIUS && !checkin.isCheckedByName(s.name)
-    );
-    const checkInTarget = nearestStations.find(
+    const newTarget = nearestStations.find(
       s => s.distance <= CHECKIN_RADIUS && !s.checked
     );
-    const checkinButtonText = checkInTarget
-      ? `打卡 ${checkInTarget.name}`
-      : (canCheckIn ? '打卡' : '请靠近站点（200米内）');
+    const revisitTarget = !newTarget
+      ? nearestStations.find(s => s.distance <= CHECKIN_RADIUS && checkin.canRevisitToday(s.name))
+      : null;
+    const canCheckIn = !!(newTarget || revisitTarget);
+    let checkinButtonText = '请靠近站点（200米内）';
+    if (newTarget) {
+      checkinButtonText = `打卡 ${newTarget.name}`;
+    } else if (revisitTarget) {
+      const prevRec = checkin.getRecordByName(revisitTarget.name);
+      const nextNum = checkin.getVisitCount(prevRec) + 1;
+      checkinButtonText = `重访 ${revisitTarget.name}（第${nextNum}次）`;
+    } else if (nearestStations.some(s => s.distance <= CHECKIN_RADIUS)) {
+      checkinButtonText = '今日已打卡';
+    }
 
     this.setData({
       nearestStations,
@@ -647,6 +681,7 @@ Qingkong
         }
         this.checkAchievements(true);
         this.loadLineData(this.data.currentLine);
+        this.refreshDailyTasks();
         this.refreshNearestStation();
         this._closeBackupModal();
         wx.showToast({
@@ -1118,7 +1153,7 @@ Qingkong
     }, ACHIEVEMENT_UNLOCK_CLOSE_MS);
   },
 
-  _showCheckinSuccessModal(stationName, newlyUnlocked = []) {
+  _showCheckinSuccessModal(stationName, newlyUnlocked = [], extra = {}) {
     if (this._checkinSuccessCloseTimer) {
       clearTimeout(this._checkinSuccessCloseTimer);
       this._checkinSuccessCloseTimer = null;
@@ -1130,6 +1165,16 @@ Qingkong
     const checkinSuccessUnlocks = unlockNames.length
       ? `同时解锁：${unlockNames.slice(0, 3).join('、')}${unlockNames.length > 3 ? '…' : ''}`
       : '';
+    const checkinSuccessDailyBadge = extra.dailyMatched
+      ? `🎯 达成今日任务 (${extra.dailyCompletedCount}/${extra.dailyTotalCount})`
+      : '';
+    const starTier = extra.starTier || starGrowth.getStarTier(extra.visitCount || 1);
+    const checkinSuccessStarBadge = extra.starUpgraded
+      ? `✨ 星星升级为 ${starTier.badge}（第${extra.visitCount}次）`
+      : (extra.isRevisit ? `${starTier.badge} · 累计造访 ${extra.visitCount} 次` : `${starTier.badge} · 已盖章入册`);
+    const lineKey = extra.line || resolveStationLineKey(stationName, '');
+    const checkinSuccessStampColor = stampMeta.getLineColor(lineKey);
+    const checkinSuccessStampDate = stampMeta.formatStampDate(Date.now());
     try {
       wx.vibrateShort({ type: 'light' });
     } catch (e) {
@@ -1139,6 +1184,11 @@ Qingkong
       checkinSuccessStation: stationName,
       checkinSuccessQuote: extractIntroQuote(stationName),
       checkinSuccessUnlocks,
+      checkinSuccessDailyBadge,
+      checkinSuccessStarBadge,
+      checkinSuccessStampColor,
+      checkinSuccessStampDate,
+      checkinSuccessIsRevisit: !!extra.isRevisit,
       checkinSuccessOverlayVisible: true,
       showCheckinSuccessModal: false
     }, () => {
@@ -1182,14 +1232,17 @@ Qingkong
 
       const target = nearestStations.find(
         s => s.distance <= CHECKIN_RADIUS && !checkin.isCheckedByName(s.name)
+      ) || nearestStations.find(
+        s => s.distance <= CHECKIN_RADIUS && checkin.canRevisitToday(s.name)
       );
 
       if (!target) {
-        const hint = nearestStations.find(s => !checkin.isCheckedByName(s.name)) || nearestStation;
-        if (checkin.isCheckedByName(hint.name)) {
-          wx.showToast({ title: '该站已打卡', icon: 'none' });
+        const nearbyChecked = nearestStations.find(s => s.distance <= CHECKIN_RADIUS && checkin.isCheckedByName(s.name));
+        if (nearbyChecked) {
+          wx.showToast({ title: '今日已在该站打过卡啦', icon: 'none' });
           return;
         }
+        const hint = nearestStations.find(s => !checkin.isCheckedByName(s.name)) || nearestStation;
         if (!canCheckIn) {
           wx.showModal({
             title: '无法打卡',
@@ -1200,14 +1253,29 @@ Qingkong
         return;
       }
 
+      const prevTier = target.checked
+        ? starGrowth.getStarTier(checkin.getVisitCount(checkin.getRecordByName(target.name)))
+        : starGrowth.getStarTier(0);
       const result = checkin.addRecord(target.id, target.name, target.line);
       if (!result.success) {
-        wx.showToast({ title: '该站已打卡', icon: 'none' });
+        wx.showToast({ title: '今日已在该站打过卡啦', icon: 'none' });
         return;
       }
+      const nextTier = starGrowth.getStarTier(result.visitCount || 1);
       const { newlyUnlocked } = this.checkAchievements(true);
+      const dailyRes = dailyTasks.markDailyTaskIfMatched(this.allLines, target.name);
+      this.refreshDailyTasks();
       this._pendingAchievementUnlock = newlyUnlocked;
-      this._showCheckinSuccessModal(target.name, newlyUnlocked);
+      this._showCheckinSuccessModal(target.name, newlyUnlocked, {
+        line: target.line,
+        isRevisit: !!result.isRevisit,
+        visitCount: result.visitCount || 1,
+        starTier: nextTier,
+        starUpgraded: nextTier.level > prevTier.level && prevTier.level > 0,
+        dailyMatched: dailyRes.matched,
+        dailyCompletedCount: dailyRes.completedCount,
+        dailyTotalCount: dailyRes.totalCount
+      });
       this.focusLineAndStation(target.line, target.name);
       if (this._lastLocation) {
         this.updateNearestFromCoords(this._lastLocation.latitude, this._lastLocation.longitude);
@@ -1288,6 +1356,7 @@ Qingkong
         this.checkAchievements();
         this.setData({ showStationSheet: false, stationSheetData: null });
         this.loadLineData(this.data.currentLine);
+        this.refreshDailyTasks();
         if (this._lastLocation) {
           this.updateNearestFromCoords(this._lastLocation.latitude, this._lastLocation.longitude);
         }
@@ -1342,6 +1411,7 @@ Qingkong
           this.checkAchievements();
           wx.showToast({ title: '撤销成功' });
           this.loadLineData(this.data.currentLine);
+          this.refreshDailyTasks();
           if (this._lastLocation) {
             this.updateNearestFromCoords(this._lastLocation.latitude, this._lastLocation.longitude);
           }

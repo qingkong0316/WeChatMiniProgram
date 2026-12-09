@@ -316,3 +316,71 @@
 .sheet-undo-btn:active {
   opacity: 0.8;
 }
+
+.sheet-status-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.sheet-star-badge {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+.sheet-panel--journal .sheet-star-badge {
+  color: #9A6324;
+  background: rgba(226, 184, 87, 0.22);
+}
+
+.sheet-panel--night .sheet-star-badge {
+  color: #FFE9A8;
+  background: rgba(255, 233, 168, 0.16);
+}
+
+.sheet-quiz-badge {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  font-weight: 600;
+}
+
+.sheet-panel--journal .sheet-quiz-badge {
+  color: #287D8C;
+  background: rgba(74, 178, 198, 0.16);
+}
+
+.sheet-panel--night .sheet-quiz-badge {
+  color: #7CE8FF;
+  background: rgba(124, 232, 255, 0.16);
+}
+
+.sheet-star-progress {
+  display: block;
+  font-size: 22rpx;
+  margin-bottom: 8rpx;
+}
+
+.sheet-panel--journal .sheet-star-progress {
+  color: var(--text-secondary, #8B7355);
+}
+
+.sheet-panel--night .sheet-star-progress {
+  color: rgba(255, 233, 168, 0.78);
+}
+
+.sheet-action-btn--quiz {
+  color: #7CE8FF;
+  background: rgba(124, 232, 255, 0.12);
+  border: 1rpx solid rgba(124, 232, 255, 0.32);
+}
+
+.sheet-panel--journal .sheet-action-btn--quiz {
+  color: #287D8C;
+  background: rgba(74, 178, 198, 0.12);
+  border: 1rpx solid rgba(74, 178, 198, 0.28);
+}

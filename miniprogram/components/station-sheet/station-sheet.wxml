@@ -23,15 +23,21 @@
       <view class="sheet-section sheet-section-status">
         <text class="sheet-section-label">打卡状态</text>
         <block wx:if="{{station.checked}}">
-          <text class="sheet-status-checked">✓ 已打卡</text>
-          <text class="sheet-status-time">{{station.checkTimeText}}</text>
+          <view class="sheet-status-badges">
+            <text class="sheet-status-checked">✓ 已打卡</text>
+            <text wx:if="{{station.starTier && station.starTier.badge}}" class="sheet-star-badge sheet-star-badge--lv{{station.starTier.level}}">{{station.starTier.badge}}</text>
+            <text wx:if="{{station.quizPassed}}" class="sheet-quiz-badge">◎ 星环已亮</text>
+          </view>
+          <text class="sheet-status-time">首次：{{station.checkTimeText}}</text>
+          <text wx:if="{{station.starTier && station.starTier.progressText}}" class="sheet-star-progress">{{station.starTier.progressText}}</text>
           <text wx:if="{{station.memo}}" class="sheet-status-memo">备注：{{station.memo}}</text>
         </block>
         <text wx:else class="sheet-status-unchecked">（未打卡）</text>
       </view>
     </scroll-view>
 
-    <view wx:if="{{showMapLink || showCheckinLink || (showUndo && station.checked)}}" class="sheet-footer">
+    <view wx:if="{{showMapLink || showCheckinLink || (showQuizLink && station.checked) || (showUndo && station.checked)}}" class="sheet-footer">
+      <view wx:if="{{showQuizLink && station.checked}}" class="sheet-action-btn sheet-action-btn--quiz" bindtap="onQuiz">{{station.quizPassed ? '回顾本站问答' : '挑战本站问答 · 点亮星环'}}</view>
       <view wx:if="{{showMapLink}}" class="sheet-action-btn sheet-action-btn--map" bindtap="onViewMap">在星图中查看</view>
       <view wx:if="{{showCheckinLink && !station.checked}}" class="sheet-action-btn sheet-action-btn--checkin" bindtap="onCheckin">去打卡</view>
       <view wx:if="{{showUndo && station.checked}}" class="sheet-undo-btn" bindtap="onUndo">撤销打卡</view>

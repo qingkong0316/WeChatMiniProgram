@@ -8,7 +8,9 @@ const {
   BACKUP_VERSION,
   normalizeBackup,
   mergeRecords,
-  mergeUnlockedIds
+  mergeUnlockedIds,
+  mergeQuizRecords,
+  mergeDailyTasksState
 } = require(path.join(__dirname, '../miniprogram/utils/backup.js'));
 
 let failed = 0;
@@ -21,7 +23,7 @@ function assert(cond, msg) {
   }
 }
 
-assert(BACKUP_VERSION === 1, '备份版本号为 1');
+assert(BACKUP_VERSION === 2, '备份版本号为 2');
 
 const invalid = normalizeBackup(null);
 assert(!invalid.ok && invalid.error, '空对象校验失败');
@@ -55,6 +57,25 @@ assert(merged.length === 3, '合并后 3 站');
 const renmin = merged.find(r => r.stationName === '人民广场');
 assert(renmin.checkInTime === 2000, '同名站保留更早打卡时间');
 assert(mergeUnlockedIds([1, 3], [2, 3]).join(',') === '1,2,3', '成就 ID 合并去重');
+
+// v2 合并：visitCount / quiz_records / daily_tasks_state
+const mergedVisits = mergeRecords(
+  [{ stationName: '人民广场', checkInTime: 1000, visitCount: 2, visitDates: ['2026-12-01', '2026-12-02'] }],
+  [{ stationName: '人民广场', checkInTime: 1000, visitCount: 1, visitDates: ['2026-12-03'] }]
+);
+assert(mergedVisits[0].visitCount === 3 && mergedVisits[0].visitDates.length === 3, '合并重访日期并更新 visitCount');
+
+const mergedQuiz = mergeQuizRecords(
+  { '人民广场': { correct: false, answeredAt: 100 } },
+  { '人民广场': { correct: true, answeredAt: 90 }, '徐家汇': { correct: true, answeredAt: 200 } }
+);
+assert(mergedQuiz['人民广场'].correct === true && mergedQuiz['徐家汇'].correct === true, '合并问答记录优先保留答对状态');
+
+const mergedDaily = mergeDailyTasksState(
+  { completedByDate: { '2026-12-09': ['人民广场'] }, totalCompleted: 1 },
+  { completedByDate: { '2026-12-09': ['徐家汇'], '2026-12-10': ['陆家嘴'] }, totalCompleted: 2 }
+);
+assert(mergedDaily.totalCompleted === 3 && mergedDaily.completedByDate['2026-12-09'].length === 2, '合并每日任务完成记录');
 
 if (failed > 0) {
   console.error(`\n${failed} 项未通过`);

@@ -89,6 +89,38 @@
       <text class="metro-map-trigger-chevron">＞</text>
     </view>
 
+    <!-- 快捷玩法入口：今天去哪 & 印章册 -->
+    <view class="explore-quick-row">
+      <view class="explore-quick-btn" bindtap="openDrawModal">
+        <text class="explore-quick-title">今天去哪</text>
+        <text class="explore-quick-sub">随机抽一站盲盒</text>
+      </view>
+      <view class="explore-quick-btn" bindtap="openStampBook">
+        <text class="explore-quick-title">车站印章册</text>
+        <text class="explore-quick-sub">已集 {{globalCheckedCount}} 枚</text>
+      </view>
+    </view>
+
+    <!-- 今日任务站 -->
+    <view wx:if="{{dailyTasks.length}}" class="daily-task-bar">
+      <view class="daily-task-header">
+        <text class="daily-task-label">今日任务</text>
+        <text class="daily-task-count {{dailyTasksAllDone ? 'is-done' : ''}}">{{dailyTasksDoneCount}}/{{dailyTasksTotal}}</text>
+      </view>
+      <view class="daily-task-chips">
+        <view
+          wx:for="{{dailyTasks}}"
+          wx:key="name"
+          class="daily-task-chip {{item.done ? 'is-done' : ''}}"
+          bindtap="onDailyTaskTap"
+          data-name="{{item.name}}"
+          data-line="{{item.line}}">
+          <text class="daily-task-chip-name">{{item.done ? '✓ ' : ''}}{{item.name}}</text>
+          <text class="daily-task-chip-line">{{item.lineLabel}}</text>
+        </view>
+      </view>
+    </view>
+
     <!-- 打卡操作 -->
     <view class="checkin-actions">
       <button
@@ -303,17 +335,24 @@
         <text class="checkin-star checkin-star--3">✦</text>
       </view>
       <view class="checkin-success-header">
-        <text class="checkin-success-title">打卡成功</text>
+        <text class="checkin-success-title">{{checkinSuccessIsRevisit ? '重访成功' : '打卡成功'}}</text>
         <view class="checkin-success-close" bindtap="closeCheckinSuccessModal">✕</view>
       </view>
       <view class="checkin-success-body">
-        <image class="checkin-success-emoji" src="/images/ui/icon-sparkle.png" mode="aspectFit" />
-        <text class="checkin-success-station">{{checkinSuccessStation}}</text>
+        <view class="checkin-stamp-seal" style="border-color: {{checkinSuccessStampColor}}; color: {{checkinSuccessStampColor}}">
+          <view class="checkin-stamp-inner" style="border-color: {{checkinSuccessStampColor}}">
+            <text class="checkin-stamp-tag">SH METRO</text>
+            <text class="checkin-stamp-name">{{checkinSuccessStation}}</text>
+            <text class="checkin-stamp-date">{{checkinSuccessStampDate}}</text>
+          </view>
+        </view>
+        <text wx:if="{{checkinSuccessStarBadge}}" class="checkin-success-star-badge">{{checkinSuccessStarBadge}}</text>
         <text wx:if="{{checkinSuccessQuote}}" class="checkin-success-quote">{{checkinSuccessQuote}}</text>
+        <text wx:if="{{checkinSuccessDailyBadge}}" class="checkin-success-daily">{{checkinSuccessDailyBadge}}</text>
         <text wx:if="{{checkinSuccessUnlocks}}" class="checkin-success-unlocks">{{checkinSuccessUnlocks}}</text>
-        <text class="checkin-success-sub">已记录本次打卡</text>
       </view>
-      <view class="checkin-success-footer">
+      <view class="checkin-success-footer checkin-success-footer--row">
+        <view class="checkin-success-btn checkin-success-btn--quiz" bindtap="openQuizFromCheckinSuccess">答一题·亮星环</view>
         <view class="checkin-success-btn" bindtap="closeCheckinSuccessModal">太棒了</view>
       </view>
     </view>
@@ -437,14 +476,80 @@
     </view>
   </view>
 
+  <!-- 「今天去哪」抽签弹层 -->
+  <view
+    class="draw-overlay {{showDrawModal ? 'is-open' : ''}}"
+    wx:if="{{drawOverlayVisible || showDrawModal}}"
+    catchtap="closeDrawModal">
+    <view class="draw-panel" catchtap="noop">
+      <view class="draw-panel-header">
+        <text class="draw-panel-title">今天去哪 · 地铁盲盒</text>
+        <view class="draw-panel-close" bindtap="closeDrawModal">✕</view>
+      </view>
+      <view class="draw-filter-row">
+        <view
+          wx:for="{{drawFilters}}"
+          wx:key="id"
+          class="draw-filter-chip {{drawFilter === item.id ? 'active' : ''}}"
+          bindtap="selectDrawFilter"
+          data-filter="{{item.id}}">{{item.label}}</view>
+      </view>
+      <view wx:if="{{drawResult}}" class="draw-result-card {{drawShaking ? 'is-shaking' : ''}}">
+        <view class="draw-result-top">
+          <text class="draw-result-tag">{{drawResult.allCompleted ? '全网重温签' : '推荐目的地'}}</text>
+          <text wx:if="{{drawResult.distanceText}}" class="draw-result-dist">{{drawResult.distanceText}}</text>
+        </view>
+        <text class="draw-result-name">{{drawResult.name}}</text>
+        <text class="draw-result-lines">{{drawResult.lineText}}</text>
+        <text class="draw-result-intro">{{drawResult.intro}}</text>
+        <text wx:if="{{drawResult.isFallback}}" class="draw-result-fallback">当前筛选暂无未打卡站，已从全网为你抽取</text>
+      </view>
+      <view class="draw-actions">
+        <view class="draw-btn draw-btn--secondary" bindtap="rerollDrawStation">换一签</view>
+        <view class="draw-btn draw-btn--secondary" bindtap="openDrawResultSheet">站点详情</view>
+        <view class="draw-btn draw-btn--primary" bindtap="openDrawResultInMap">去星图看</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 站点小问答弹层 -->
+  <view wx:if="{{showQuizModal && quizData}}" class="quiz-overlay" catchtap="closeQuizModal">
+    <view class="quiz-panel" catchtap="noop">
+      <view class="quiz-header">
+        <text class="quiz-title">{{quizData.stationName}} · 站点小问答</text>
+        <view class="quiz-close" bindtap="closeQuizModal">✕</view>
+      </view>
+      <text class="quiz-question">{{quizData.q}}</text>
+      <view class="quiz-options">
+        <view
+          wx:for="{{quizData.opts}}"
+          wx:key="*this"
+          wx:for-index="idx"
+          class="quiz-opt {{quizResult && idx === quizResult.correctIndex ? 'is-correct' : ''}} {{quizResult && quizSelectedIdx === idx && !quizResult.correct ? 'is-wrong' : ''}}"
+          bindtap="onSelectQuizOption"
+          data-idx="{{idx}}">
+          <text class="quiz-opt-letter">{{idx === 0 ? 'A' : (idx === 1 ? 'B' : (idx === 2 ? 'C' : 'D'))}}</text>
+          <text class="quiz-opt-text">{{item}}</text>
+        </view>
+      </view>
+      <view wx:if="{{quizResult}}" class="quiz-feedback {{quizResult.correct ? 'is-correct' : 'is-wrong'}}">
+        <text class="quiz-feedback-title">{{quizResult.newlyPassed ? '◎ 回答正确！已为本站星星点亮星环' : (quizResult.correct ? '✓ 回答正确！星环熠熠生辉' : '✕ 差一点，下次再来挑战')}}</text>
+        <text class="quiz-feedback-tip">{{quizResult.tip}}</text>
+      </view>
+      <view wx:if="{{quizResult}}" class="quiz-done-btn" bindtap="closeQuizModal">完成</view>
+    </view>
+  </view>
+
   <station-sheet
     visible="{{showStationSheet}}"
     theme="journal"
     station="{{stationSheetData}}"
     showUndo="{{true}}"
     showMapLink="{{true}}"
+    showQuizLink="{{true}}"
     bind:close="closeStationSheet"
     bind:viewmap="onViewMapFromSheet"
     bind:undo="onUndoFromSheet"
+    bind:quiz="openQuizFromSheet"
   />
 </view>

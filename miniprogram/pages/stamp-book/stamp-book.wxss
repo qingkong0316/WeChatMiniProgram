@@ -1,0 +1,255 @@
+page {
+  height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.stamp-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.stamp-header {
+  flex-shrink: 0;
+  padding: 20rpx 24rpx 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stamp-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.stamp-header-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stamp-header-sub {
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.stamp-filter-toggle {
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  background: var(--bg-muted);
+  border: 1rpx solid var(--border);
+}
+
+.stamp-filter-toggle.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: rgba(193, 127, 89, 0.45);
+  font-weight: 600;
+}
+
+.stamp-line-scroll {
+  flex-shrink: 0;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.stamp-line-row {
+  display: inline-flex;
+  gap: 12rpx;
+  padding: 6rpx 24rpx 14rpx;
+}
+
+.stamp-line-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1.5rpx solid var(--border);
+}
+
+.stamp-line-tab.active {
+  font-weight: 600;
+  background: var(--bg-surface);
+}
+
+.stamp-line-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+}
+
+.stamp-line-ratio {
+  font-size: 19rpx;
+  opacity: 0.72;
+}
+
+.stamp-page-banner {
+  flex-shrink: 0;
+  margin: 0 24rpx 14rpx;
+  padding: 14rpx 20rpx;
+  border-radius: 14rpx;
+  background: var(--bg-surface);
+  border: 1rpx solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.stamp-page-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+}
+
+.stamp-page-line {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.stamp-page-count {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.stamp-grid-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 0 24rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.stamp-empty {
+  text-align: center;
+  padding: 100rpx 32rpx;
+  font-size: 26rpx;
+  color: var(--text-muted);
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18rpx;
+  padding-bottom: 40rpx;
+}
+
+.stamp-cell {
+  background: var(--bg-surface);
+  border: 1rpx solid var(--border);
+  border-radius: 18rpx;
+  padding: 18rpx 10rpx 14rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  box-shadow: var(--shadow);
+}
+
+.stamp-cell:active {
+  opacity: 0.78;
+}
+
+.stamp-seal {
+  width: 152rpx;
+  height: 152rpx;
+  padding: 8rpx;
+  box-sizing: border-box;
+  border: 3rpx dashed rgba(139, 115, 85, 0.28);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-seal--round {
+  border-radius: 50%;
+}
+
+.stamp-seal--rect {
+  border-radius: 20rpx;
+}
+
+.stamp-seal.is-inked {
+  border-style: solid;
+  border-width: 4rpx;
+  background: rgba(250, 247, 242, 0.7);
+  transform: rotate(-4deg);
+}
+
+.stamp-seal-inner {
+  width: 100%;
+  height: 100%;
+  border: 1.5rpx solid rgba(139, 115, 85, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.stamp-seal--round .stamp-seal-inner {
+  border-radius: 50%;
+}
+
+.stamp-seal--rect .stamp-seal-inner {
+  border-radius: 14rpx;
+}
+
+.stamp-code {
+  font-size: 16rpx;
+  letter-spacing: 1rpx;
+  opacity: 0.85;
+}
+
+.stamp-name {
+  font-size: 23rpx;
+  font-weight: 700;
+  margin: 4rpx 0;
+  max-width: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stamp-date {
+  font-size: 16rpx;
+  opacity: 0.8;
+}
+
+.stamp-meta-row {
+  min-height: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+}
+
+.stamp-star-tag {
+  font-size: 18rpx;
+  color: #9A6324;
+  background: rgba(226, 184, 87, 0.2);
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+}
+
+.stamp-ring-tag {
+  font-size: 18rpx;
+  color: #287D8C;
+  font-weight: 700;
+}
+
+.stamp-dist-tag {
+  font-size: 18rpx;
+  color: var(--text-muted);
+}

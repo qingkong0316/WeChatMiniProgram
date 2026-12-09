@@ -25,6 +25,10 @@ Component({
     showCheckinLink: {
       type: Boolean,
       value: false
+    },
+    showQuizLink: {
+      type: Boolean,
+      value: false
     }
   },
 
@@ -78,6 +82,10 @@ Component({
 
     onCheckin() {
       this.triggerEvent('checkin');
+    },
+
+    onQuiz() {
+      this.triggerEvent('quiz');
     },
 
     _scheduleClose() {

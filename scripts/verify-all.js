@@ -14,7 +14,11 @@ const SCRIPTS = [
   'verify-achievements.js',
   'verify-station-intros.js',
   'verify-metro-schematic.js',
-  'verify-lines.js'
+  'verify-lines.js',
+  'verify-daily-tasks.js',
+  'verify-station-draw.js',
+  'verify-star-growth.js',
+  'verify-station-quizzes.js'
 ];
 
 let failed = 0;

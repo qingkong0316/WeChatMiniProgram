@@ -1,3 +1,4 @@
+const { allLines } = require('../../data/lines.js');
 const {
   schematicLines,
   schematicStations
@@ -5,6 +6,9 @@ const {
 const checkin = require('../../utils/checkin.js');
 const metroMapState = require('../../utils/metroMapState.js');
 const renderer = require('../../utils/metroMapRenderer.js');
+const posterRenderer = require('../../utils/posterRenderer.js');
+const dailyTasks = require('../../utils/dailyTasks.js');
+const stationQuiz = require('../../utils/stationQuiz.js');
 
 const ALL_VIEW_INITIAL_SCALE_FACTOR = 3.24;
 /** 选中单线时留边，使整线落在画布内（< 1 表示缩小以留边距） */
@@ -102,6 +106,12 @@ Page({
     },
     showStationSheet: false,
     stationSheetData: null,
+    showPosterModal: false,
+    posterTempPath: '',
+    showQuizModal: false,
+    quizData: null,
+    quizSelectedIdx: -1,
+    quizResult: null,
     globalCheckedCount: 0,
     globalTotalCount: 0
   },
@@ -130,6 +140,7 @@ Page({
     });
     this._transferMap = metroMapState.getTransferMap();
     this._records = checkin.getRecords();
+    this._refreshOverlayCaches();
     this._tick = 0;
     this._scale = 1;
     this._minScale = 0.1;
@@ -162,6 +173,7 @@ Page({
 
   onShow() {
     this._records = checkin.getRecords();
+    this._refreshOverlayCaches();
     const global = computeGlobalProgress();
     this.setData(global);
     this._startAnimLoop();
@@ -722,13 +734,24 @@ Page({
       renderer.drawLitPathSegment(ctx, seg.line, seg.points, tick);
     });
 
+    const visitCountMap = this._visitCountMap || {};
+    const quizPassedSet = this._quizPassedSet || new Set();
+    const pendingDailySet = this._pendingDailySet || new Set();
+
     schematicStations.forEach(st => {
+      if (pendingDailySet.has(st.name)) {
+        renderer.drawDailyTaskMarker(ctx, st, tick);
+      }
       if (!checkedSet.has(st.name)) return;
       if (!this._shouldShowLitStation(st, checkedSet, weekNewSet)) return;
+      const drawOpts = {
+        visits: visitCountMap[st.name] || 1,
+        hasRing: quizPassedSet.has(st.name)
+      };
       if (st.lines.length > 1) {
-        renderer.drawLitMoon(ctx, st, tick);
+        renderer.drawLitMoon(ctx, st, tick, drawOpts);
       } else {
-        renderer.drawLitStar(ctx, st, tick);
+        renderer.drawLitStar(ctx, st, tick, drawOpts);
       }
     });
 
@@ -915,6 +938,7 @@ Page({
         if (!res.confirm) return;
         checkin.removeRecordsByName(stationSheetData.name);
         this._records = checkin.getRecords();
+        this._refreshOverlayCaches();
         const global = computeGlobalProgress();
         this.setData({
           showStationSheet: false,
@@ -939,5 +963,170 @@ Page({
     };
     this.setData({ showStationSheet: false, stationSheetData: null });
     wx.navigateBack();
+  },
+
+  noop() {},
+
+  _refreshOverlayCaches() {
+    const visitCountMap = {};
+    (this._records || []).forEach(r => {
+      visitCountMap[r.stationName] = checkin.getVisitCount(r);
+    });
+    this._visitCountMap = visitCountMap;
+    try {
+      const qMap = wx.getStorageSync('quiz_records') || {};
+      this._quizPassedSet = new Set(
+        Object.entries(qMap).filter(([, v]) => v && v.correct).map(([k]) => k)
+      );
+    } catch (e) {
+      this._quizPassedSet = new Set();
+    }
+    const todaySnap = dailyTasks.getTodayTasksSnapshot(allLines, this._records || []);
+    this._pendingDailySet = new Set(todaySnap.tasks.filter(t => !t.done).map(t => t.name));
+  },
+
+  closePosterModal() {
+    this.setData({ showPosterModal: false });
+  },
+
+  onOpenQuizFromSheet() {
+    const st = this.data.stationSheetData;
+    if (!st || !st.name) return;
+    const quiz = stationQuiz.getQuizForStation(st.name);
+    if (!quiz) {
+      wx.showToast({ title: '暂无本站题目', icon: 'none' });
+      return;
+    }
+    this.setData({
+      showStationSheet: false,
+      showQuizModal: true,
+      quizData: quiz,
+      quizSelectedIdx: -1,
+      quizResult: null
+    });
+  },
+
+  onSelectQuizOption(event) {
+    if (this.data.quizResult) return;
+    const idx = Number(event.currentTarget.dataset.idx);
+    const quiz = this.data.quizData;
+    if (!quiz || isNaN(idx)) return;
+    const res = stationQuiz.submitQuizAnswer(quiz.stationName, idx);
+    if (!res.ok) return;
+    this.setData({ quizSelectedIdx: idx, quizResult: res });
+    if (res.newlyPassed) {
+      this._refreshOverlayCaches();
+      this._scheduleDraw();
+      try { wx.vibrateShort({ type: 'medium' }); } catch (e) {}
+    }
+  },
+
+  closeQuizModal() {
+    this.setData({
+      showQuizModal: false,
+      quizData: null,
+      quizSelectedIdx: -1,
+      quizResult: null
+    });
+  },
+
+  onGeneratePoster() {
+    if (this._posterBusy) return;
+    this._posterBusy = true;
+    wx.showLoading({ title: '绘制星图中…', mask: true });
+    const query = wx.createSelectorQuery().in(this);
+    query.select('#posterCanvas').fields({ node: true, size: true }).exec(res => {
+      const node = res && res[0] && res[0].node;
+      if (!node) {
+        this._posterBusy = false;
+        wx.hideLoading();
+        wx.showToast({ title: '画布初始化失败', icon: 'none' });
+        return;
+      }
+      const dpr = 2;
+      const w = posterRenderer.POSTER_WIDTH;
+      const h = posterRenderer.POSTER_HEIGHT;
+      node.width = w * dpr;
+      node.height = h * dpr;
+      const ctx = node.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const records = checkin.getRecords();
+      const visitCountMap = {};
+      records.forEach(r => { visitCountMap[r.stationName] = checkin.getVisitCount(r); });
+      let unlockedCount = 0;
+      let quizRecords = {};
+      try {
+        const ach = wx.getStorageSync('achievement_unlocked');
+        unlockedCount = (ach && Array.isArray(ach.unlockedIds)) ? ach.unlockedIds.length : 0;
+        quizRecords = wx.getStorageSync('quiz_records') || {};
+      } catch (e) {
+        // ignore
+      }
+      const quizPassedSet = new Set(
+        Object.entries(quizRecords).filter(([, v]) => v && v.correct).map(([k]) => k)
+      );
+      const now = new Date();
+      const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} · 上海轨道交通`;
+
+      posterRenderer.drawSharePoster(ctx, {
+        width: w,
+        height: h,
+        records,
+        allLines,
+        schematicLines,
+        schematicStations,
+        unlockedCount,
+        quizPassedCount: quizPassedSet.size,
+        dateText,
+        visitCountMap,
+        quizPassedSet
+      });
+
+      wx.canvasToTempFilePath({
+        canvas: node,
+        x: 0,
+        y: 0,
+        width: w,
+        height: h,
+        destWidth: w * dpr,
+        destHeight: h * dpr,
+        fileType: 'png',
+        success: (out) => {
+          this._posterBusy = false;
+          wx.hideLoading();
+          this.setData({ showPosterModal: true, posterTempPath: out.tempFilePath });
+        },
+        fail: () => {
+          this._posterBusy = false;
+          wx.hideLoading();
+          wx.showToast({ title: '海报导出失败', icon: 'none' });
+        }
+      });
+    });
+  },
+
+  savePosterToAlbum() {
+    const filePath = this.data.posterTempPath;
+    if (!filePath) return;
+    wx.saveImageToPhotosAlbum({
+      filePath,
+      success: () => {
+        wx.showToast({ title: '已保存到相册', icon: 'success' });
+      },
+      fail: (err) => {
+        if (err && /auth deny|authorize/i.test(err.errMsg || '')) {
+          wx.showModal({
+            title: '需要相册权限',
+            content: '保存海报需要允许访问相册，是否前往设置开启？',
+            success: (r) => {
+              if (r.confirm) wx.openSetting();
+            }
+          });
+        } else {
+          wx.showToast({ title: '保存取消或失败', icon: 'none' });
+        }
+      }
+    });
   }
 });
