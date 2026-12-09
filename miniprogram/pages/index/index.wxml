@@ -80,44 +80,22 @@
       <text class="next-achievement-chevron">›</text>
     </view>
 
-    <view class="metro-map-trigger" bindtap="openMetroMap">
-      <image class="metro-map-trigger-icon" src="/images/ui/icon-metro-map.png" mode="aspectFit" />
-      <view class="metro-map-trigger-text">
-        <text class="metro-map-trigger-title">查看星图线路</text>
-        <text class="metro-map-trigger-sub">已点亮 {{globalCheckedCount}} / {{globalTotalCount}} 站</text>
-      </view>
-      <text class="metro-map-trigger-chevron">＞</text>
-    </view>
-
-    <!-- 快捷玩法入口：今天去哪 & 印章册 -->
-    <view class="explore-quick-row">
-      <view class="explore-quick-btn" bindtap="openDrawModal">
-        <text class="explore-quick-title">今天去哪</text>
-        <text class="explore-quick-sub">随机抽一站盲盒</text>
-      </view>
-      <view class="explore-quick-btn" bindtap="openStampBook">
-        <text class="explore-quick-title">车站印章册</text>
-        <text class="explore-quick-sub">已集 {{globalCheckedCount}} 枚</text>
-      </view>
-    </view>
-
-    <!-- 今日任务站 -->
-    <view wx:if="{{dailyTasks.length}}" class="daily-task-bar">
-      <view class="daily-task-header">
-        <text class="daily-task-label">今日任务</text>
-        <text class="daily-task-count {{dailyTasksAllDone ? 'is-done' : ''}}">{{dailyTasksDoneCount}}/{{dailyTasksTotal}}</text>
-      </view>
-      <view class="daily-task-chips">
-        <view
-          wx:for="{{dailyTasks}}"
-          wx:key="name"
-          class="daily-task-chip {{item.done ? 'is-done' : ''}}"
-          bindtap="onDailyTaskTap"
-          data-name="{{item.name}}"
-          data-line="{{item.line}}">
-          <text class="daily-task-chip-name">{{item.done ? '✓ ' : ''}}{{item.name}}</text>
-          <text class="daily-task-chip-line">{{item.lineLabel}}</text>
+    <!-- 双联快捷入口：星图线路 / 今日探索 -->
+    <view class="hub-quick-row">
+      <view class="hub-quick-item hub-quick-item--map" bindtap="openMetroMap">
+        <image class="hub-quick-icon" src="/images/ui/icon-metro-map.png" mode="aspectFit" />
+        <view class="hub-quick-text">
+          <text class="hub-quick-title">星图线路</text>
+          <text class="hub-quick-sub">已点亮 {{globalCheckedCount}}/{{globalTotalCount}}</text>
         </view>
+        <text class="hub-quick-chevron">›</text>
+      </view>
+      <view class="hub-quick-item hub-quick-item--explore" bindtap="openDrawModal">
+        <view class="hub-quick-text">
+          <text class="hub-quick-title">今日探索</text>
+          <text class="hub-quick-sub {{dailyTasksAllDone ? 'is-done' : ''}}">任务 {{dailyTasksDoneCount}}/{{dailyTasksTotal}} · 抽签</text>
+        </view>
+        <text class="hub-quick-chevron">›</text>
       </view>
     </view>
 
@@ -339,13 +317,8 @@
         <view class="checkin-success-close" bindtap="closeCheckinSuccessModal">✕</view>
       </view>
       <view class="checkin-success-body">
-        <view class="checkin-stamp-seal" style="border-color: {{checkinSuccessStampColor}}; color: {{checkinSuccessStampColor}}">
-          <view class="checkin-stamp-inner" style="border-color: {{checkinSuccessStampColor}}">
-            <text class="checkin-stamp-tag">SH METRO</text>
-            <text class="checkin-stamp-name">{{checkinSuccessStation}}</text>
-            <text class="checkin-stamp-date">{{checkinSuccessStampDate}}</text>
-          </view>
-        </view>
+        <image class="checkin-success-emoji" src="/images/ui/icon-sparkle.png" mode="aspectFit" />
+        <text class="checkin-success-station">{{checkinSuccessStation}}</text>
         <text wx:if="{{checkinSuccessStarBadge}}" class="checkin-success-star-badge">{{checkinSuccessStarBadge}}</text>
         <text wx:if="{{checkinSuccessQuote}}" class="checkin-success-quote">{{checkinSuccessQuote}}</text>
         <text wx:if="{{checkinSuccessDailyBadge}}" class="checkin-success-daily">{{checkinSuccessDailyBadge}}</text>
@@ -476,16 +449,39 @@
     </view>
   </view>
 
-  <!-- 「今天去哪」抽签弹层 -->
+  <!-- 「今日探索」合并弹层（今日任务 + 抽签盲盒） -->
   <view
     class="draw-overlay {{showDrawModal ? 'is-open' : ''}}"
     wx:if="{{drawOverlayVisible || showDrawModal}}"
     catchtap="closeDrawModal">
     <view class="draw-panel" catchtap="noop">
       <view class="draw-panel-header">
-        <text class="draw-panel-title">今天去哪 · 地铁盲盒</text>
+        <text class="draw-panel-title">今日探索</text>
         <view class="draw-panel-close" bindtap="closeDrawModal">✕</view>
       </view>
+
+      <!-- 今日任务（每日 3 站） -->
+      <view wx:if="{{dailyTasks.length}}" class="explore-daily-box">
+        <view class="daily-task-header">
+          <text class="daily-task-label">今日任务站</text>
+          <text class="daily-task-count {{dailyTasksAllDone ? 'is-done' : ''}}">{{dailyTasksDoneCount}}/{{dailyTasksTotal}} 已完成</text>
+        </view>
+        <view class="daily-task-chips">
+          <view
+            wx:for="{{dailyTasks}}"
+            wx:key="name"
+            class="daily-task-chip {{item.done ? 'is-done' : ''}}"
+            bindtap="onDailyTaskTap"
+            data-name="{{item.name}}"
+            data-line="{{item.line}}">
+            <text class="daily-task-chip-name">{{item.done ? '✓ ' : ''}}{{item.name}}</text>
+            <text class="daily-task-chip-line">{{item.lineLabel}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 手气抽一签 -->
+      <view class="draw-section-label">手气抽一签</view>
       <view class="draw-filter-row">
         <view
           wx:for="{{drawFilters}}"

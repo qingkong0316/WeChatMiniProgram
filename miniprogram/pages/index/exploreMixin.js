@@ -22,6 +22,9 @@ const exploreMixin = {
     const name = event.currentTarget.dataset.name;
     const line = event.currentTarget.dataset.line || this.data.currentLine;
     if (!name) return;
+    if (this.data.showDrawModal) {
+      this.closeDrawModal();
+    }
     const detail = metroMapState.getStationDetail(name, checkin.getRecords(), this._transferMap);
     this.setData({
       showStationSheet: true,
@@ -100,10 +103,6 @@ const exploreMixin = {
       stationSheetData: detail,
       stationSheetLine: st.line
     });
-  },
-
-  openStampBook() {
-    wx.navigateTo({ url: '/pages/stamp-book/stamp-book' });
   },
 
   openStationQuiz(stationName) {

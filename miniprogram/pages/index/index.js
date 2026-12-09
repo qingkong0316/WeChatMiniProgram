@@ -14,7 +14,6 @@ const { statsSheetMethods } = require('./statsSheet.js');
 const { exploreMixin, DRAW_FILTERS } = require('./exploreMixin.js');
 const dailyTasks = require('../../utils/dailyTasks.js');
 const starGrowth = require('../../utils/starGrowth.js');
-const stampMeta = require('../../utils/stampMeta.js');
 const { schematicStations } = require('../../data/metroSchematic.js');
 
 const CHECKIN_RADIUS = 200;
@@ -250,8 +249,6 @@ Page({
     checkinSuccessUnlocks: '',
     checkinSuccessDailyBadge: '',
     checkinSuccessStarBadge: '',
-    checkinSuccessStampColor: '#C17F59',
-    checkinSuccessStampDate: '',
     checkinSuccessIsRevisit: false,
     locationFailed: false,
     locationFarAway: false,
@@ -1171,10 +1168,7 @@ Qingkong
     const starTier = extra.starTier || starGrowth.getStarTier(extra.visitCount || 1);
     const checkinSuccessStarBadge = extra.starUpgraded
       ? `✨ 星星升级为 ${starTier.badge}（第${extra.visitCount}次）`
-      : (extra.isRevisit ? `${starTier.badge} · 累计造访 ${extra.visitCount} 次` : `${starTier.badge} · 已盖章入册`);
-    const lineKey = extra.line || resolveStationLineKey(stationName, '');
-    const checkinSuccessStampColor = stampMeta.getLineColor(lineKey);
-    const checkinSuccessStampDate = stampMeta.formatStampDate(Date.now());
+      : (extra.isRevisit ? `${starTier.badge} · 累计造访 ${extra.visitCount} 次` : `${starTier.badge} · 已点亮星图`);
     try {
       wx.vibrateShort({ type: 'light' });
     } catch (e) {
@@ -1186,8 +1180,6 @@ Qingkong
       checkinSuccessUnlocks,
       checkinSuccessDailyBadge,
       checkinSuccessStarBadge,
-      checkinSuccessStampColor,
-      checkinSuccessStampDate,
       checkinSuccessIsRevisit: !!extra.isRevisit,
       checkinSuccessOverlayVisible: true,
       showCheckinSuccessModal: false
