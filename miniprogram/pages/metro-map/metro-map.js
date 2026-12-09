@@ -1,30 +1,69 @@
 const { allLines } = require('../../data/lines.js');
-const {
-  schematicLines,
-  schematicStations
-} = require('../../data/metroSchematic.js');
+const { schematicLines, schematicStations } = require('../../data/metroSchematic.js');
 const checkin = require('../../utils/checkin.js');
 const metroMapState = require('../../utils/metroMapState.js');
 const renderer = require('../../utils/metroMapRenderer.js');
 const posterRenderer = require('../../utils/posterRenderer.js');
-const dailyTasks = require('../../utils/dailyTasks.js');
 const stationQuiz = require('../../utils/stationQuiz.js');
+const starGrowth = require('../../utils/starGrowth.js');
+const { getDistance } = require('../../utils/geo.js');
 
-const ALL_VIEW_INITIAL_SCALE_FACTOR = 3.24;
-/** 选中单线时留边，使整线落在画布内（< 1 表示缩小以留边距） */
-const LINE_FIT_MARGIN = 0.88;
-const MAX_SCALE_MULTIPLIER = 5.5;
-/** 最小缩放：相对 cover 再缩小，便于看全网；不低于 contain 的 92% */
-const MIN_SCALE_COVER_FACTOR = 0.72;
-const LINE_LABEL_SCALE_FACTOR = 1.06;
-/** 聚焦单站时相对 baseScale 的放大倍数，确保站名可读 */
-const STATION_FOCUS_SCALE_MULTIPLIER = 2.85;
-const STATION_FOCUS_LABEL_MARGIN = 1.25;
-const HIT_RADIUS = 32;
+const ALL_VIEW_INITIAL_SCALE_FACTOR = 1.48;
+const LINE_FIT_MARGIN = 0.86;
+const MAX_SCALE_MULTIPLIER = 7.5;
+const MIN_SCALE_CONTAIN_FACTOR = 1.0;
+const STATION_FOCUS_SCALE_MULTIPLIER = 3.6;
+const HIT_RADIUS = 30;
 const INIT_RETRY_MS = 80;
 const MAX_INIT_RETRIES = 8;
 
-const FILTER_DIM_ALPHA = 0.15;
+const LINE_COLOR_MAP = (() => {
+  const m = {};
+  schematicLines.forEach(l => {
+    if (!m[l.key]) m[l.key] = l.color;
+  });
+  return m;
+})();
+
+const SCHEMATIC_BY_NAME = (() => {
+  const m = new Map();
+  schematicStations.forEach(s => m.set(s.name, s));
+  return m;
+})();
+
+const UNIQUE_GEO_STATIONS = (() => {
+  const m = new Map();
+  Object.entries(allLines).forEach(([lineKey, list]) => {
+    list.forEach(s => {
+      if (!m.has(s.name) && SCHEMATIC_BY_NAME.has(s.name)) {
+        const sch = SCHEMATIC_BY_NAME.get(s.name);
+        m.set(s.name, {
+          name: s.name,
+          latitude: s.latitude,
+          longitude: s.longitude,
+          x: sch.x,
+          y: sch.y,
+          line: lineKey
+        });
+      }
+    });
+  });
+  return Array.from(m.values());
+})();
+
+const LINE_BOUNDS_LIST = schematicLines.map(line => {
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  (line.points || []).forEach(p => {
+    if (p[0] < minX) minX = p[0];
+    if (p[1] < minY) minY = p[1];
+    if (p[0] > maxX) maxX = p[0];
+    if (p[1] > maxY) maxY = p[1];
+  });
+  return { line, bounds: { minX, minY, maxX, maxY } };
+});
 
 function getWeekStartMonday(refDate = new Date()) {
   const d = new Date(refDate.getFullYear(), refDate.getMonth(), refDate.getDate());
@@ -38,9 +77,7 @@ function getWeekStartMonday(refDate = new Date()) {
 function buildWeekNewSet(records) {
   const start = getWeekStartMonday();
   const set = new Set();
-  records.forEach(r => {
-    if (r.checkInTime >= start) set.add(r.stationName);
-  });
+  records.forEach(r => { if (r.checkInTime >= start) set.add(r.stationName); });
   return set;
 }
 
@@ -74,36 +111,86 @@ function computeContentBounds() {
     maxX = Math.max(maxX, s.x);
     maxY = Math.max(maxY, s.y);
   });
-  const pad = 60;
-  return {
-    minX: minX - pad,
-    minY: minY - pad,
-    maxX: maxX + pad,
-    maxY: maxY + pad
-  };
+  const pad = 65;
+  return { minX: minX - pad, minY: minY - pad, maxX: maxX + pad, maxY: maxY + pad };
 }
 
 const CONTENT_BOUNDS = computeContentBounds();
+const ASTROLABE_ANCHOR = SCHEMATIC_BY_NAME.get('人民广场') || { x: 1671, y: 1204 };
 
-function computeGlobalProgress() {
-  const names = new Set();
-  schematicStations.forEach(s => names.add(s.name));
-  const checked = metroMapState.buildCheckedNameSet(checkin.getRecords());
-  const globalTotalCount = names.size;
-  const globalCheckedCount = checked.size;
-  return { globalCheckedCount, globalTotalCount };
+function formatShortDate(ts) {
+  if (typeof ts !== 'number') return '';
+  const d = new Date(ts);
+  return `${d.getMonth() + 1}.${d.getDate()}`;
+}
+
+function computeScopeProgress(records, filterLine) {
+  const checked = metroMapState.buildCheckedNameSet(records);
+  if (!filterLine) {
+    const total = SCHEMATIC_BY_NAME.size;
+    const hit = checked.size;
+    const pct = total > 0 ? Math.round((hit / total) * 100) : 0;
+    return {
+      progressTitle: '全网星图',
+      progressColor: '#FFE9A8',
+      scopeCheckedCount: hit,
+      scopeTotalCount: total,
+      scopePercent: pct
+    };
+  }
+  const lineStations = allLines[filterLine] || [];
+  const total = lineStations.length;
+  const hit = lineStations.filter(s => checked.has(s.name)).length;
+  const pct = total > 0 ? Math.round((hit / total) * 100) : 0;
+  return {
+    progressTitle: metroMapState.formatLineLabel(filterLine),
+    progressColor: LINE_COLOR_MAP[filterLine] || '#FFE9A8',
+    scopeCheckedCount: hit,
+    scopeTotalCount: total,
+    scopePercent: pct
+  };
+}
+
+function mapCoordsToSchematic(lat, lng) {
+  if (!UNIQUE_GEO_STATIONS.length) return null;
+  const ranked = UNIQUE_GEO_STATIONS.map(st => ({
+    st,
+    dist: getDistance(lat, lng, st.latitude, st.longitude)
+  })).sort((a, b) => a.dist - b.dist);
+  if (ranked[0].dist > 35000) return { farAway: true, nearest: ranked[0].st };
+  if (ranked[0].dist <= 220) {
+    return { x: ranked[0].st.x, y: ranked[0].st.y, nearest: ranked[0].st, farAway: false };
+  }
+  const top = ranked.slice(0, 3);
+  let wSum = 0;
+  let wx = 0;
+  let wy = 0;
+  top.forEach(item => {
+    const w = 1 / Math.max(item.dist, 50);
+    wSum += w;
+    wx += item.st.x * w;
+    wy += item.st.y * w;
+  });
+  return { x: wx / wSum, y: wy / wSum, nearest: ranked[0].st, farAway: false };
 }
 
 Page({
   data: {
     filterLine: '',
-    filterLineKeys: [],
-    filterLabels: {},
-    filterTags: {
-      unchecked: false,
-      transfer: false,
-      weekNew: false
-    },
+    filterLineItems: [],
+    activeTag: '',
+    showLegend: false,
+    showTrail: true,
+    recentTrail: [],
+    showSearchBar: false,
+    searchQuery: '',
+    searchResults: [],
+    locatingUser: false,
+    progressTitle: '全网星图',
+    progressColor: '#FFE9A8',
+    scopeCheckedCount: 0,
+    scopeTotalCount: 0,
+    scopePercent: 0,
     showStationSheet: false,
     stationSheetData: null,
     showPosterModal: false,
@@ -111,19 +198,15 @@ Page({
     showQuizModal: false,
     quizData: null,
     quizSelectedIdx: -1,
-    quizResult: null,
-    globalCheckedCount: 0,
-    globalTotalCount: 0
+    quizResult: null
   },
 
   onLoad(options) {
     this._pendingFocus = options.focus ? decodeURIComponent(options.focus) : '';
     this._pendingFocusLine = options.line ? decodeURIComponent(options.line) : '';
     if (this._pendingFocus && !this._pendingFocusLine) {
-      const st = schematicStations.find(s => s.name === this._pendingFocus);
-      if (st && st.lines.length) {
-        this._pendingFocusLine = st.lines[0];
-      }
+      const st = SCHEMATIC_BY_NAME.get(this._pendingFocus);
+      if (st && st.lines.length) this._pendingFocusLine = st.lines[0];
     }
     const keys = [];
     const seen = new Set();
@@ -133,14 +216,16 @@ Page({
         keys.push(l.key);
       }
     });
-    const filterLineKeys = sortLineKeys(keys);
-    const filterLabels = {};
-    filterLineKeys.forEach(k => {
-      filterLabels[k] = metroMapState.formatLineLabel(k);
-    });
+    const filterLineItems = sortLineKeys(keys).map(k => ({
+      key: k,
+      label: metroMapState.formatLineLabel(k),
+      color: LINE_COLOR_MAP[k] || '#E8ECFF'
+    }));
+
     this._transferMap = metroMapState.getTransferMap();
     this._records = checkin.getRecords();
     this._refreshOverlayCaches();
+    this._userSchematicPos = null;
     this._tick = 0;
     this._scale = 1;
     this._minScale = 0.1;
@@ -152,19 +237,14 @@ Page({
     this._drawPending = false;
     this._initRetries = 0;
     this._interacting = false;
-    this._mapCacheKey = '';
-    this._offCanvas = null;
 
-    const global = computeGlobalProgress();
-    const nextData = {
-      filterLineKeys,
-      filterLabels,
-      ...global
-    };
-    if (this._pendingFocusLine) {
-      nextData.filterLine = this._pendingFocusLine;
-    }
-    this.setData(nextData);
+    const filterLine = this._pendingFocusLine || '';
+    this.setData({
+      filterLine,
+      filterLineItems,
+      recentTrail: this._recentTrail || [],
+      ...computeScopeProgress(this._records, filterLine)
+    });
   },
 
   onReady() {
@@ -174,15 +254,14 @@ Page({
   onShow() {
     this._records = checkin.getRecords();
     this._refreshOverlayCaches();
-    const global = computeGlobalProgress();
-    this.setData(global);
-    this._startAnimLoop();
-
+    this.setData({
+      recentTrail: this._recentTrail || [],
+      ...computeScopeProgress(this._records, this.data.filterLine)
+    });
     if (this._canvasReady && this._canvasW) {
       this._scheduleDraw();
       return;
     }
-
     if (this._initTimer) clearTimeout(this._initTimer);
     this._initTimer = setTimeout(() => {
       if (!this._canvasReady) {
@@ -193,90 +272,57 @@ Page({
   },
 
   onHide() {
-    this._stopAnimLoop();
     if (this._initTimer) {
       clearTimeout(this._initTimer);
       this._initTimer = null;
     }
   },
 
-  onUnload() {
-    this._stopAnimLoop();
-  },
+  onUnload() {},
 
-  _startAnimLoop() {
-    this._stopAnimLoop();
-    const loop = () => {
-      if (!this._interacting) {
-        this._tick = Date.now();
-        this._scheduleDraw();
-      }
-      this._animFrame = setTimeout(loop, this._interacting ? 250 : 100);
-    };
-    loop();
-  },
+  _startAnimLoop() {},
 
-  _stopAnimLoop() {
-    if (this._animFrame) {
-      clearTimeout(this._animFrame);
-      this._animFrame = null;
-    }
-  },
+  _stopAnimLoop() {},
 
   _initCanvas() {
     this._canvasReady = false;
-    const query = wx.createSelectorQuery();
-    query.select('#metroCanvas')
-      .fields({ node: true, size: true })
-      .exec((res) => {
-        if (!res || !res[0] || !res[0].node) {
-          this._retryInit();
-          return;
-        }
-        if (!res[0].width || !res[0].height) {
-          this._retryInit();
-          return;
-        }
+    wx.createSelectorQuery().select('#metroCanvas').fields({ node: true, size: true }).exec((res) => {
+      if (!res || !res[0] || !res[0].node || !res[0].width || !res[0].height) {
+        this._retryInit();
+        return;
+      }
+      const canvas = res[0].node;
+      const ctx = canvas.getContext('2d');
+      const sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
+      const dpr = Math.min(Math.max(sys.pixelRatio || 2, 2), 3);
+      this._dpr = dpr;
+      this._canvasW = res[0].width;
+      this._canvasH = res[0].height;
+      canvas.width = Math.floor(this._canvasW * dpr);
+      canvas.height = Math.floor(this._canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (ctx.imageSmoothingEnabled !== undefined) ctx.imageSmoothingEnabled = true;
+      if (ctx.imageSmoothingQuality !== undefined) ctx.imageSmoothingQuality = 'high';
+      this._canvas = canvas;
+      this._ctx = ctx;
+      this._canvasReady = true;
 
-        const canvas = res[0].node;
-        const ctx = canvas.getContext('2d');
-        const sys = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync();
-        const dpr = Math.min(Math.max(sys.pixelRatio || 2, 2), 3);
-        this._dpr = dpr;
-        this._canvasW = res[0].width;
-        this._canvasH = res[0].height;
-        canvas.width = Math.floor(this._canvasW * dpr);
-        canvas.height = Math.floor(this._canvasH * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (ctx.imageSmoothingEnabled !== undefined) {
-          ctx.imageSmoothingEnabled = true;
-        }
-        if (ctx.imageSmoothingQuality !== undefined) {
-          ctx.imageSmoothingQuality = 'high';
-        }
-        this._canvas = canvas;
-        this._ctx = ctx;
-        this._canvasReady = true;
-        this._invalidateMapCache();
-        if (this.data.filterLine) {
-          this._fitToLine(this.data.filterLine);
-        } else {
-          this._fitToView();
-        }
-        if (this._pendingFocus) {
-          this._focusStation(this._pendingFocus);
-          this._pendingFocus = '';
-          this._pendingFocusLine = '';
-        }
-        this._scheduleDraw();
+      if (this.data.filterLine) {
+        this._fitToLine(this.data.filterLine);
+      } else {
+        this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
+      }
+      if (this._pendingFocus) {
+        this._focusStation(this._pendingFocus);
+        this._pendingFocus = '';
+        this._pendingFocusLine = '';
+      }
+      this._scheduleDraw();
 
-        wx.createSelectorQuery()
-          .select('#metroCanvas')
-          .boundingClientRect()
-          .exec((rectRes) => {
-            if (rectRes && rectRes[0]) this._canvasRect = rectRes[0];
-          });
+      wx.createSelectorQuery().select('#metroCanvas').boundingClientRect().exec((rectRes) => {
+        if (rectRes && rectRes[0]) this._canvasRect = rectRes[0];
       });
+    });
   },
 
   _retryInit() {
@@ -285,205 +331,182 @@ Page({
     setTimeout(() => this._initCanvas(), INIT_RETRY_MS);
   },
 
+  toggleLegend() {
+    this.setData({ showLegend: !this.data.showLegend });
+  },
+
+  toggleTrail() {
+    const next = !this.data.showTrail;
+    this.setData({ showTrail: next }, () => {
+      if (!this.data.filterLine) {
+        this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
+        this._scheduleDraw();
+      }
+    });
+  },
+
+  onTrailTap(e) {
+    const name = e.currentTarget.dataset.name;
+    if (!name) return;
+    this.setData({
+      filterLine: '',
+      ...computeScopeProgress(this._records, '')
+    });
+    this._focusStation(name);
+  },
+
+  toggleSearchBar() {
+    const next = !this.data.showSearchBar;
+    this.setData({
+      showSearchBar: next,
+      searchQuery: '',
+      searchResults: []
+    });
+  },
+
+  onSearchInput(e) {
+    const query = (e.detail.value || '').trim();
+    if (!query) {
+      this.setData({ searchQuery: '', searchResults: [] });
+      return;
+    }
+    const q = query.toLowerCase();
+    const checkedSet = metroMapState.buildCheckedNameSet(this._records);
+    const results = [];
+    schematicStations.forEach(st => {
+      if (st.name.toLowerCase().includes(q)) {
+        results.push({
+          name: st.name,
+          lineText: metroMapState.formatLineList(st.lines),
+          checked: checkedSet.has(st.name)
+        });
+      }
+    });
+    results.sort((a, b) => (a.name.length - b.name.length) || a.name.localeCompare(b.name, 'zh-CN'));
+    this.setData({ searchQuery: query, searchResults: results.slice(0, 12) });
+  },
+
+  onSelectSearchResult(e) {
+    const name = e.currentTarget.dataset.name;
+    if (!name) return;
+    this.setData({
+      showSearchBar: false,
+      searchQuery: '',
+      searchResults: [],
+      filterLine: '',
+      ...computeScopeProgress(this._records, '')
+    });
+    this._focusStation(name);
+  },
+
+  onLocateMe() {
+    if (this.data.locatingUser) return;
+    this.setData({ locatingUser: true });
+    wx.getLocation({
+      type: 'gcj02',
+      success: (res) => {
+        this.setData({ locatingUser: false });
+        const mapped = mapCoordsToSchematic(res.latitude, res.longitude);
+        if (!mapped) return;
+        if (mapped.farAway) {
+          wx.showToast({ title: `当前不在上海附近（最近：${mapped.nearest.name}）`, icon: 'none' });
+          return;
+        }
+        this._userSchematicPos = { x: mapped.x, y: mapped.y };
+        this.setData({
+          filterLine: '',
+          ...computeScopeProgress(this._records, '')
+        });
+        const base = this._baseScale || 0.25;
+        const targetScale = Math.min(this._maxScale, Math.max(this._minScale, base * 2.8));
+        this._setPanBoundsFromStations(schematicStations);
+        this._scale = targetScale;
+        this._offsetX = this._canvasW / 2 - mapped.x * targetScale;
+        this._offsetY = this._canvasH / 2 - mapped.y * targetScale;
+        this._clampOffset();
+        this._scheduleDraw();
+        wx.showToast({ title: `已定位到 ${mapped.nearest.name} 附近`, icon: 'none' });
+      },
+      fail: () => {
+        this.setData({ locatingUser: false });
+        wx.showToast({ title: '定位失败，请检查权限', icon: 'none' });
+      }
+    });
+  },
+
   onFilterTap(e) {
     const line = e.currentTarget.dataset.line;
     const filterLine = line === undefined ? '' : line;
     this.setData({
       filterLine,
       showStationSheet: false,
-      stationSheetData: null
+      stationSheetData: null,
+      ...computeScopeProgress(this._records, filterLine)
     });
-    this._invalidateMapCache();
     if (filterLine) {
       this._fitToLine(filterLine);
     } else {
-      this._fitToView();
+      this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
     }
     this._scheduleDraw();
   },
 
   onTagFilterTap(e) {
-    const tag = e.currentTarget.dataset.tag;
-    if (!tag) return;
-    const filterTags = {
-      ...this.data.filterTags,
-      [tag]: !this.data.filterTags[tag]
-    };
-    this.data.filterTags = filterTags;
+    const tag = e.currentTarget.dataset.tag || '';
+    const nextTag = this.data.activeTag === tag ? '' : tag;
     this.setData({
-      filterTags,
+      activeTag: nextTag,
       showStationSheet: false,
       stationSheetData: null
     });
     this._scheduleDraw();
   },
 
-  _hasActiveFilterTags() {
-    const t = this.data.filterTags;
-    return !!(t.unchecked || t.transfer || t.weekNew);
-  },
-
-  _hasMapFilter() {
-    return !!this.data.filterLine || this._hasActiveFilterTags();
-  },
-
-  _shouldShowLitSegment(seg, checkedSet, weekNewSet) {
-    if (!this._hasMapFilter()) return true;
-
-    const filterLine = this.data.filterLine;
-    if (filterLine && seg.line.key !== filterLine) return false;
-
-    const matchFilter = name => this._stationMatchesFilter(name, checkedSet, weekNewSet);
-    if (!matchFilter(seg.fromName) || !matchFilter(seg.toName)) return false;
-
-    if (filterLine) {
-      const stA = schematicStations.find(s => s.name === seg.fromName);
-      const stB = schematicStations.find(s => s.name === seg.toName);
-      if (!stA || !stB) return false;
-      if (!stA.lines.includes(filterLine) || !stB.lines.includes(filterLine)) return false;
-    }
-
-    return true;
-  },
-
-  _shouldShowLitStation(st, checkedSet, weekNewSet) {
-    if (!this._hasMapFilter()) return true;
-
-    const filterLine = this.data.filterLine;
-    if (filterLine && !st.lines.includes(filterLine)) return false;
-
-    return this._stationMatchesFilter(st.name, checkedSet, weekNewSet);
-  },
-
-  _isLineFocusMode() {
-    return !!this.data.filterLine;
-  },
-
-  _stationOnFilterLine(st) {
-    const filterLine = this.data.filterLine;
-    return !!(filterLine && st.lines.includes(filterLine));
-  },
-
   _stationMatchesFilter(name, checkedSet, weekNewSet) {
-    const tags = this.data.filterTags;
-    if (!this._hasActiveFilterTags()) return true;
-    if (tags.unchecked && checkedSet.has(name)) return false;
-    if (tags.transfer) {
+    const tag = this.data.activeTag;
+    if (!tag) return true;
+    if (tag === 'unchecked') return !checkedSet.has(name);
+    if (tag === 'transfer') {
       const info = this._transferMap[name];
-      if (!info || info.count < 2) return false;
+      return !!(info && info.count >= 2);
     }
-    if (tags.weekNew && !weekNewSet.has(name)) return false;
+    if (tag === 'weekNew') return weekNewSet.has(name);
     return true;
   },
 
-  _focusStation(name) {
-    const st = schematicStations.find(s => s.name === name);
-    if (!st || !this._canvasW) return;
-
-    const lineKey = this.data.filterLine || st.lines[0] || '';
-    if (!this._baseScale) {
-      if (lineKey) this._fitToLine(lineKey);
-      else this._fitToView();
-    }
-
-    const base = this._baseScale || 0.5;
-    const labelMinScale = base * LINE_LABEL_SCALE_FACTOR * STATION_FOCUS_LABEL_MARGIN;
-    const focusScale = Math.min(
-      this._maxScale,
-      Math.max(this._minScale, labelMinScale, base * STATION_FOCUS_SCALE_MULTIPLIER)
-    );
-    this._scale = focusScale;
-    this._offsetX = this._canvasW / 2 - st.x * focusScale;
-    this._offsetY = this._canvasH / 2 - st.y * focusScale;
+  _zoomBy(factor) {
+    if (!this._canvasW || !this._canvasH || !this._scale) return;
+    const cx = this._canvasW / 2;
+    const cy = this._canvasH / 2;
+    const world = this._screenToWorld(cx, cy);
+    const nextScale = Math.min(this._maxScale, Math.max(this._minScale, this._scale * factor));
+    this._scale = nextScale;
+    this._offsetX = cx - world.x * nextScale;
+    this._offsetY = cy - world.y * nextScale;
     this._clampOffset();
-
-    const detail = metroMapState.getStationDetail(
-      name,
-      this._records,
-      this._transferMap
-    );
-    this.setData({ showStationSheet: true, stationSheetData: detail });
     this._scheduleDraw();
   },
 
-  _invalidateMapCache() {
-    this._mapCacheKey = '';
+  onZoomIn() {
+    this._zoomBy(1.38);
   },
 
-  _getLineStyle(line, filterLine) {
-    const isActive = filterLine && line.key === filterLine;
-    const isFiltered = !!filterLine;
-    if (!isFiltered) return { alpha: 0.72, width: 13, emphasized: false };
-    if (isActive) return { alpha: 1, width: 28, emphasized: true };
-    return { alpha: 0.08, width: 7, emphasized: false };
-  },
-
-  _buildMapCache() {
-    const filterLine = this.data.filterLine;
-    const cacheKey = filterLine || '__all__';
-    if (this._mapCacheKey === cacheKey) return;
-
-    const worldW = Math.ceil(CONTENT_BOUNDS.maxX - CONTENT_BOUNDS.minX);
-    const worldH = Math.ceil(CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY);
-    if (worldW <= 0 || worldH <= 0) return;
-
-    try {
-      if (!this._offCanvas) {
-        this._offCanvas = wx.createOffscreenCanvas({ type: '2d', width: worldW, height: worldH });
-      } else {
-        this._offCanvas.width = worldW;
-        this._offCanvas.height = worldH;
-      }
-    } catch (e) {
-      this._offCanvas = null;
-      return;
-    }
-
-    const ctx = this._offCanvas.getContext('2d');
-    ctx.clearRect(0, 0, worldW, worldH);
-    ctx.save();
-    ctx.translate(-CONTENT_BOUNDS.minX, -CONTENT_BOUNDS.minY);
-
-    schematicLines.forEach(line => {
-      const style = this._getLineStyle(line, filterLine);
-      renderer.drawMetroLine(ctx, line, style);
-    });
-    schematicStations.forEach(st => {
-      const onLine = filterLine && st.lines.includes(filterLine);
-      if (filterLine) {
-        renderer.drawDarkStation(ctx, st, onLine ? { emphasized: true } : { subdued: true });
-      } else {
-        renderer.drawDarkStation(ctx, st);
-      }
-    });
-    ctx.restore();
-    this._mapCacheKey = cacheKey;
+  onZoomOut() {
+    this._zoomBy(0.72);
   },
 
   onResetView() {
     if (this.data.filterLine) {
       this._fitToLine(this.data.filterLine);
     } else {
-      this._fitToView();
+      this._fitToView(1.0);
     }
     this._scheduleDraw();
   },
 
-  _getMapCenter() {
-    return {
-      x: (CONTENT_BOUNDS.minX + CONTENT_BOUNDS.maxX) / 2,
-      y: (CONTENT_BOUNDS.minY + CONTENT_BOUNDS.maxY) / 2
-    };
-  },
-
   _setPanBoundsFromStations(stations) {
     if (!stations || !stations.length) {
-      this._panBounds = {
-        minX: CONTENT_BOUNDS.minX,
-        minY: CONTENT_BOUNDS.minY,
-        maxX: CONTENT_BOUNDS.maxX,
-        maxY: CONTENT_BOUNDS.maxY
-      };
+      this._panBounds = { ...CONTENT_BOUNDS };
       return;
     }
     let minX = Infinity;
@@ -499,66 +522,61 @@ Page({
     this._panBounds = { minX, minY, maxX, maxY };
   },
 
-  /**
-   * 平移钳制：最远站点最多移到屏幕中心，避免整张星图滑出视野。
-   * screen = offset + world * scale  ⇒  站点到中心时 offset = center - world * scale
-   */
   _clampOffset() {
     if (!this._canvasW || !this._canvasH || !this._scale) return;
-    const bounds = this._panBounds || {
-      minX: CONTENT_BOUNDS.minX,
-      minY: CONTENT_BOUNDS.minY,
-      maxX: CONTENT_BOUNDS.maxX,
-      maxY: CONTENT_BOUNDS.maxY
-    };
+    const bounds = this._panBounds || CONTENT_BOUNDS;
     const scale = this._scale;
-    const cx = this._canvasW / 2;
-    const cy = this._canvasH / 2;
-    const minOffsetX = cx - bounds.maxX * scale;
-    const maxOffsetX = cx - bounds.minX * scale;
-    const minOffsetY = cy - bounds.maxY * scale;
-    const maxOffsetY = cy - bounds.minY * scale;
-    this._offsetX = Math.min(maxOffsetX, Math.max(minOffsetX, this._offsetX));
-    this._offsetY = Math.min(maxOffsetY, Math.max(minOffsetY, this._offsetY));
+
+    const clampAxis = (offset, minW, maxW, viewStart, viewEnd, slack) => {
+      const span = (maxW - minW) * scale;
+      const safeSpan = Math.max(80, viewEnd - viewStart);
+      const a = viewStart - minW * scale;
+      const b = viewEnd - maxW * scale;
+      if (span >= safeSpan) {
+        return Math.min(a + slack, Math.max(b - slack, offset));
+      }
+      const center = viewStart + (safeSpan - span) / 2 - minW * scale;
+      const microSlack = Math.min(slack, 4);
+      return Math.min(center + microSlack, Math.max(center - microSlack, offset));
+    };
+
+    const padX = 12;
+    const padTop = 142;
+    const padBottom = this.data.showTrail ? 186 : 76;
+    this._offsetX = clampAxis(this._offsetX, bounds.minX, bounds.maxX, padX, this._canvasW - padX, 6);
+    this._offsetY = clampAxis(this._offsetY, bounds.minY, bounds.maxY, padTop, this._canvasH - padBottom, 4);
   },
 
-  _computeMinScale(containScale, coverScale) {
-    // 比铺满再缩小一截，但不要小于「整网可见」太多
-    return Math.max(containScale * 0.92, coverScale * MIN_SCALE_COVER_FACTOR);
-  },
-
-  _applyCenteredScale(scale) {
-    if (!this._canvasW) return;
-    const clamped = Math.min(this._maxScale, Math.max(this._minScale, scale));
-    const center = this._getMapCenter();
-    this._scale = clamped;
-    this._offsetX = this._canvasW / 2 - center.x * clamped;
-    this._offsetY = this._canvasH / 2 - center.y * clamped;
-    this._clampOffset();
-  },
-
-  _fitToView() {
+  _fitToView(scaleMultiplier = ALL_VIEW_INITIAL_SCALE_FACTOR) {
     const worldW = CONTENT_BOUNDS.maxX - CONTENT_BOUNDS.minX;
     const worldH = CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY;
     if (!this._canvasW || worldW <= 0 || worldH <= 0) return;
 
-    const scaleX = this._canvasW / worldW;
-    const scaleY = this._canvasH / worldH;
-    const containScale = Math.min(scaleX, scaleY);
-    const coverScale = Math.max(scaleX, scaleY);
-
+    const padX = 24;
+    const padTop = 142;
+    const padBottom = this.data.showTrail ? 186 : 76;
+    const safeW = Math.max(160, this._canvasW - padX * 2);
+    const safeH = Math.max(200, this._canvasH - padTop - padBottom);
+    const containScale = Math.min(safeW / worldW, safeH / worldH);
     this._setPanBoundsFromStations(schematicStations);
     this._baseScale = containScale;
-    this._minScale = this._computeMinScale(containScale, coverScale);
-    this._maxScale = Math.max(this._minScale * 2, containScale * MAX_SCALE_MULTIPLIER);
-    this._applyCenteredScale(containScale * ALL_VIEW_INITIAL_SCALE_FACTOR);
+    this._minScale = containScale * MIN_SCALE_CONTAIN_FACTOR;
+    this._maxScale = Math.max(this._minScale * 3, containScale * MAX_SCALE_MULTIPLIER);
+
+    const targetScale = Math.min(this._maxScale, Math.max(this._minScale, containScale * scaleMultiplier));
+    const cx = (CONTENT_BOUNDS.minX + CONTENT_BOUNDS.maxX) / 2;
+    const cy = (CONTENT_BOUNDS.minY + CONTENT_BOUNDS.maxY) / 2;
+    this._scale = targetScale;
+    this._offsetX = this._canvasW / 2 - cx * targetScale;
+    this._offsetY = padTop + safeH / 2 - cy * targetScale;
+    this._clampOffset();
   },
 
   _fitToLine(lineKey) {
     const stations = schematicStations.filter(s => s.lines.includes(lineKey));
     const lineDefs = schematicLines.filter(l => l.key === lineKey);
     if ((!stations.length && !lineDefs.length) || !this._canvasW) {
-      this._fitToView();
+      this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
       return;
     }
 
@@ -572,59 +590,54 @@ Page({
       maxX = Math.max(maxX, x);
       maxY = Math.max(maxY, y);
     };
-
     stations.forEach(s => includePoint(s.x, s.y));
-    lineDefs.forEach(line => {
-      (line.points || []).forEach(p => includePoint(p[0], p[1]));
-    });
-
+    lineDefs.forEach(line => (line.points || []).forEach(p => includePoint(p[0], p[1])));
     if (!Number.isFinite(minX)) {
-      this._fitToView();
+      this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
       return;
     }
 
     this._setPanBoundsFromStations(stations);
+    const pad = 130;
+    const fitScale = Math.min(this._canvasW / (maxX - minX + pad * 2), this._canvasH / (maxY - minY + pad * 2)) * LINE_FIT_MARGIN;
+    const globalContain = Math.min(
+      this._canvasW / (CONTENT_BOUNDS.maxX - CONTENT_BOUNDS.minX),
+      this._canvasH / (CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY)
+    );
 
-    const pad = 120;
-    const worldW = (maxX - minX) + pad * 2;
-    const worldH = (maxY - minY) + pad * 2;
-    if (worldW <= 0 || worldH <= 0) {
-      this._fitToView();
-      return;
-    }
-
-    const scaleX = this._canvasW / worldW;
-    const scaleY = this._canvasH / worldH;
-    const containScale = Math.min(scaleX, scaleY);
-    const fitScale = containScale * LINE_FIT_MARGIN;
-
-    this._baseScale = containScale;
-    this._minScale = fitScale * 0.75;
-    this._maxScale = Math.max(fitScale * 4, containScale * MAX_SCALE_MULTIPLIER);
-
-    const cx = (minX + maxX) / 2;
-    const cy = (minY + maxY) / 2;
+    this._baseScale = globalContain;
+    this._minScale = fitScale * 0.72;
+    this._maxScale = Math.max(fitScale * 4, globalContain * MAX_SCALE_MULTIPLIER);
     this._scale = fitScale;
-    this._offsetX = this._canvasW / 2 - cx * fitScale;
-    this._offsetY = this._canvasH / 2 - cy * fitScale;
+    this._offsetX = this._canvasW / 2 - ((minX + maxX) / 2) * fitScale;
+    this._offsetY = this._canvasH / 2 - ((minY + maxY) / 2) * fitScale;
     this._clampOffset();
   },
 
-  _shouldShowLineLabels() {
-    if (!this.data.filterLine || !this._baseScale) return false;
-    return this._scale >= this._baseScale * LINE_LABEL_SCALE_FACTOR;
-  },
+  _focusStation(name) {
+    const st = SCHEMATIC_BY_NAME.get(name);
+    if (!st || !this._canvasW) return;
+    if (!this._baseScale) {
+      if (this.data.filterLine) this._fitToLine(this.data.filterLine);
+      else this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
+    }
+    const base = this._baseScale || 0.25;
+    const focusScale = Math.min(
+      this._maxScale,
+      Math.max(this._minScale, base * STATION_FOCUS_SCALE_MULTIPLIER)
+    );
+    this._scale = focusScale;
+    this._offsetX = this._canvasW / 2 - st.x * focusScale;
+    this._offsetY = this._canvasH / 2 - st.y * focusScale;
+    this._clampOffset();
 
-  _getFilteredLineColor(lineKey) {
-    const line = schematicLines.find(l => l.key === lineKey);
-    return line ? line.color : '#E8ECFF';
+    const detail = metroMapState.getStationDetail(name, this._records, this._transferMap);
+    this.setData({ showStationSheet: true, stationSheetData: detail });
+    this._scheduleDraw();
   },
 
   _screenToWorld(x, y) {
-    return {
-      x: (x - this._offsetX) / this._scale,
-      y: (y - this._offsetY) / this._scale
-    };
+    return { x: (x - this._offsetX) / this._scale, y: (y - this._offsetY) / this._scale };
   },
 
   _localTouch(t) {
@@ -655,126 +668,135 @@ Page({
     }
   },
 
+  _getViewBounds(pad = 90) {
+    return {
+      minX: -this._offsetX / this._scale - pad,
+      minY: -this._offsetY / this._scale - pad,
+      maxX: (this._canvasW - this._offsetX) / this._scale + pad,
+      maxY: (this._canvasH - this._offsetY) / this._scale + pad
+    };
+  },
+
   _draw() {
     if (!this._ctx || !this._canvasW) return;
-
     const ctx = this._ctx;
     const checkedSet = metroMapState.buildCheckedNameSet(this._records);
     const weekNewSet = buildWeekNewSet(this._records);
     const filterLine = this.data.filterLine;
-    const hasTagFilter = this._hasActiveFilterTags();
-    const lineFocusMode = this._isLineFocusMode();
+    const activeTag = this.data.activeTag;
+    const hasTagFilter = !!activeTag;
     const matchFilter = name => this._stationMatchesFilter(name, checkedSet, weekNewSet);
-    const selectedName = this.data.stationSheetData
-      ? this.data.stationSheetData.name
-      : null;
+    const selectedName = this.data.stationSheetData ? this.data.stationSheetData.name : '';
     const tick = this._interacting ? (this._frozenTick || this._tick) : this._tick;
     if (!this._interacting) this._frozenTick = tick;
 
-    renderer.drawNightSkyScreen(ctx, this._canvasW, this._canvasH, tick, {
-      dimmed: lineFocusMode
-    });
-    this._buildMapCache();
+    renderer.drawNightSkyScreen(ctx, this._canvasW, this._canvasH, tick, { dimmed: !!filterLine });
+
+    const vb = this._getViewBounds(100);
+    const inView = (x, y) => x >= vb.minX && x <= vb.maxX && y >= vb.minY && y <= vb.maxY;
+    const boundsOverlap = (b) => b.maxX >= vb.minX && b.minX <= vb.maxX && b.maxY >= vb.minY && b.minY <= vb.maxY;
 
     ctx.save();
     ctx.translate(this._offsetX, this._offsetY);
     ctx.scale(this._scale, this._scale);
 
-    if (this._offCanvas && this._mapCacheKey) {
-      const worldW = CONTENT_BOUNDS.maxX - CONTENT_BOUNDS.minX;
-      const worldH = CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY;
-      const dimWholeMap = hasTagFilter && !filterLine;
-      ctx.save();
-      if (dimWholeMap) ctx.globalAlpha = FILTER_DIM_ALPHA;
-      ctx.drawImage(
-        this._offCanvas,
-        CONTENT_BOUNDS.minX,
-        CONTENT_BOUNDS.minY,
-        worldW,
-        worldH
-      );
-      ctx.restore();
+    // 0. 天文星盘外框与同心星轨
+    renderer.drawAstrolabeFrame(ctx, CONTENT_BOUNDS, ASTROLABE_ANCHOR);
 
-      if (hasTagFilter) {
-        schematicStations.forEach(st => {
-          if (checkedSet.has(st.name)) return;
-          if (!matchFilter(st.name)) return;
-          if (filterLine && !st.lines.includes(filterLine)) return;
-          renderer.drawDarkStation(ctx, st, { emphasized: true });
-        });
-      }
-
-      if (lineFocusMode && filterLine) {
-        const activeLine = schematicLines.find(l => l.key === filterLine);
-        if (activeLine) {
-          renderer.drawMetroLine(ctx, activeLine, { alpha: 1, width: 30, emphasized: true });
-        }
-      }
-    } else {
-      schematicLines.forEach(line => {
-        ctx.save();
-        if (hasTagFilter) ctx.globalAlpha = FILTER_DIM_ALPHA;
-        renderer.drawMetroLine(ctx, line, this._getLineStyle(line, filterLine));
-        ctx.restore();
-      });
-      schematicStations.forEach(st => {
-        if (checkedSet.has(st.name)) return;
-        const emphasized = hasTagFilter && matchFilter(st.name);
-        const subdued = lineFocusMode && filterLine && !st.lines.includes(filterLine);
-        ctx.save();
-        if (hasTagFilter && !emphasized) ctx.globalAlpha = FILTER_DIM_ALPHA;
-        renderer.drawDarkStation(ctx, st, { emphasized, subdued });
-        ctx.restore();
+    // 1. 暗银灰底轨（未点亮全统一成暗银灰；仅选中单线时克制透出该线轮廓）
+    LINE_BOUNDS_LIST.forEach(({ line, bounds }) => {
+      if (!boundsOverlap(bounds)) return;
+      if (filterLine && line.key === filterLine) return;
+      const alpha = filterLine ? 0.08 : (hasTagFilter ? 0.14 : 0.24);
+      renderer.drawMetroLine(ctx, line, { alpha, width: filterLine ? 5 : 7, emphasized: false, tinted: false });
+    });
+    if (filterLine) {
+      LINE_BOUNDS_LIST.forEach(({ line, bounds }) => {
+        if (line.key !== filterLine || !boundsOverlap(bounds)) return;
+        renderer.drawMetroLine(ctx, line, { alpha: 0.45, width: 13, emphasized: true, tinted: true });
       });
     }
 
-    const litSegments = renderer.buildLitSegments(schematicStations, checkedSet);
+    // 2. 点亮区间透出线路彩色光轨（使用预计算缓存）
+    const litSegments = this._litSegments || [];
     litSegments.forEach(seg => {
-      if (!this._shouldShowLitSegment(seg, checkedSet, weekNewSet)) return;
+      if (filterLine && seg.line.key !== filterLine) return;
+      if (hasTagFilter && (!matchFilter(seg.fromName) || !matchFilter(seg.toName))) return;
+      if (!seg.points.some(p => inView(p[0], p[1]))) return;
       renderer.drawLitPathSegment(ctx, seg.line, seg.points, tick);
     });
 
+    // 3. 未点亮站（统一暗银灰）
+    const visibleStations = schematicStations.filter(st => inView(st.x, st.y));
+    visibleStations.forEach(st => {
+      if (checkedSet.has(st.name)) return;
+      const onLine = !filterLine || st.lines.includes(filterLine);
+      const matched = matchFilter(st.name);
+      const subdued = (filterLine && !onLine) || (hasTagFilter && !matched);
+      const emphasized = (!!filterLine && onLine && matched) || (hasTagFilter && matched && onLine);
+      renderer.drawDarkStation(ctx, st, { emphasized, subdued });
+    });
+
+    // 4. 点亮站点（统一星光金 & 双环星辉）
     const visitCountMap = this._visitCountMap || {};
     const quizPassedSet = this._quizPassedSet || new Set();
-    const pendingDailySet = this._pendingDailySet || new Set();
-
-    schematicStations.forEach(st => {
-      if (pendingDailySet.has(st.name)) {
-        renderer.drawDailyTaskMarker(ctx, st, tick);
-      }
+    visibleStations.forEach(st => {
       if (!checkedSet.has(st.name)) return;
-      if (!this._shouldShowLitStation(st, checkedSet, weekNewSet)) return;
+      if (filterLine && !st.lines.includes(filterLine)) return;
+      if (hasTagFilter && !matchFilter(st.name)) return;
       const drawOpts = {
         visits: visitCountMap[st.name] || 1,
         hasRing: quizPassedSet.has(st.name)
       };
-      if (st.lines.length > 1) {
-        renderer.drawLitMoon(ctx, st, tick, drawOpts);
-      } else {
-        renderer.drawLitStar(ctx, st, tick, drawOpts);
-      }
+      if (st.lines.length > 1) renderer.drawLitMoon(ctx, st, tick, drawOpts);
+      else renderer.drawLitStar(ctx, st, tick, drawOpts);
     });
 
-    if (this._shouldShowLineLabels()) {
-      const lineKey = filterLine;
-      const lineColor = this._getFilteredLineColor(lineKey);
-      const lineStations = schematicStations.filter(s => s.lines.includes(lineKey));
-      renderer.drawStationLabels(ctx, lineStations, lineColor, lineKey);
+    // 5. 当前用户定位点 & 选中站点高亮
+    if (this._userSchematicPos && inView(this._userSchematicPos.x, this._userSchematicPos.y)) {
+      renderer.drawUserLocationMarker(ctx, this._userSchematicPos, tick);
     }
-
     if (selectedName) {
-      const st = schematicStations.find(s => s.name === selectedName);
-      if (st) {
-        renderer.drawSelectedStationHighlight(ctx, st, tick);
-        const labelLineKey = (filterLine && st.lines.includes(filterLine))
-          ? filterLine
-          : (st.lines[0] || '');
-        const lineColor = this._getFilteredLineColor(labelLineKey);
-        renderer.drawStationLabels(ctx, [st], lineColor, labelLineKey);
+      const sel = SCHEMATIC_BY_NAME.get(selectedName);
+      if (sel && inView(sel.x, sel.y)) {
+        renderer.drawSelectedStationHighlight(ctx, sel, tick);
       }
     }
-
     ctx.restore();
+
+    // 6. 站名显示规则：默认及中等倍率均保持纯净；仅在高倍率局部细看、或点击选中站时才稀疏显示
+    const base = this._baseScale || 0.25;
+    let labelPool = [];
+    let maxLabels = 16;
+    if (filterLine) {
+      if (this._scale >= base * 1.95) {
+        labelPool = schematicStations.filter(s => s.lines.includes(filterLine));
+        maxLabels = 18;
+      } else if (selectedName) {
+        const sel = SCHEMATIC_BY_NAME.get(selectedName);
+        if (sel) labelPool = [sel];
+      }
+    } else if (this._scale >= base * 3.6) {
+      labelPool = schematicStations;
+      maxLabels = 16;
+    } else if (selectedName) {
+      const sel = SCHEMATIC_BY_NAME.get(selectedName);
+      if (sel) labelPool = [sel];
+    }
+
+    if (labelPool.length) {
+      renderer.drawVisibleStationLabels(ctx, labelPool, {
+        scale: this._scale,
+        offsetX: this._offsetX,
+        offsetY: this._offsetY,
+        canvasW: this._canvasW,
+        canvasH: this._canvasH,
+        checkedSet,
+        selectedName,
+        fontSize: 11,
+        maxLabels
+      });
+    }
   },
 
   _markInteracting() {
@@ -788,7 +810,7 @@ Page({
     this._interactEndTimer = setTimeout(() => {
       this._interacting = false;
       this._scheduleDraw();
-    }, 160);
+    }, 140);
   },
 
   onTouchStart(e) {
@@ -797,14 +819,12 @@ Page({
       this._pinching = true;
       this._pinchStartDist = touchDistance(e.touches[0], e.touches[1]);
       this._pinchStartScale = this._scale;
-      this._pinchStartOffset = { x: this._offsetX, y: this._offsetY };
       const center = this._localCenter(e.touches[0], e.touches[1]);
       this._pinchAnchorWorld = this._screenToWorld(center.x, center.y);
       this._panStart = null;
       this._tapCandidate = null;
       return;
     }
-
     if (e.touches.length === 1) {
       this._pinching = false;
       this._pinchStartDist = null;
@@ -814,10 +834,7 @@ Page({
         offsetX: this._offsetX,
         offsetY: this._offsetY
       };
-      this._tapCandidate = {
-        x: e.touches[0].clientX,
-        y: e.touches[0].clientY
-      };
+      this._tapCandidate = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     }
   },
 
@@ -830,14 +847,12 @@ Page({
       if (!this._pinchStartDist) {
         this._pinchStartDist = touchDistance(e.touches[0], e.touches[1]);
         this._pinchStartScale = this._scale;
-        this._pinchStartOffset = { x: this._offsetX, y: this._offsetY };
         const center = this._localCenter(e.touches[0], e.touches[1]);
         this._pinchAnchorWorld = this._screenToWorld(center.x, center.y);
       }
       const dist = touchDistance(e.touches[0], e.touches[1]);
       const center = this._localCenter(e.touches[0], e.touches[1]);
-      let newScale = this._pinchStartScale * (dist / this._pinchStartDist);
-      newScale = Math.min(this._maxScale, Math.max(this._minScale, newScale));
+      const newScale = Math.min(this._maxScale, Math.max(this._minScale, this._pinchStartScale * (dist / this._pinchStartDist)));
       this._scale = newScale;
       this._offsetX = center.x - this._pinchAnchorWorld.x * newScale;
       this._offsetY = center.y - this._pinchAnchorWorld.y * newScale;
@@ -845,7 +860,6 @@ Page({
       this._scheduleDraw();
       return;
     }
-
     if (e.touches.length === 1 && this._panStart && !this._pinching) {
       const dx = e.touches[0].clientX - this._panStart.x;
       const dy = e.touches[0].clientY - this._panStart.y;
@@ -868,24 +882,16 @@ Page({
       this._markInteractEnd();
       return;
     }
-
     if (this._tapCandidate && e.changedTouches.length === 1) {
       const t = e.changedTouches[0];
-      const hit = (rect) => {
-        const localX = t.clientX - rect.left;
-        const localY = t.clientY - rect.top;
-        this._handleTap(localX, localY);
-      };
+      const hit = (rect) => this._handleTap(t.clientX - rect.left, t.clientY - rect.top);
       if (this._canvasRect) hit(this._canvasRect);
       else {
-        wx.createSelectorQuery()
-          .select('#metroCanvas')
-          .boundingClientRect()
-          .exec((res) => {
-            if (!res || !res[0]) return;
-            this._canvasRect = res[0];
-            hit(res[0]);
-          });
+        wx.createSelectorQuery().select('#metroCanvas').boundingClientRect().exec((res) => {
+          if (!res || !res[0]) return;
+          this._canvasRect = res[0];
+          hit(res[0]);
+        });
       }
     }
     this._tapCandidate = null;
@@ -898,11 +904,26 @@ Page({
   },
 
   _handleTap(localX, localY) {
+    if (this.data.showSearchBar) {
+      this.setData({ showSearchBar: false, searchQuery: '', searchResults: [] });
+    }
     const world = this._screenToWorld(localX, localY);
+    const filterLine = this.data.filterLine;
+    const activeTag = this.data.activeTag;
+    const checkedSet = metroMapState.buildCheckedNameSet(this._records);
+    const weekNewSet = buildWeekNewSet(this._records);
+
+    let candidates = filterLine
+      ? schematicStations.filter(s => s.lines.includes(filterLine))
+      : schematicStations;
+    if (activeTag) {
+      const tagFiltered = candidates.filter(s => this._stationMatchesFilter(s.name, checkedSet, weekNewSet));
+      if (tagFiltered.length) candidates = tagFiltered;
+    }
+
     let best = null;
     let bestDist = HIT_RADIUS / this._scale;
-
-    schematicStations.forEach(st => {
+    candidates.forEach(st => {
       const dx = st.x - world.x;
       const dy = st.y - world.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
@@ -917,12 +938,7 @@ Page({
       this._scheduleDraw();
       return;
     }
-
-    const detail = metroMapState.getStationDetail(
-      best.name,
-      this._records,
-      this._transferMap
-    );
+    const detail = metroMapState.getStationDetail(best.name, this._records, this._transferMap);
     this.setData({ showStationSheet: true, stationSheetData: detail });
     this._scheduleDraw();
   },
@@ -930,7 +946,6 @@ Page({
   onUndoCheckin() {
     const { stationSheetData } = this.data;
     if (!stationSheetData || !stationSheetData.checked) return;
-
     wx.showModal({
       title: '撤销打卡',
       content: `确定撤销 ${stationSheetData.name} 的所有线路打卡记录吗？`,
@@ -939,11 +954,11 @@ Page({
         checkin.removeRecordsByName(stationSheetData.name);
         this._records = checkin.getRecords();
         this._refreshOverlayCaches();
-        const global = computeGlobalProgress();
         this.setData({
           showStationSheet: false,
           stationSheetData: null,
-          ...global
+          recentTrail: this._recentTrail || [],
+          ...computeScopeProgress(this._records, this.data.filterLine)
         });
         this._scheduleDraw();
         wx.showToast({ title: '撤销成功' });
@@ -954,13 +969,8 @@ Page({
   onGoCheckin() {
     const { stationSheetData } = this.data;
     if (!stationSheetData || stationSheetData.checked) return;
-
     const line = (stationSheetData.lines && stationSheetData.lines[0]) || '';
-    const app = getApp();
-    app.globalData.pendingNav = {
-      line,
-      stationName: stationSheetData.name
-    };
+    getApp().globalData.pendingNav = { line, stationName: stationSheetData.name };
     this.setData({ showStationSheet: false, stationSheetData: null });
     wx.navigateBack();
   },
@@ -969,20 +979,32 @@ Page({
 
   _refreshOverlayCaches() {
     const visitCountMap = {};
+    const checkedSet = new Set();
     (this._records || []).forEach(r => {
       visitCountMap[r.stationName] = checkin.getVisitCount(r);
+      checkedSet.add(r.stationName);
     });
     this._visitCountMap = visitCountMap;
+    this._litSegments = renderer.buildLitSegments(schematicStations, checkedSet);
+    this._recentTrail = [...(this._records || [])]
+      .sort((a, b) => (b.lastCheckInTime || b.checkInTime || 0) - (a.lastCheckInTime || a.checkInTime || 0))
+      .slice(0, 8)
+      .map(r => {
+        const visits = checkin.getVisitCount(r);
+        const tier = starGrowth.getStarTier(visits);
+        return {
+          name: r.stationName,
+          lineColor: LINE_COLOR_MAP[r.line] || '#FFE9A8',
+          dateText: formatShortDate(r.lastCheckInTime || r.checkInTime),
+          starBadge: tier.name
+        };
+      });
     try {
       const qMap = wx.getStorageSync('quiz_records') || {};
-      this._quizPassedSet = new Set(
-        Object.entries(qMap).filter(([, v]) => v && v.correct).map(([k]) => k)
-      );
+      this._quizPassedSet = new Set(Object.entries(qMap).filter(([, v]) => v && v.correct).map(([k]) => k));
     } catch (e) {
       this._quizPassedSet = new Set();
     }
-    const todaySnap = dailyTasks.getTodayTasksSnapshot(allLines, this._records || []);
-    this._pendingDailySet = new Set(todaySnap.tasks.filter(t => !t.done).map(t => t.name));
   },
 
   closePosterModal() {
@@ -1022,20 +1044,14 @@ Page({
   },
 
   closeQuizModal() {
-    this.setData({
-      showQuizModal: false,
-      quizData: null,
-      quizSelectedIdx: -1,
-      quizResult: null
-    });
+    this.setData({ showQuizModal: false, quizData: null, quizSelectedIdx: -1, quizResult: null });
   },
 
   onGeneratePoster() {
     if (this._posterBusy) return;
     this._posterBusy = true;
     wx.showLoading({ title: '绘制星图中…', mask: true });
-    const query = wx.createSelectorQuery().in(this);
-    query.select('#posterCanvas').fields({ node: true, size: true }).exec(res => {
+    wx.createSelectorQuery().in(this).select('#posterCanvas').fields({ node: true, size: true }).exec(res => {
       const node = res && res[0] && res[0].node;
       if (!node) {
         this._posterBusy = false;
@@ -1052,23 +1068,15 @@ Page({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const records = checkin.getRecords();
-      const visitCountMap = {};
-      records.forEach(r => { visitCountMap[r.stationName] = checkin.getVisitCount(r); });
       let unlockedCount = 0;
-      let quizRecords = {};
       try {
         const ach = wx.getStorageSync('achievement_unlocked');
         unlockedCount = (ach && Array.isArray(ach.unlockedIds)) ? ach.unlockedIds.length : 0;
-        quizRecords = wx.getStorageSync('quiz_records') || {};
-      } catch (e) {
-        // ignore
-      }
-      const quizPassedSet = new Set(
-        Object.entries(quizRecords).filter(([, v]) => v && v.correct).map(([k]) => k)
-      );
+      } catch (e) {}
+
+      this._refreshOverlayCaches();
       const now = new Date();
       const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} · 上海轨道交通`;
-
       posterRenderer.drawSharePoster(ctx, {
         width: w,
         height: h,
@@ -1077,10 +1085,10 @@ Page({
         schematicLines,
         schematicStations,
         unlockedCount,
-        quizPassedCount: quizPassedSet.size,
+        quizPassedCount: this._quizPassedSet.size,
         dateText,
-        visitCountMap,
-        quizPassedSet
+        visitCountMap: this._visitCountMap,
+        quizPassedSet: this._quizPassedSet
       });
 
       wx.canvasToTempFilePath({
@@ -1111,17 +1119,13 @@ Page({
     if (!filePath) return;
     wx.saveImageToPhotosAlbum({
       filePath,
-      success: () => {
-        wx.showToast({ title: '已保存到相册', icon: 'success' });
-      },
+      success: () => wx.showToast({ title: '已保存到相册', icon: 'success' }),
       fail: (err) => {
         if (err && /auth deny|authorize/i.test(err.errMsg || '')) {
           wx.showModal({
             title: '需要相册权限',
             content: '保存海报需要允许访问相册，是否前往设置开启？',
-            success: (r) => {
-              if (r.confirm) wx.openSetting();
-            }
+            success: (r) => { if (r.confirm) wx.openSetting(); }
           });
         } else {
           wx.showToast({ title: '保存取消或失败', icon: 'none' });

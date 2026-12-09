@@ -61,7 +61,7 @@ function drawPosterMap(ctx, box, options) {
   ctx.scale(scale, scale);
 
   schematicLines.forEach(line => {
-    renderer.drawMetroLine(ctx, line, { alpha: 0.36, width: 6, emphasized: false });
+    renderer.drawMetroLine(ctx, line, { alpha: 0.26, width: 6, emphasized: false, tinted: false });
   });
   const litSegs = renderer.buildLitSegments(schematicStations, checkedSet);
   litSegs.forEach(seg => renderer.drawLitPathSegment(ctx, seg.line, seg.points, 0));

@@ -1,55 +1,138 @@
 <view class="night-page">
-  <view class="night-top-bar">
-    <view class="night-count">
-      <image class="night-count-icon" src="/images/ui/icon-sparkle.png" mode="aspectFit" />
-      <text>{{globalCheckedCount}} / {{globalTotalCount}} 已点亮</text>
+  <!-- 全屏星图画布 -->
+  <canvas
+    type="2d"
+    id="metroCanvas"
+    class="night-canvas"
+    disable-scroll="{{true}}"
+    bindtouchstart="onTouchStart"
+    bindtouchmove="onTouchMove"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd" />
+
+  <!-- 顶部悬浮控制区 -->
+  <view class="night-hud-top">
+    <view class="night-hud-bar">
+      <view class="night-scope-card">
+        <view class="night-scope-dot" style="background: {{progressColor}}"></view>
+        <view class="night-scope-info">
+          <view class="night-scope-row">
+            <text class="night-scope-title">{{progressTitle}}</text>
+            <text class="night-scope-num">{{scopeCheckedCount}}/{{scopeTotalCount}} ({{scopePercent}}%)</text>
+          </view>
+          <view class="night-scope-track">
+            <view class="night-scope-fill" style="width: {{scopePercent}}%; background: {{progressColor}}"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="night-hud-tools">
+        <view class="night-tool-btn {{showSearchBar ? 'active' : ''}}" bindtap="toggleSearchBar">搜站</view>
+        <view class="night-tool-btn {{locatingUser ? 'active' : ''}}" bindtap="onLocateMe">定位</view>
+      </view>
     </view>
-    <scroll-view scroll-x class="night-filter-scroll" enable-flex show-scrollbar="{{false}}">
-      <view class="night-filter-row">
+
+    <!-- 展开的搜站面板 -->
+    <view wx:if="{{showSearchBar}}" class="night-search-box">
+      <input
+        class="night-search-input"
+        placeholder="输入站名，飞跃定位..."
+        placeholder-class="night-search-ph"
+        value="{{searchQuery}}"
+        focus="{{showSearchBar}}"
+        bindinput="onSearchInput" />
+      <scroll-view wx:if="{{searchResults.length}}" scroll-y class="night-search-list">
         <view
-          class="night-chip {{filterLine === '' ? 'active' : ''}}"
-          bindtap="onFilterTap"
-          data-line="">全部</view>
-        <view
-          wx:for="{{filterLineKeys}}"
-          wx:key="*this"
-          class="night-chip {{filterLine === item ? 'active' : ''}}"
-          bindtap="onFilterTap"
-          data-line="{{item}}">{{filterLabels[item]}}</view>
+          wx:for="{{searchResults}}"
+          wx:key="name"
+          class="night-search-item"
+          bindtap="onSelectSearchResult"
+          data-name="{{item.name}}">
+          <text class="night-search-name">{{item.name}}</text>
+          <text class="night-search-lines">{{item.lineText}}</text>
+          <text class="night-search-state {{item.checked ? 'is-lit' : ''}}">{{item.checked ? '★ 已亮' : '未亮'}}</text>
+        </view>
+      </scroll-view>
+      <view wx:elif="{{searchQuery}}" class="night-search-empty">未找到匹配车站</view>
+    </view>
+
+    <!-- 紧凑双排筛选：状态分段 + 线路胶囊 -->
+    <view class="night-filter-wrap">
+      <view class="night-tag-seg">
+        <view class="night-seg-item {{activeTag === '' ? 'active' : ''}}" bindtap="onTagFilterTap" data-tag="">全部</view>
+        <view class="night-seg-item {{activeTag === 'unchecked' ? 'active' : ''}}" bindtap="onTagFilterTap" data-tag="unchecked">未亮</view>
+        <view class="night-seg-item {{activeTag === 'transfer' ? 'active' : ''}}" bindtap="onTagFilterTap" data-tag="transfer">换乘</view>
+        <view class="night-seg-item {{activeTag === 'weekNew' ? 'active' : ''}}" bindtap="onTagFilterTap" data-tag="weekNew">本周</view>
       </view>
-    </scroll-view>
-    <scroll-view scroll-x class="night-filter-scroll night-tag-scroll" enable-flex show-scrollbar="{{false}}">
-      <view class="night-filter-row">
-        <view
-          class="night-chip night-chip--tag {{filterTags.unchecked ? 'active' : ''}}"
-          bindtap="onTagFilterTap"
-          data-tag="unchecked">未点亮</view>
-        <view
-          class="night-chip night-chip--tag {{filterTags.transfer ? 'active' : ''}}"
-          bindtap="onTagFilterTap"
-          data-tag="transfer">换乘站</view>
-        <view
-          class="night-chip night-chip--tag {{filterTags.weekNew ? 'active' : ''}}"
-          bindtap="onTagFilterTap"
-          data-tag="weekNew">本周新点亮</view>
-      </view>
-    </scroll-view>
+
+      <scroll-view scroll-x class="night-line-scroll" enable-flex show-scrollbar="{{false}}">
+        <view class="night-line-row">
+          <view class="night-chip {{filterLine === '' ? 'active' : ''}}" bindtap="onFilterTap" data-line="">全网</view>
+          <view
+            wx:for="{{filterLineItems}}"
+            wx:key="key"
+            class="night-chip {{filterLine === item.key ? 'active' : ''}}"
+            bindtap="onFilterTap"
+            data-line="{{item.key}}">
+            <view class="night-chip-dot" style="background: {{item.color}}"></view>
+            <text>{{item.label}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 极简天文星象铭牌 -->
+    <view class="night-astro-plate">31°14′N · SHANGHAI STAR MAP · 121°28′E</view>
   </view>
 
-  <view class="night-canvas-wrap">
-    <canvas
-      type="2d"
-      id="metroCanvas"
-      class="night-canvas"
-      disable-scroll="{{true}}"
-      bindtouchstart="onTouchStart"
-      bindtouchmove="onTouchMove"
-      bindtouchend="onTouchEnd"
-      bindtouchcancel="onTouchEnd" />
-    <view class="night-fab-group">
-      <view class="night-poster-btn" bindtap="onGeneratePoster">生成海报</view>
-      <view class="night-reset-btn" bindtap="onResetView">复位</view>
+  <!-- 下方星轨时间轴 -->
+  <view class="night-trail-wrap {{showTrail ? '' : 'is-collapsed'}}">
+    <view class="night-trail-header" bindtap="toggleTrail">
+      <text class="night-trail-title">✦ 星轨时间轴</text>
+      <text class="night-trail-sub">{{recentTrail.length ? '最近点亮 ' + recentTrail.length + ' 站' : '等待点亮第一颗星'}}</text>
+      <text class="night-trail-toggle">{{showTrail ? '收起' : '展开'}}</text>
     </view>
+    <scroll-view wx:if="{{showTrail && recentTrail.length}}" scroll-x class="night-trail-scroll" enable-flex show-scrollbar="{{false}}">
+      <view class="night-trail-list">
+        <view
+          wx:for="{{recentTrail}}"
+          wx:key="name"
+          class="night-trail-card"
+          bindtap="onTrailTap"
+          data-name="{{item.name}}">
+          <view class="night-trail-top">
+            <view class="night-trail-dot" style="background: {{item.lineColor}}"></view>
+            <text class="night-trail-date">{{item.dateText}}</text>
+          </view>
+          <text class="night-trail-name">{{item.name}}</text>
+          <text class="night-trail-star">{{item.starBadge}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view wx:elif="{{showTrail}}" class="night-trail-empty">
+      去地铁站 200 米内打卡，你的点亮轨迹将在这里连成星轨
+    </view>
+  </view>
+
+  <!-- 左下角：缩放控制与图例 -->
+  <view class="night-hud-bl">
+    <view wx:if="{{showLegend}}" class="night-legend-card">
+      <view class="night-legend-row"><text class="lg-dot lg-star">●</text><text>已点亮星点（造访越多次越亮）</text></view>
+      <view class="night-legend-row"><text class="lg-dot lg-hub">◎</text><text>已点亮换乘枢纽</text></view>
+      <view class="night-legend-row"><text class="lg-dot lg-ring">◌</text><text>问答通关星环</text></view>
+      <view class="night-legend-row"><text class="lg-dot lg-me">●</text><text>当前所在位置</text></view>
+    </view>
+    <view class="night-zoom-bar">
+      <view class="night-zoom-btn" bindtap="onZoomIn">＋</view>
+      <view class="night-zoom-btn" bindtap="onZoomOut">－</view>
+      <view class="night-zoom-btn night-zoom-btn--text" bindtap="onResetView">{{filterLine ? '整线' : '全览'}}</view>
+      <view class="night-zoom-btn night-zoom-btn--text {{showLegend ? 'active' : ''}}" bindtap="toggleLegend">图例</view>
+    </view>
+  </view>
+
+  <!-- 右下角：生成分享海报 -->
+  <view class="night-hud-br">
+    <view class="night-poster-btn" bindtap="onGeneratePoster">生成海报</view>
   </view>
 
   <canvas type="2d" id="posterCanvas" class="poster-hidden-canvas" />

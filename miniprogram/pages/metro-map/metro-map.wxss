@@ -1,78 +1,16 @@
 page {
   height: 100vh;
-  background: #0a0e27;
+  background: #050816;
   color: #E8ECFF;
+  overflow: hidden;
 }
 
 .night-page {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: #0a0e27;
-}
-
-.night-top-bar {
-  flex-shrink: 0;
-  padding: 8rpx 0 4rpx;
-}
-
-.night-count {
-  display: flex;
-  align-items: center;
-  gap: 10rpx;
-  padding: 0 24rpx 8rpx;
-  font-size: 24rpx;
-  color: rgba(232, 236, 255, 0.7);
-}
-
-.night-count-icon {
-  flex-shrink: 0;
-  width: 28rpx;
-  height: 28rpx;
-}
-
-.night-filter-scroll {
-  width: 100%;
-  white-space: nowrap;
-}
-
-.night-filter-row {
-  display: inline-flex;
-  flex-direction: row;
-  padding: 0 20rpx 8rpx;
-  gap: 10rpx;
-}
-
-.night-chip {
-  flex-shrink: 0;
-  padding: 8rpx 22rpx;
-  font-size: 22rpx;
-  color: rgba(200, 210, 240, 0.65);
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 999rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.08);
-}
-
-.night-chip.active {
-  color: #FFE9A8;
-  background: rgba(255, 233, 168, 0.12);
-  border-color: rgba(255, 233, 168, 0.35);
-  font-weight: 500;
-}
-
-.night-tag-scroll {
-  margin-top: 2rpx;
-}
-
-.night-chip--tag {
-  font-size: 21rpx;
-  padding: 6rpx 18rpx;
-}
-
-.night-canvas-wrap {
-  flex: 1;
-  min-height: 0;
   position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: #050816;
+  overflow: hidden;
 }
 
 .night-canvas {
@@ -81,35 +19,340 @@ page {
   display: block;
 }
 
-.night-fab-group {
+/* ===== 顶部悬浮控制区 ===== */
+.night-hud-top {
   position: absolute;
-  right: 24rpx;
-  bottom: calc(24rpx + env(safe-area-inset-bottom));
-  z-index: 10;
+  top: 10rpx;
+  left: 16rpx;
+  right: 16rpx;
+  z-index: 20;
   display: flex;
-  align-items: center;
-  gap: 14rpx;
+  flex-direction: column;
+  gap: 10rpx;
+  pointer-events: none;
 }
 
-.night-poster-btn,
-.night-reset-btn {
-  padding: 12rpx 28rpx;
+.night-hud-top > view {
+  pointer-events: auto;
+}
+
+.night-hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.night-scope-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 12rpx 18rpx;
+  border-radius: 20rpx;
+  background: rgba(11, 16, 40, 0.78);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.night-scope-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.night-scope-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.night-scope-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10rpx;
+}
+
+.night-scope-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #FFF8E7;
+  white-space: nowrap;
+}
+
+.night-scope-num {
+  font-size: 20rpx;
+  color: rgba(232, 236, 255, 0.72);
+  white-space: nowrap;
+}
+
+.night-scope-track {
+  height: 6rpx;
+  border-radius: 3rpx;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.night-scope-fill {
+  height: 100%;
+  border-radius: 3rpx;
+  transition: width 0.35s ease;
+}
+
+.night-hud-tools {
+  display: flex;
+  gap: 8rpx;
+  flex-shrink: 0;
+}
+
+.night-tool-btn {
+  padding: 16rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  color: rgba(232, 236, 255, 0.88);
+  background: rgba(11, 16, 40, 0.78);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.night-tool-btn.active {
+  color: #FFE9A8;
+  border-color: rgba(255, 233, 168, 0.4);
+  background: rgba(255, 233, 168, 0.14);
+}
+
+/* ===== 搜站面板 ===== */
+.night-search-box {
+  background: rgba(11, 16, 40, 0.92);
+  border: 1rpx solid rgba(255, 233, 168, 0.22);
+  border-radius: 20rpx;
+  padding: 14rpx 18rpx;
+  backdrop-filter: blur(14px);
+}
+
+.night-search-input {
+  height: 60rpx;
   font-size: 25rpx;
-  color: #E8ECFF;
-  background: rgba(15, 21, 53, 0.78);
-  border: 1rpx solid rgba(255, 255, 255, 0.2);
+  color: #FFF8E7;
+  padding: 0 12rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12rpx;
+}
+
+.night-search-ph {
+  color: rgba(208, 218, 244, 0.45);
+}
+
+.night-search-list {
+  max-height: 360rpx;
+  margin-top: 10rpx;
+}
+
+.night-search-item {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 14rpx 8rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.night-search-name {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #FFF8E7;
+}
+
+.night-search-lines {
+  flex: 1;
+  font-size: 20rpx;
+  color: rgba(208, 218, 244, 0.6);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.night-search-state {
+  font-size: 20rpx;
+  color: rgba(208, 218, 244, 0.45);
+}
+
+.night-search-state.is-lit {
+  color: #FFE9A8;
+}
+
+.night-search-empty {
+  padding: 20rpx 8rpx 8rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: rgba(208, 218, 244, 0.5);
+}
+
+/* ===== 悬浮筛选行 ===== */
+.night-filter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.night-tag-seg {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  background: rgba(11, 16, 40, 0.76);
   border-radius: 999rpx;
-  backdrop-filter: blur(8px);
+  padding: 4rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+}
+
+.night-seg-item {
+  padding: 6rpx 13rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  color: rgba(210, 220, 245, 0.68);
+}
+
+.night-seg-item.active {
+  background: rgba(255, 233, 168, 0.18);
+  color: #FFE9A8;
+  font-weight: 600;
+}
+
+.night-line-scroll {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.night-line-row {
+  display: inline-flex;
+  gap: 8rpx;
+}
+
+.night-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7rpx;
+  padding: 8rpx 16rpx;
+  font-size: 21rpx;
+  color: rgba(210, 220, 245, 0.78);
+  background: rgba(11, 16, 40, 0.76);
+  border-radius: 999rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+}
+
+.night-chip.active {
+  color: #FFE9A8;
+  background: rgba(255, 233, 168, 0.16);
+  border-color: rgba(255, 233, 168, 0.42);
+  font-weight: 600;
+}
+
+.night-chip-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ===== 底部悬浮控制 ===== */
+.night-hud-bl {
+  position: absolute;
+  left: 20rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12rpx;
+}
+
+.night-legend-card {
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: rgba(11, 16, 40, 0.9);
+  border: 1rpx solid rgba(255, 233, 168, 0.2);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.night-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 20rpx;
+  color: rgba(232, 236, 255, 0.86);
+}
+
+.lg-dot {
+  width: 24rpx;
+  text-align: center;
+  font-size: 22rpx;
+}
+
+.lg-star { color: #FFE680; }
+.lg-hub { color: #FFFBE6; }
+.lg-ring { color: #7CE8FF; }
+.lg-me { color: #38BDF8; }
+
+.night-zoom-bar {
+  display: flex;
+  align-items: center;
+  background: rgba(11, 16, 40, 0.8);
+  border: 1rpx solid rgba(255, 255, 255, 0.12);
+  border-radius: 999rpx;
+  padding: 4rpx;
+  backdrop-filter: blur(12px);
+}
+
+.night-zoom-btn {
+  padding: 10rpx 18rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #E8ECFF;
+}
+
+.night-zoom-btn--text {
+  font-size: 21rpx;
+  font-weight: 500;
+  color: rgba(232, 236, 255, 0.85);
+}
+
+.night-zoom-btn.active {
+  color: #FFE9A8;
+}
+
+.night-hud-br {
+  position: absolute;
+  right: 20rpx;
+  bottom: calc(24rpx + env(safe-area-inset-bottom));
+  z-index: 20;
 }
 
 .night-poster-btn {
+  padding: 14rpx 28rpx;
+  font-size: 24rpx;
+  font-weight: 600;
   color: #FFE9A8;
-  border-color: rgba(255, 233, 168, 0.42);
+  background: rgba(11, 16, 40, 0.82);
+  border: 1rpx solid rgba(255, 233, 168, 0.38);
+  border-radius: 999rpx;
+  backdrop-filter: blur(12px);
 }
 
 .night-poster-btn:active,
-.night-reset-btn:active {
-  opacity: 0.8;
+.night-zoom-btn:active,
+.night-tool-btn:active {
+  opacity: 0.76;
 }
 
 .poster-hidden-canvas {
@@ -125,7 +368,7 @@ page {
   position: fixed;
   inset: 0;
   z-index: 950;
-  background: rgba(4, 6, 18, 0.76);
+  background: rgba(4, 6, 18, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -289,4 +532,125 @@ page {
   font-size: 22rpx;
   color: rgba(232, 236, 255, 0.85);
   line-height: 1.5;
+}
+
+/* ===== 天文铭牌与星轨时间轴 ===== */
+.night-astro-plate {
+  text-align: center;
+  font-size: 18rpx;
+  letter-spacing: 3rpx;
+  color: rgba(255, 233, 168, 0.42);
+  margin-top: 2rpx;
+  pointer-events: none;
+}
+
+.night-trail-wrap {
+  position: absolute;
+  left: 20rpx;
+  right: 20rpx;
+  bottom: calc(96rpx + env(safe-area-inset-bottom));
+  z-index: 18;
+  background: rgba(11, 16, 40, 0.78);
+  border: 1rpx solid rgba(255, 233, 168, 0.16);
+  border-radius: 20rpx;
+  padding: 12rpx 16rpx;
+  backdrop-filter: blur(12px);
+}
+
+.night-trail-wrap.is-collapsed {
+  padding: 10rpx 16rpx;
+}
+
+.night-trail-header {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.night-trail-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #FFE9A8;
+}
+
+.night-trail-sub {
+  font-size: 19rpx;
+  color: rgba(210, 220, 245, 0.62);
+  flex: 1;
+}
+
+.night-trail-toggle {
+  font-size: 20rpx;
+  color: rgba(232, 236, 255, 0.75);
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.night-trail-scroll {
+  width: 100%;
+  white-space: nowrap;
+  margin-top: 10rpx;
+}
+
+.night-trail-list {
+  display: inline-flex;
+  gap: 10rpx;
+}
+
+.night-trail-card {
+  flex-shrink: 0;
+  min-width: 138rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 14rpx;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.night-trail-card:active {
+  opacity: 0.75;
+}
+
+.night-trail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+}
+
+.night-trail-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+}
+
+.night-trail-date {
+  font-size: 18rpx;
+  color: rgba(210, 220, 245, 0.6);
+}
+
+.night-trail-name {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #FFF8E7;
+  max-width: 150rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.night-trail-star {
+  font-size: 18rpx;
+  color: rgba(255, 233, 168, 0.8);
+}
+
+.night-trail-empty {
+  margin-top: 10rpx;
+  font-size: 21rpx;
+  color: rgba(210, 220, 245, 0.55);
+  text-align: center;
+  padding: 8rpx 0;
 }
