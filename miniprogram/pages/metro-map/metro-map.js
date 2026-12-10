@@ -15,7 +15,7 @@ const { getDistance } = require('../../utils/geo.js');
 
 const ALL_VIEW_INITIAL_SCALE_FACTOR = 1.48;
 const LINE_FIT_MARGIN = 0.86;
-const MAX_SCALE_MULTIPLIER = 7.5;
+const MAX_SCALE_MULTIPLIER = 14.0;
 const MIN_SCALE_CONTAIN_FACTOR = 1.0;
 const STATION_FOCUS_SCALE_MULTIPLIER = 3.6;
 const HIT_RADIUS = 30;
@@ -103,6 +103,23 @@ function touchDistance(t1, t2) {
   const dx = t1.clientX - t2.clientX;
   const dy = t1.clientY - t2.clientY;
   return Math.sqrt(dx * dx + dy * dy);
+}
+
+function getLabelTier(zoomRatio, filterLine) {
+  if (filterLine) {
+    if (zoomRatio >= 11.5) return { id: 5, mult: 11.5 };
+    if (zoomRatio >= 8.0) return { id: 4, mult: 8.0 };
+    if (zoomRatio >= 5.2) return { id: 3, mult: 5.2 };
+    if (zoomRatio >= 3.2) return { id: 2, mult: 3.2 };
+    if (zoomRatio >= 1.95) return { id: 1, mult: 1.95 };
+    return { id: 0, mult: 0 };
+  }
+  if (zoomRatio >= 12.8) return { id: 5, mult: 12.8 };
+  if (zoomRatio >= 9.8) return { id: 4, mult: 9.8 };
+  if (zoomRatio >= 7.0) return { id: 3, mult: 7.0 };
+  if (zoomRatio >= 5.0) return { id: 2, mult: 5.0 };
+  if (zoomRatio >= 3.6) return { id: 1, mult: 3.6 };
+  return { id: 0, mult: 0 };
 }
 
 function computeContentBounds() {
@@ -360,13 +377,7 @@ Page({
   },
 
   toggleTrail() {
-    const next = !this.data.showTrail;
-    this.setData({ showTrail: next }, () => {
-      if (!this.data.filterLine) {
-        this._fitToView(ALL_VIEW_INITIAL_SCALE_FACTOR);
-        this._scheduleDraw();
-      }
-    });
+    this.setData({ showTrail: !this.data.showTrail });
   },
 
   onTrailTap(e) {
@@ -551,7 +562,8 @@ Page({
     const bounds = this._panBounds || CONTENT_BOUNDS;
     const scale = this._scale;
 
-    const clampAxis = (offset, minW, maxW, viewStart, viewEnd, slack) => {
+    const isLineMode = !!this.data.filterLine;
+    const clampAxis = (offset, minW, maxW, viewStart, viewEnd, slack, microMax) => {
       const span = (maxW - minW) * scale;
       const safeSpan = Math.max(80, viewEnd - viewStart);
       const a = viewStart - minW * scale;
@@ -560,15 +572,18 @@ Page({
         return Math.min(a + slack, Math.max(b - slack, offset));
       }
       const center = viewStart + (safeSpan - span) / 2 - minW * scale;
-      const microSlack = Math.min(slack, 4);
+      const microSlack = Math.min(slack, microMax);
       return Math.min(center + microSlack, Math.max(center - microSlack, offset));
     };
 
-    const padX = 12;
-    const padTop = 142;
-    const padBottom = this.data.showTrail ? 186 : 76;
-    this._offsetX = clampAxis(this._offsetX, bounds.minX, bounds.maxX, padX, this._canvasW - padX, 6);
-    this._offsetY = clampAxis(this._offsetY, bounds.minY, bounds.maxY, padTop, this._canvasH - padBottom, 4);
+    const padX = isLineMode ? 68 : 56;
+    const padTop = isLineMode ? 154 : 152;
+    const padBottom = isLineMode ? 210 : 200;
+    const slackX = isLineMode ? 64 : 48;
+    const slackY = isLineMode ? 64 : 48;
+    const microMax = isLineMode ? 48 : 28;
+    this._offsetX = clampAxis(this._offsetX, bounds.minX, bounds.maxX, padX, this._canvasW - padX, slackX, microMax);
+    this._offsetY = clampAxis(this._offsetY, bounds.minY, bounds.maxY, padTop, this._canvasH - padBottom, slackY, microMax);
   },
 
   _fitToView(scaleMultiplier = ALL_VIEW_INITIAL_SCALE_FACTOR) {
@@ -576,9 +591,9 @@ Page({
     const worldH = CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY;
     if (!this._canvasW || worldW <= 0 || worldH <= 0) return;
 
-    const padX = 24;
-    const padTop = 142;
-    const padBottom = this.data.showTrail ? 186 : 76;
+    const padX = 48;
+    const padTop = 152;
+    const padBottom = 200;
     const safeW = Math.max(160, this._canvasW - padX * 2);
     const safeH = Math.max(200, this._canvasH - padTop - padBottom);
     const containScale = Math.min(safeW / worldW, safeH / worldH);
@@ -622,19 +637,24 @@ Page({
     }
 
     this._setPanBoundsFromStations(stations);
-    const pad = 130;
-    const fitScale = Math.min(this._canvasW / (maxX - minX + pad * 2), this._canvasH / (maxY - minY + pad * 2)) * LINE_FIT_MARGIN;
+    const padTop = 154;
+    const padBottom = 210;
+    const safeW = Math.max(160, this._canvasW - 116);
+    const safeH = Math.max(180, this._canvasH - padTop - padBottom);
+    const spanW = Math.max(160, maxX - minX);
+    const spanH = Math.max(160, maxY - minY);
+    const fitScale = Math.min(safeW / spanW, safeH / spanH) * LINE_FIT_MARGIN;
     const globalContain = Math.min(
-      this._canvasW / (CONTENT_BOUNDS.maxX - CONTENT_BOUNDS.minX),
-      this._canvasH / (CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY)
+      Math.max(160, this._canvasW - 96) / (CONTENT_BOUNDS.maxX - CONTENT_BOUNDS.minX),
+      Math.max(200, this._canvasH - 152 - 200) / (CONTENT_BOUNDS.maxY - CONTENT_BOUNDS.minY)
     );
 
     this._baseScale = globalContain;
-    this._minScale = fitScale * 0.72;
-    this._maxScale = Math.max(fitScale * 4, globalContain * MAX_SCALE_MULTIPLIER);
+    this._minScale = fitScale * 0.78;
+    this._maxScale = Math.max(fitScale * 4.5, globalContain * MAX_SCALE_MULTIPLIER);
     this._scale = fitScale;
     this._offsetX = this._canvasW / 2 - ((minX + maxX) / 2) * fitScale;
-    this._offsetY = this._canvasH / 2 - ((minY + maxY) / 2) * fitScale;
+    this._offsetY = padTop + safeH / 2 - ((minY + maxY) / 2) * fitScale;
     this._clampOffset();
   },
 
@@ -737,12 +757,12 @@ Page({
       if (!boundsOverlap(bounds)) return;
       if (filterLine && line.key === filterLine) return;
       const alpha = filterLine ? 0.08 : (hasTagFilter ? 0.14 : 0.24);
-      renderer.drawMetroLine(ctx, line, { alpha, width: filterLine ? 5 : 7, emphasized: false, tinted: false });
+      renderer.drawMetroLine(ctx, line, { alpha, width: filterLine ? 3.5 : 5, emphasized: false, tinted: false });
     });
     if (filterLine) {
       LINE_BOUNDS_LIST.forEach(({ line, bounds }) => {
         if (line.key !== filterLine || !boundsOverlap(bounds)) return;
-        renderer.drawMetroLine(ctx, line, { alpha: 0.45, width: 13, emphasized: true, tinted: true });
+        renderer.drawMetroLine(ctx, line, { alpha: 0.48, width: 9.5, emphasized: true, tinted: true });
       });
     }
 
@@ -796,38 +816,47 @@ Page({
     }
     ctx.restore();
 
-    // 5b. 周边地理名称（东海 / 长江口 / 杭州湾 / 崇明岛等，中低倍率显示）
+    // 6. 站名显示规则：按离散缩放层级预排布并缓存，与平移完全解耦，彻底杜绝拖动闪烁
     const base = this._baseScale || 0.25;
-    renderer.drawTerrainLabels(ctx, shanghaiTerrain.TERRAIN_LABELS, {
-      scale: this._scale,
-      baseScale: base,
-      offsetX: this._offsetX,
-      offsetY: this._offsetY,
-      viewW: this._canvasW,
-      viewH: this._canvasH
-    });
+    const zoomRatio = this._scale / base;
+    const tier = getLabelTier(zoomRatio, filterLine);
 
-    // 6. 站名显示规则：默认及中等倍率均保持纯净；仅在高倍率局部细看、或点击选中站时才稀疏显示
-    let labelPool = [];
-    let maxLabels = 16;
-    if (filterLine) {
-      if (this._scale >= base * 1.95) {
-        labelPool = schematicStations.filter(s => s.lines.includes(filterLine));
-        maxLabels = 18;
-      } else if (selectedName) {
-        const sel = SCHEMATIC_BY_NAME.get(selectedName);
-        if (sel) labelPool = [sel];
-      }
-    } else if (this._scale >= base * 3.6) {
-      labelPool = schematicStations;
-      maxLabels = 16;
-    } else if (selectedName) {
-      const sel = SCHEMATIC_BY_NAME.get(selectedName);
-      if (sel) labelPool = [sel];
+    // 5b. 周边地理名称：仅在未展示密集站名时显示，避免地名与站名交叉重叠
+    if (tier.id === 0) {
+      renderer.drawTerrainLabels(ctx, shanghaiTerrain.TERRAIN_LABELS, {
+        scale: this._scale,
+        baseScale: base,
+        offsetX: this._offsetX,
+        offsetY: this._offsetY,
+        viewW: this._canvasW,
+        viewH: this._canvasH
+      });
     }
 
-    if (labelPool.length) {
-      renderer.drawVisibleStationLabels(ctx, labelPool, {
+    const layoutKey = `${filterLine}|${tier.id}|${selectedName}|${checkedSet.size}|${base.toFixed(4)}`;
+    if (layoutKey !== this._labelLayoutKey) {
+      this._labelLayoutKey = layoutKey;
+      let pool = [];
+      let layoutScale = this._scale;
+      if (tier.id > 0) {
+        pool = filterLine ? schematicStations.filter(s => s.lines.includes(filterLine)) : schematicStations;
+        layoutScale = base * tier.mult;
+      } else if (selectedName) {
+        const sel = SCHEMATIC_BY_NAME.get(selectedName);
+        if (sel) pool = [sel];
+      }
+      this._labelLayoutCache = pool.length
+        ? renderer.buildGlobalLabelLayout(ctx, pool, {
+            layoutScale,
+            checkedSet,
+            selectedName,
+            fontSize: 11
+          })
+        : [];
+    }
+
+    if (this._labelLayoutCache && this._labelLayoutCache.length) {
+      renderer.drawCachedStationLabels(ctx, this._labelLayoutCache, {
         scale: this._scale,
         offsetX: this._offsetX,
         offsetY: this._offsetY,
@@ -835,8 +864,7 @@ Page({
         canvasH: this._canvasH,
         checkedSet,
         selectedName,
-        fontSize: 11,
-        maxLabels
+        fontSize: 11
       });
     }
   },

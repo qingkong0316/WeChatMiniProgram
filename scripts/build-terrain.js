@@ -6,8 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const { allLines } = require('../miniprogram/data/lines.js');
 const { schematicStations } = require('../miniprogram/data/metroSchematic.js');
+const { projectGeoFinal } = require('./geo-lens.js');
 
-const WORLD_BOUNDS = { minX: -1200, minY: -2200, maxX: 4200, maxY: 4800 };
+const WORLD_BOUNDS = { minX: 0, minY: 0, maxX: 4500, maxY: 6000 };
 
 function solve3x3(A, b) {
   const M = A.map((row, i) => [...row, b[i]]);
@@ -142,12 +143,7 @@ const GEO_LAKES = {
 };
 
 function softCompress([x, y]) {
-  const c = (v, lo, hi, k) => {
-    if (v < lo) return Math.round(lo - (lo - v) * k);
-    if (v > hi) return Math.round(hi + (v - hi) * k);
-    return Math.round(v);
-  };
-  return [c(x, 0, 3000, 0.45), c(y, 115, 2425, 0.42)];
+  return [Math.round(x), Math.round(y)];
 }
 
 function clampPt(pt) {
@@ -215,24 +211,17 @@ function run() {
     }
   ];
 
-  // 精准校准高清地形图（864x1152，3:4 比例）在示意图坐标系中的落位
-  const TERRAIN_IMAGE_BOUNDS = { minX: -1050, minY: -1580, maxX: 3550, maxY: 4553 };
-  const imgW = TERRAIN_IMAGE_BOUNDS.maxX - TERRAIN_IMAGE_BOUNDS.minX;
-  const imgH = TERRAIN_IMAGE_BOUNDS.maxY - TERRAIN_IMAGE_BOUNDS.minY;
-  const atUv = (u, v) => [
-    Math.round(TERRAIN_IMAGE_BOUNDS.minX + imgW * u),
-    Math.round(TERRAIN_IMAGE_BOUNDS.minY + imgH * v)
-  ];
-
+  // 8 处周边地名按真实经纬度经过同一套 TPS+透镜投影，确保与重采样地形图完全同步
+  const TERRAIN_IMAGE_BOUNDS = { minX: 0, minY: 0, maxX: 4500, maxY: 6000 };
   const labels = [
-    { text: '东 海', kind: 'sea', pos: atUv(0.90, 0.58) },
-    { text: '长 江 口', kind: 'sea', pos: atUv(0.84, 0.42) },
-    { text: '杭 州 湾', kind: 'sea', pos: atUv(0.61, 0.77) },
-    { text: '崇 明 岛', kind: 'island', pos: atUv(0.64, 0.28) },
-    { text: '淀 山 湖', kind: 'lake', pos: atUv(0.24, 0.50) },
-    { text: '太 湖', kind: 'lake', pos: atUv(0.08, 0.43) },
-    { text: '江 苏', kind: 'region', pos: atUv(0.26, 0.19) },
-    { text: '浙 江', kind: 'region', pos: atUv(0.20, 0.73) }
+    { text: '东 海', kind: 'sea', pos: clampPt(projectGeoFinal(122.14, 31.12)) },
+    { text: '长 江 口', kind: 'sea', pos: clampPt(projectGeoFinal(121.92, 31.34)) },
+    { text: '杭 州 湾', kind: 'sea', pos: clampPt(projectGeoFinal(121.52, 30.60)) },
+    { text: '崇 明 岛', kind: 'island', pos: clampPt(projectGeoFinal(121.52, 31.66)) },
+    { text: '淀 山 湖', kind: 'lake', pos: clampPt(projectGeoFinal(120.96, 31.12)) },
+    { text: '太 湖', kind: 'lake', pos: clampPt(projectGeoFinal(120.46, 31.22)) },
+    { text: '江 苏', kind: 'region', pos: clampPt(projectGeoFinal(120.95, 31.78)) },
+    { text: '浙 江', kind: 'region', pos: clampPt(projectGeoFinal(120.78, 30.66)) }
   ];
 
   const outPath = path.join(__dirname, '..', 'miniprogram', 'data', 'shanghaiTerrain.js');

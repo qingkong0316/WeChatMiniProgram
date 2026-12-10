@@ -387,14 +387,103 @@ function boxesOverlap(a, b) {
 }
 
 const SCREEN_LABEL_OFFSETS = [
-  { dx: 0, dy: -12, align: 'center' },
+  { dx: 0, dy: -13, align: 'center' },
   { dx: 0, dy: 18, align: 'center' },
-  { dx: 11, dy: 4, align: 'left' },
-  { dx: -11, dy: 4, align: 'right' }
+  { dx: 12, dy: 3, align: 'left' },
+  { dx: -12, dy: 3, align: 'right' },
+  { dx: 10, dy: -11, align: 'left' },
+  { dx: -10, dy: -11, align: 'right' },
+  { dx: 10, dy: 15, align: 'left' },
+  { dx: -10, dy: 15, align: 'right' }
 ];
 
-function drawVisibleStationLabels(ctx, stations, options = {}) {
-  if (!stations || !stations.length) return;
+function computeLabelBox(sx, sy, w, labelH, off, padX, padY) {
+  const lx = sx + off.dx;
+  const ly = sy + off.dy;
+  let left = lx - w / 2;
+  if (off.align === 'left') left = lx;
+  else if (off.align === 'right') left = lx - w;
+  return {
+    off,
+    lx,
+    ly,
+    box: {
+      left: left - padX,
+      right: left + w + padX,
+      top: ly - labelH / 2 - padY,
+      bottom: ly + labelH / 2 + padY
+    }
+  };
+}
+
+function buildGlobalLabelLayout(ctx, stations, options = {}) {
+  if (!stations || !stations.length) return [];
+  const {
+    layoutScale = 1,
+    checkedSet = null,
+    selectedName = '',
+    fontSize = 11
+  } = options;
+
+  const items = stations.map(st => {
+    let priority = (st.lines ? st.lines.length : 1) * 10;
+    if (st.name === selectedName) priority += 1000;
+    if (checkedSet && checkedSet.has(st.name)) priority += 15;
+    return {
+      st,
+      sx: st.x * layoutScale,
+      sy: st.y * layoutScale,
+      priority
+    };
+  });
+
+  items.sort((a, b) => (
+    b.priority - a.priority
+    || a.st.x - b.st.x
+    || a.st.y - b.st.y
+    || (a.st.name < b.st.name ? -1 : (a.st.name > b.st.name ? 1 : 0))
+  ));
+
+  ctx.save();
+  ctx.font = `600 ${fontSize}px sans-serif`;
+  const placedBoxes = [];
+  const labelH = fontSize + 5;
+  const padX = 5;
+  const padY = 4;
+  const dotR = 7;
+  const layout = [];
+
+  for (let idx = 0; idx < items.length; idx += 1) {
+    const { st, sx, sy } = items[idx];
+    const measured = ctx.measureText ? ctx.measureText(st.name).width : 0;
+    const w = Math.max(measured, st.name.length * fontSize * 1.04) + 4;
+
+    let chosen = null;
+    for (let i = 0; i < SCREEN_LABEL_OFFSETS.length; i += 1) {
+      const off = SCREEN_LABEL_OFFSETS[i];
+      const cand = computeLabelBox(sx, sy, w, labelH, off, padX, padY);
+      if (placedBoxes.some(p => boxesOverlap(cand.box, p))) continue;
+      const hitsDot = items.some(other => (
+        other.st.name !== st.name
+        && other.sx + dotR > cand.box.left
+        && other.sx - dotR < cand.box.right
+        && other.sy + dotR > cand.box.top
+        && other.sy - dotR < cand.box.bottom
+      ));
+      if (hitsDot) continue;
+      chosen = cand;
+      break;
+    }
+    if (!chosen) continue;
+    placedBoxes.push(chosen.box);
+    layout.push({ st, off: chosen.off });
+  }
+  ctx.restore();
+  return layout;
+}
+
+function drawCachedStationLabels(ctx, layout, options = {}) {
+  if (!layout || !layout.length) return;
   const {
     scale = 1,
     offsetX = 0,
@@ -403,69 +492,36 @@ function drawVisibleStationLabels(ctx, stations, options = {}) {
     canvasH = 600,
     checkedSet = null,
     selectedName = '',
-    fontSize = 11,
-    maxLabels = 16
+    fontSize = 11
   } = options;
-
-  const visible = [];
-  stations.forEach(st => {
-    const sx = st.x * scale + offsetX;
-    const sy = st.y * scale + offsetY;
-    if (sx < 24 || sx > canvasW - 24 || sy < 120 || sy > canvasH - 68) return;
-    let priority = (st.lines ? st.lines.length : 1) * 10;
-    if (st.name === selectedName) priority += 1000;
-    if (checkedSet && checkedSet.has(st.name)) priority += 15;
-    visible.push({ st, sx, sy, priority });
-  });
-  if (!visible.length) return;
-
-  visible.sort((a, b) => b.priority - a.priority);
 
   ctx.save();
   ctx.font = `600 ${fontSize}px sans-serif`;
   ctx.textBaseline = 'middle';
-  const placed = [];
-  const labelH = fontSize + 4;
-  const gapX = 16;
-  const gapY = 12;
-
-  for (let idx = 0; idx < visible.length; idx += 1) {
-    if (placed.length >= maxLabels) break;
-    const { st, sx, sy } = visible[idx];
-    const w = ctx.measureText(st.name).width;
-    let chosen = null;
-    for (let i = 0; i < SCREEN_LABEL_OFFSETS.length; i += 1) {
-      const off = SCREEN_LABEL_OFFSETS[i];
-      const lx = sx + off.dx;
-      const ly = sy + off.dy;
-      let left = lx - w / 2;
-      if (off.align === 'left') left = lx;
-      else if (off.align === 'right') left = lx - w;
-      const box = {
-        left: left - gapX,
-        right: left + w + gapX,
-        top: ly - labelH / 2 - gapY,
-        bottom: ly + labelH / 2 + gapY
-      };
-      if (!placed.some(p => boxesOverlap(box, p))) {
-        chosen = { off, lx, ly, box };
-        break;
-      }
-    }
-    if (!chosen) continue;
-    placed.push(chosen.box);
-
+  for (let i = 0; i < layout.length; i += 1) {
+    const { st, off } = layout[i];
+    const sx = st.x * scale + offsetX;
+    const sy = st.y * scale + offsetY;
+    if (sx < -24 || sx > canvasW + 24 || sy < 98 || sy > canvasH - 48) continue;
     const isSelected = st.name === selectedName;
     const isLit = checkedSet && checkedSet.has(st.name);
-    ctx.textAlign = chosen.off.align;
+    ctx.textAlign = off.align;
     ctx.lineWidth = 3.2;
     ctx.strokeStyle = 'rgba(5, 8, 22, 0.92)';
-    ctx.strokeText(st.name, chosen.lx, chosen.ly);
-    ctx.fillStyle = isSelected ? '#FFE9A8' : (isLit ? '#FFF8E0' : 'rgba(220, 228, 248, 0.86)');
-    ctx.fillText(st.name, chosen.lx, chosen.ly);
+    ctx.strokeText(st.name, sx + off.dx, sy + off.dy);
+    ctx.fillStyle = isSelected ? '#FFE9A8' : (isLit ? '#FFF8E0' : 'rgba(220, 228, 248, 0.88)');
+    ctx.fillText(st.name, sx + off.dx, sy + off.dy);
   }
-
   ctx.restore();
+}
+function drawVisibleStationLabels(ctx, stations, options = {}) {
+  const layout = buildGlobalLabelLayout(ctx, stations, {
+    layoutScale: options.scale || 1,
+    checkedSet: options.checkedSet,
+    selectedName: options.selectedName,
+    fontSize: options.fontSize || 11
+  });
+  drawCachedStationLabels(ctx, layout, options);
 }
 
 function drawCornerConstellation(ctx, pts, nebulaCenter) {
@@ -696,8 +752,8 @@ function buildFogCanvas(schematicStations, checkedSet, visitCountMap, litSegment
     fctx.fill();
   };
 
-  // 广域中心柔和渐薄晕染（消除中间一坨与四周的断层）
-  stampMask(1500, 1280, 2250, 0.56);
+  // 广域中心柔和渐薄晕染（锚定人民广场/市中心真实地理坐标 2620, 2760）
+  stampMask(2620, 2760, 1680, 0.54);
   schematicLines.forEach(line => {
     const pts = line.points;
     if (!pts || pts.length < 2) return;
@@ -705,10 +761,10 @@ function buildFogCanvas(schematicStations, checkedSet, visitCountMap, litSegment
       const [x1, y1] = pts[i];
       const [x2, y2] = pts[i + 1];
       const dist = Math.hypot(x2 - x1, y2 - y1);
-      const steps = Math.max(1, Math.ceil(dist / 120));
+      const steps = Math.max(1, Math.ceil(dist / 90));
       for (let s = 0; s <= steps; s += 1) {
         const t = s / steps;
-        stampMask(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 285, 0.78);
+        stampMask(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 185, 0.76);
       }
     }
   });
@@ -764,8 +820,8 @@ function buildFogCanvas(schematicStations, checkedSet, visitCountMap, litSegment
 
   // 2b. 四周散落飘浮的小云朵（整体同步提厚，由中向边自然渐薄）
   fctx.globalCompositeOperation = 'source-over';
-  const centerFx = toFx(1500);
-  const centerFy = toFy(1280);
+  const centerFx = toFx(2620);
+  const centerFy = toFy(2760);
   const maxDist = Math.hypot(FOG_W * 0.65, FOG_H * 0.65);
   for (let i = 0; i < 68; i += 1) {
     const cx = (0.04 + rand() * 0.92) * FOG_W;
@@ -823,10 +879,10 @@ function buildFogCanvas(schematicStations, checkedSet, visitCountMap, litSegment
         const [x1, y1] = pts[i];
         const [x2, y2] = pts[i + 1];
         const dist = Math.hypot(x2 - x1, y2 - y1);
-        const steps = Math.max(1, Math.ceil(dist / 65));
+        const steps = Math.max(1, Math.ceil(dist / 50));
         for (let s = 0; s <= steps; s += 1) {
           const t = s / steps;
-          carveSoft(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 125);
+          carveSoft(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 86);
         }
       }
     });
@@ -835,8 +891,8 @@ function buildFogCanvas(schematicStations, checkedSet, visitCountMap, litSegment
   schematicStations.forEach(st => {
     if (!checkedSet.has(st.name)) return;
     const visits = (visitCountMap && visitCountMap[st.name]) || 1;
-    const baseR = visits >= 10 ? 200 : (visits >= 3 ? 168 : 138);
-    carveSoft(st.x, st.y, baseR + (st.lines && st.lines.length > 1 ? 24 : 0));
+    const baseR = visits >= 10 ? 148 : (visits >= 3 ? 122 : 96);
+    carveSoft(st.x, st.y, baseR + (st.lines && st.lines.length > 1 ? 18 : 0));
   });
 
   fctx.globalCompositeOperation = 'source-over';
@@ -866,6 +922,8 @@ module.exports = {
   drawLitMoon,
   drawUserLocationMarker,
   drawSelectedStationHighlight,
+  buildGlobalLabelLayout,
+  drawCachedStationLabels,
   drawVisibleStationLabels,
   buildLitSegments,
   drawLitPathSegment,
