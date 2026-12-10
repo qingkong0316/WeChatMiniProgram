@@ -194,6 +194,7 @@ module.exports = {
   buildTransferMap,
   createGraphHelpers,
   isLineComplete,
+  countCompleteLines,
   countUncheckedUniqueOnLine,
   getMaxConsecutiveOnAnyLine,
   normalizeStationName

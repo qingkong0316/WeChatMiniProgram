@@ -19,7 +19,8 @@ const SCRIPTS = [
   'verify-station-draw.js',
   'verify-star-growth.js',
   'verify-station-quizzes.js',
-  'verify-terrain.js'
+  'verify-terrain.js',
+  'verify-poster.js'
 ];
 
 let failed = 0;

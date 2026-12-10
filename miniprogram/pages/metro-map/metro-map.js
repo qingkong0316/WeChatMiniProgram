@@ -6,6 +6,7 @@ const WORLD_BOUNDS = shanghaiTerrain.WORLD_BOUNDS;
 const TERRAIN_IMAGE_BOUNDS = shanghaiTerrain.TERRAIN_IMAGE_BOUNDS || WORLD_BOUNDS;
 const FOG_BOUNDS = TERRAIN_IMAGE_BOUNDS;
 const TERRAIN_IMAGE_SRC = '/images/map/shanghai-night-terrain.jpg';
+const MP_CODE_IMAGE_SRC = '/images/mp-code.jpg';
 const metroMapState = require('../../utils/metroMapState.js');
 const renderer = require('../../utils/metroMapRenderer.js');
 const posterRenderer = require('../../utils/posterRenderer.js');
@@ -220,6 +221,7 @@ Page({
     stationSheetData: null,
     showPosterModal: false,
     posterTempPath: '',
+    posterTheme: 'celestial',
     showQuizModal: false,
     quizData: null,
     quizSelectedIdx: -1,
@@ -301,9 +303,12 @@ Page({
       clearTimeout(this._initTimer);
       this._initTimer = null;
     }
+    this._stopPosterProgress(true);
   },
 
-  onUnload() {},
+  onUnload() {
+    this._stopPosterProgress(true);
+  },
 
   _startAnimLoop() {},
 
@@ -1047,7 +1052,35 @@ Page({
 
   noop() {},
 
-  _refreshOverlayCaches() {
+  _computeRecordsSignature(records) {
+    const list = records || [];
+    let visitSum = 0;
+    let latest = 0;
+    for (let i = 0; i < list.length; i += 1) {
+      const r = list[i];
+      visitSum += checkin.getVisitCount(r);
+      const t = r.lastCheckInTime || r.checkInTime || 0;
+      if (t > latest) latest = t;
+    }
+    return `${list.length}:${visitSum}:${latest}`;
+  },
+
+  _refreshOverlayCaches(force = false) {
+    let qPassed = [];
+    try {
+      const qMap = wx.getStorageSync('quiz_records') || {};
+      qPassed = Object.entries(qMap).filter(([, v]) => v && v.correct).map(([k]) => k);
+    } catch (e) {
+      qPassed = [];
+    }
+    this._quizPassedSet = new Set(qPassed);
+
+    const sig = `${this._computeRecordsSignature(this._records)}|q:${qPassed.length}`;
+    if (!force && this._overlayCacheKey === sig && this._fogCanvas && this._litSegments) {
+      return;
+    }
+    this._overlayCacheKey = sig;
+
     const visitCountMap = {};
     const checkedSet = new Set();
     (this._records || []).forEach(r => {
@@ -1079,12 +1112,6 @@ Page({
           starBadge: tier.name
         };
       });
-    try {
-      const qMap = wx.getStorageSync('quiz_records') || {};
-      this._quizPassedSet = new Set(Object.entries(qMap).filter(([, v]) => v && v.correct).map(([k]) => k));
-    } catch (e) {
-      this._quizPassedSet = new Set();
-    }
   },
 
   closePosterModal() {
@@ -1127,109 +1154,292 @@ Page({
     this.setData({ showQuizModal: false, quizData: null, quizSelectedIdx: -1, quizResult: null });
   },
 
-  onGeneratePoster() {
-    if (this._posterBusy) return;
-    this._posterBusy = true;
+  _stopPosterProgress(resetBusy = false) {
+    if (this._posterProgTimer) {
+      clearInterval(this._posterProgTimer);
+      this._posterProgTimer = null;
+    }
+    if (this._posterTimeoutTimer) {
+      clearTimeout(this._posterTimeoutTimer);
+      this._posterTimeoutTimer = null;
+    }
+    this._posterExporting = false;
+    if (resetBusy && this._posterBusy) {
+      this._posterGenId = (this._posterGenId || 0) + 1;
+      this._posterBusy = false;
+      this.setData({ showPosterProgress: false });
+    }
+  },
+
+  _startPosterProgress(genId) {
+    this._stopPosterProgress(false);
+    this._posterCurrentPct = 4;
+    this._posterTargetPct = 18;
+    this._posterStageText = '准备星夜画布…';
+    this._posterExporting = false;
     this.setData({
       showPosterProgress: true,
-      posterProgress: 12,
-      posterStageText: '准备星夜画布…'
+      posterProgress: 4,
+      posterStageText: this._posterStageText
     });
+
+    this._posterProgTimer = setInterval(() => {
+      if (this._posterGenId !== genId) return;
+      let next = this._posterCurrentPct;
+      if (this._posterExporting) {
+        if (next < 97) {
+          const remain = 97 - next;
+          next += Math.max(0.35, remain * 0.08);
+        }
+      } else if (next < this._posterTargetPct) {
+        const gap = this._posterTargetPct - next;
+        next += Math.min(gap, Math.max(1.2, gap * 0.28));
+      } else if (next < 82) {
+        next += 0.25;
+      }
+      const prevInt = Math.floor(this._posterCurrentPct);
+      const nextInt = Math.min(99, Math.floor(next));
+      this._posterCurrentPct = next;
+      if (nextInt !== prevInt) {
+        this.setData({ posterProgress: nextInt });
+      }
+    }, 40);
+
+    this._posterTimeoutTimer = setTimeout(() => {
+      if (this._posterGenId !== genId) return;
+      this._failPoster('海报生成超时，请重试');
+    }, 14000);
+  },
+
+  _setPosterTarget(targetPct, stageText, exporting = false) {
+    if (targetPct > (this._posterTargetPct || 0)) {
+      this._posterTargetPct = targetPct;
+    }
+    this._posterExporting = !!exporting;
+    if (stageText && stageText !== this._posterStageText) {
+      this._posterStageText = stageText;
+      this.setData({ posterStageText: stageText });
+    }
+  },
+
+  _finishPosterWithPath(genId, tempFilePath, posterKey) {
+    if (this._posterGenId !== genId) return;
+    this._stopPosterProgress(false);
+    if (posterKey) {
+      if (!this._posterCacheMap) this._posterCacheMap = {};
+      this._posterCacheMap[posterKey] = tempFilePath;
+    }
+    this.setData({ posterProgress: 100, posterStageText: '星图海报已就绪 ✦' });
+    setTimeout(() => {
+      if (this._posterGenId !== genId) return;
+      this._posterBusy = false;
+      this.setData({
+        showPosterProgress: false,
+        showPosterModal: true,
+        posterTempPath: tempFilePath
+      });
+    }, 140);
+  },
+
+  _failPoster(msg) {
+    this._stopPosterProgress(false);
+    this._posterBusy = false;
+    this.setData({ showPosterProgress: false });
+    wx.showToast({ title: msg || '海报导出失败', icon: 'none' });
+  },
+
+  _getPosterCanvasNode(cb) {
+    if (this._posterNode) {
+      cb(this._posterNode);
+      return;
+    }
     wx.createSelectorQuery().in(this).select('#posterCanvas').fields({ node: true, size: true }).exec(res => {
       const node = res && res[0] && res[0].node;
-      if (!node) {
-        this._posterBusy = false;
-        this.setData({ showPosterProgress: false });
-        wx.showToast({ title: '画布初始化失败', icon: 'none' });
+      if (node) this._posterNode = node;
+      cb(node || null);
+    });
+  },
+
+  _loadPosterImage(node, cacheProp, src, timeoutMs, cb) {
+    if (this[cacheProp] !== undefined) {
+      cb(this[cacheProp]);
+      return;
+    }
+    if (!node || typeof node.createImage !== 'function') {
+      cb(null);
+      return;
+    }
+    let settled = false;
+    const done = (img) => {
+      if (settled) return;
+      settled = true;
+      this[cacheProp] = img || null;
+      cb(img || null);
+    };
+    const timer = setTimeout(() => done(null), timeoutMs);
+    const pImg = node.createImage();
+    pImg.onload = () => { clearTimeout(timer); done(pImg); };
+    pImg.onerror = () => { clearTimeout(timer); done(null); };
+    pImg.src = src;
+  },
+
+  _loadPosterAssets(node, cb) {
+    let terrainImg = null;
+    let mpCodeImg = null;
+    let pending = 2;
+    const finish = () => {
+      pending -= 1;
+      if (pending === 0) cb({ terrainImg, mpCodeImg });
+    };
+    this._loadPosterImage(node, '_posterTerrainImg', TERRAIN_IMAGE_SRC, 2500, img => {
+      terrainImg = img;
+      finish();
+    });
+    this._loadPosterImage(node, '_posterMpCodeImg', MP_CODE_IMAGE_SRC, 1200, img => {
+      mpCodeImg = img;
+      finish();
+    });
+  },
+
+  onSwitchPosterTheme(event) {
+    const theme = event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.theme;
+    if (!theme || theme === this.data.posterTheme || this._posterBusy) return;
+    this.setData({ posterTheme: theme });
+    this.onGeneratePoster(theme);
+  },
+
+  onGeneratePoster(overrideTheme) {
+    if (this._posterBusy) return;
+    this._posterBusy = true;
+    const theme = typeof overrideTheme === 'string' && overrideTheme ? overrideTheme : (this.data.posterTheme || 'celestial');
+    const genId = (this._posterGenId || 0) + 1;
+    this._posterGenId = genId;
+    this._startPosterProgress(genId);
+
+    const records = checkin.getRecords();
+    this._records = records;
+    let unlockedCount = 0;
+    try {
+      const ach = wx.getStorageSync('achievement_unlocked');
+      unlockedCount = (ach && Array.isArray(ach.unlockedIds)) ? ach.unlockedIds.length : 0;
+    } catch (e) {}
+
+    this._refreshOverlayCaches(false);
+    const now = new Date();
+    const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} · 上海轨道交通`;
+    const posterKey = `${theme}|${this._overlayCacheKey}|u:${unlockedCount}|d:${dateText}`;
+
+    const cachedPath = this._posterCacheMap && this._posterCacheMap[posterKey];
+    if (cachedPath) {
+      let exists = true;
+      try {
+        if (wx.getFileSystemManager) wx.getFileSystemManager().accessSync(cachedPath);
+      } catch (e) {
+        exists = false;
+      }
+      if (exists) {
+        this._setPosterTarget(96, '读取星图海报缓存…');
+        setTimeout(() => this._finishPosterWithPath(genId, cachedPath, posterKey), 200);
         return;
       }
-      const dpr = 1;
+      delete this._posterCacheMap[posterKey];
+    }
+
+    this._getPosterCanvasNode(node => {
+      if (this._posterGenId !== genId) return;
+      if (!node) {
+        this._failPoster('画布初始化失败');
+        return;
+      }
+
+      const scale = posterRenderer.POSTER_EXPORT_SCALE || 0.8;
       const w = posterRenderer.POSTER_WIDTH;
       const h = posterRenderer.POSTER_HEIGHT;
-      node.width = w * dpr;
-      node.height = h * dpr;
+      const destW = Math.round(w * scale);
+      const destH = Math.round(h * scale);
+      if (node.width !== destW || node.height !== destH) {
+        node.width = destW;
+        node.height = destH;
+      }
       const ctx = node.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.clearRect(0, 0, w, h);
 
-      const records = checkin.getRecords();
-      let unlockedCount = 0;
-      try {
-        const ach = wx.getStorageSync('achievement_unlocked');
-        unlockedCount = (ach && Array.isArray(ach.unlockedIds)) ? ach.unlockedIds.length : 0;
-      } catch (e) {}
+      this._setPosterTarget(24, '加载地形与星图素材…');
+      this._loadPosterAssets(node, ({ terrainImg: posterTerrainImg, mpCodeImg }) => {
+        if (this._posterGenId !== genId) return;
+        let posterState;
+        try {
+          posterState = posterRenderer.preparePosterState({
+            theme,
+            width: w,
+            height: h,
+            records,
+            allLines,
+            schematicLines,
+            schematicStations,
+            unlockedCount,
+            quizPassedCount: this._quizPassedSet.size,
+            dateText,
+            visitCountMap: this._visitCountMap,
+            quizPassedSet: this._quizPassedSet,
+            litSegments: this._litSegments,
+            terrainCanvas: posterTerrainImg || this._terrainCanvas,
+            fogCanvas: this._fogCanvas,
+            mpCodeImg,
+            worldBounds: posterTerrainImg ? TERRAIN_IMAGE_BOUNDS : WORLD_BOUNDS,
+            fogBounds: FOG_BOUNDS
+          });
+        } catch (err) {
+          this._failPoster('海报数据准备异常');
+          return;
+        }
 
-      this._refreshOverlayCaches();
-      const now = new Date();
-      const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} · 上海轨道交通`;
+        const stages = [
+          { step: 1, pct: 38, text: '绘制星空与标题…' },
+          { step: 2, pct: 56, text: '铺陈地形与轨网…' },
+          { step: 3, pct: 70, text: '渲染城市云雾…' },
+          { step: 4, pct: 80, text: '点亮星光与轨迹…' },
+          { step: 5, pct: 86, text: '排布数据徽章…' }
+        ];
 
-      const runPosterRender = (posterTerrainImg) => {
-        const posterState = posterRenderer.preparePosterState({
-          width: w,
-          height: h,
-          records,
-          allLines,
-          schematicLines,
-          schematicStations,
-          unlockedCount,
-          quizPassedCount: this._quizPassedSet.size,
-          dateText,
-          visitCountMap: this._visitCountMap,
-          quizPassedSet: this._quizPassedSet,
-          litSegments: this._litSegments,
-          terrainCanvas: posterTerrainImg || this._terrainCanvas,
-          fogCanvas: this._fogCanvas,
-          worldBounds: posterTerrainImg ? TERRAIN_IMAGE_BOUNDS : WORLD_BOUNDS,
-          fogBounds: FOG_BOUNDS
-        });
-
-        this.setData({ posterProgress: 28, posterStageText: '绘制星夜底图…' });
-        setTimeout(() => {
-          posterRenderer.drawPosterStep(ctx, 1, posterState);
-          this.setData({ posterProgress: 52, posterStageText: '铺陈地形与云雾…' });
-          setTimeout(() => {
-            posterRenderer.drawPosterStep(ctx, 2, posterState);
-            this.setData({ posterProgress: 78, posterStageText: '点亮星光与数据…' });
+        const runStep = (idx) => {
+          if (this._posterGenId !== genId) return;
+          if (idx >= stages.length) {
+            this._setPosterTarget(97, '正在生成高清图片…', true);
             setTimeout(() => {
-              posterRenderer.drawPosterStep(ctx, 3, posterState);
-              this.setData({ posterProgress: 92, posterStageText: '正在生成图片…' });
+              if (this._posterGenId !== genId) return;
               wx.canvasToTempFilePath({
                 canvas: node,
                 x: 0,
                 y: 0,
-                width: w,
-                height: h,
-                destWidth: w * dpr,
-                destHeight: h * dpr,
+                width: destW,
+                height: destH,
+                destWidth: destW,
+                destHeight: destH,
                 fileType: 'jpg',
-                quality: 0.9,
-                success: (out) => {
-                  this._posterBusy = false;
-                  this.setData({
-                    showPosterProgress: false,
-                    posterProgress: 100,
-                    showPosterModal: true,
-                    posterTempPath: out.tempFilePath
-                  });
-                },
-                fail: () => {
-                  this._posterBusy = false;
-                  this.setData({ showPosterProgress: false });
-                  wx.showToast({ title: '海报导出失败', icon: 'none' });
-                }
+                quality: 0.85,
+                success: (out) => this._finishPosterWithPath(genId, out.tempFilePath, posterKey),
+                fail: () => this._failPoster('海报导出失败')
               });
             }, 16);
+            return;
+          }
+          const stg = stages[idx];
+          this._setPosterTarget(stg.pct, stg.text);
+          setTimeout(() => {
+            if (this._posterGenId !== genId) return;
+            try {
+              posterRenderer.drawPosterStep(ctx, stg.step, posterState);
+            } catch (err) {
+              this._failPoster('海报绘制异常');
+              return;
+            }
+            runStep(idx + 1);
           }, 16);
-        }, 16);
-      };
-
-      if (typeof node.createImage === 'function') {
-        const pImg = node.createImage();
-        pImg.onload = () => runPosterRender(pImg);
-        pImg.onerror = () => runPosterRender(null);
-        pImg.src = TERRAIN_IMAGE_SRC;
-      } else {
-        runPosterRender(null);
-      }
+        };
+        runStep(0);
+      });
     });
   },
 

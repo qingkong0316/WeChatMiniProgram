@@ -140,9 +140,14 @@
 
   <view wx:if="{{showPosterProgress}}" class="poster-overlay">
     <view class="poster-progress-card">
-      <text class="poster-progress-title">正在绘制城市星图海报</text>
+      <view class="poster-progress-head">
+        <text class="poster-progress-star">✦</text>
+        <text class="poster-progress-title">正在绘制城市星图海报</text>
+      </view>
       <view class="poster-progress-track">
-        <view class="poster-progress-fill" style="width: {{posterProgress}}%;"></view>
+        <view class="poster-progress-fill" style="width: {{posterProgress}}%;">
+          <view class="poster-progress-shimmer"></view>
+        </view>
       </view>
       <view class="poster-progress-meta">
         <text class="poster-progress-stage">{{posterStageText}}</text>
@@ -154,8 +159,13 @@
   <view wx:if="{{showPosterModal}}" class="poster-overlay" catchtap="closePosterModal">
     <view class="poster-panel" catchtap="noop">
       <view class="poster-header">
-        <text class="poster-title">我的城市星图海报</text>
+        <text class="poster-title">✦ 我的城市星图画报</text>
         <view class="poster-close" bindtap="closePosterModal">✕</view>
+      </view>
+      <view class="poster-theme-tabs">
+        <view class="poster-theme-tab {{posterTheme === 'celestial' ? 'active' : ''}}" bindtap="onSwitchPosterTheme" data-theme="celestial">✦ 天文星盘</view>
+        <view class="poster-theme-tab {{posterTheme === 'gallery' ? 'active' : ''}}" bindtap="onSwitchPosterTheme" data-theme="gallery">▤ 美术馆藏</view>
+        <view class="poster-theme-tab {{posterTheme === 'ticket' ? 'active' : ''}}" bindtap="onSwitchPosterTheme" data-theme="ticket">◈ 限定票根</view>
       </view>
       <image wx:if="{{posterTempPath}}" class="poster-preview-img" src="{{posterTempPath}}" mode="aspectFit" />
       <view class="poster-actions">
