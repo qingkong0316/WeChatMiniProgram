@@ -1,23 +1,26 @@
-/** app.wxss — 温暖手账风设计令牌 **/
+/** app.wxss — 日式盐系手账 × 城市漫游票根设计令牌 **/
 
 page {
-  --bg-page: #FAF7F2;
+  --bg-page: #F8F6F2;
   --bg-surface: #FFFFFF;
-  --bg-muted: #F3EDE4;
-  --border: rgba(139, 115, 85, 0.14);
-  --border-light: rgba(139, 115, 85, 0.08);
-  --text-primary: #3D3428;
-  --text-secondary: #8B7355;
-  --text-muted: #B8A992;
-  --accent: #C17F59;
-  --accent-soft: rgba(193, 127, 89, 0.12);
-  --success: #6B9E78;
-  --success-soft: rgba(107, 158, 120, 0.12);
-  --success-dark: #5A8A66;
-  --overlay: rgba(61, 52, 40, 0.45);
-  --shadow: 0 4rpx 24rpx rgba(61, 52, 40, 0.08);
-  --shadow-lg: 0 8rpx 32rpx rgba(61, 52, 40, 0.12);
-  --shadow-sheet: 0 -8rpx 32rpx rgba(61, 52, 40, 0.1);
+  --bg-muted: #F2EEE7;
+  --border: rgba(139, 115, 85, 0.11);
+  --border-light: rgba(139, 115, 85, 0.06);
+  --text-primary: #332B22;
+  --text-secondary: #7E6C56;
+  --text-muted: #B2A28D;
+  --accent: #E07A5F;
+  --accent-soft: rgba(224, 122, 95, 0.11);
+  --success: #4F9A76;
+  --success-soft: rgba(79, 154, 118, 0.12);
+  --success-dark: #3D8261;
+  --gold: #E6A942;
+  --gold-soft: rgba(230, 169, 66, 0.13);
+  --overlay: rgba(51, 43, 34, 0.42);
+  --shadow: 0 6rpx 24rpx rgba(51, 43, 34, 0.05);
+  --shadow-lg: 0 10rpx 32rpx rgba(51, 43, 34, 0.1);
+  --shadow-sheet: 0 -8rpx 32rpx rgba(51, 43, 34, 0.09);
+  --shadow-sticker: 0 3rpx 8rpx rgba(51, 43, 34, 0.1);
 
   background-color: var(--bg-page);
   color: var(--text-primary);

@@ -50,8 +50,9 @@ page {
   gap: 12rpx;
   padding: 12rpx 18rpx;
   border-radius: 20rpx;
-  background: rgba(11, 16, 40, 0.78);
-  border: 1rpx solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, rgba(20, 28, 64, 0.84) 0%, rgba(11, 16, 40, 0.88) 100%);
+  border: 1rpx solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
 }
 
@@ -339,14 +340,14 @@ page {
 }
 
 .night-poster-btn {
-  padding: 14rpx 28rpx;
+  padding: 14rpx 30rpx;
   font-size: 24rpx;
-  font-weight: 600;
-  color: #FFE9A8;
-  background: rgba(11, 16, 40, 0.82);
-  border: 1rpx solid rgba(255, 233, 168, 0.38);
+  font-weight: 700;
+  color: #1F1606;
+  background: linear-gradient(135deg, #FFE8A3 0%, #F3B848 100%);
+  border: 1rpx solid rgba(255, 245, 210, 0.65);
   border-radius: 999rpx;
-  backdrop-filter: blur(12px);
+  box-shadow: 0 6rpx 20rpx rgba(243, 184, 72, 0.3);
 }
 
 .night-poster-btn:active,
@@ -550,8 +551,9 @@ page {
   right: 20rpx;
   bottom: calc(96rpx + env(safe-area-inset-bottom));
   z-index: 18;
-  background: rgba(11, 16, 40, 0.78);
-  border: 1rpx solid rgba(255, 233, 168, 0.16);
+  background: linear-gradient(180deg, rgba(18, 25, 58, 0.86) 0%, rgba(11, 16, 40, 0.9) 100%);
+  border: 1rpx solid rgba(255, 233, 168, 0.18);
+  box-shadow: inset 0 1rpx 0 rgba(255, 255, 255, 0.1);
   border-radius: 20rpx;
   padding: 12rpx 16rpx;
   backdrop-filter: blur(12px);
@@ -600,18 +602,20 @@ page {
 
 .night-trail-card {
   flex-shrink: 0;
-  min-width: 138rpx;
-  padding: 10rpx 14rpx;
+  min-width: 142rpx;
+  padding: 12rpx 16rpx;
   border-radius: 14rpx;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1rpx solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 4rpx;
+  align-items: flex-start;
+  gap: 6rpx;
+  transition: transform 0.14s ease;
 }
 
 .night-trail-card:active {
-  opacity: 0.75;
+  transform: scale(0.97);
 }
 
 .night-trail-top {
@@ -644,7 +648,12 @@ page {
 
 .night-trail-star {
   font-size: 18rpx;
-  color: rgba(255, 233, 168, 0.8);
+  font-weight: 600;
+  color: #FFE9A8;
+  background: rgba(255, 233, 168, 0.14);
+  border: 1rpx solid rgba(255, 233, 168, 0.28);
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
 }
 
 .night-trail-empty {

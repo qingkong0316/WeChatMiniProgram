@@ -12,14 +12,20 @@
         <view
           wx:for="{{nearestStations}}"
           wx:key="id"
-          class="nearest-card-item nearest-card-item--tappable {{item.isPrimary ? 'nearest-card-item--primary' : ''}}"
+          class="nearest-card-item nearest-card-item--tappable {{item.isPrimary ? 'nearest-card-item--primary' : ''}} {{item.checked ? 'nearest-card-item--checked' : ''}}"
           bindtap="onNearestCardTap"
           data-name="{{item.name}}"
           data-line="{{item.line}}">
+          <view wx:if="{{item.isPrimary || item.checked}}" class="ticket-washi-tape {{item.checked ? 'ticket-washi-tape--checked' : ''}}"></view>
           <text class="nearest-item-name">{{item.name}}</text>
           <text class="nearest-item-line">{{item.lineLabel}}</text>
           <text class="nearest-item-dist">{{item.distanceText}}</text>
-          <text wx:if="{{item.checked}}" class="nearest-item-badge nearest-item-badge--checked">已打卡</text>
+          <view class="ticket-perforation">
+            <view class="ticket-notch ticket-notch--l"></view>
+            <view class="ticket-dash"></view>
+            <view class="ticket-notch ticket-notch--r"></view>
+          </view>
+          <text wx:if="{{item.checked}}" class="nearest-item-badge nearest-item-badge--checked">已检票</text>
           <text wx:else class="nearest-item-badge">待打卡</text>
         </view>
       </block>
@@ -120,7 +126,8 @@
         class="sidebar-item {{currentLine === item ? 'active' : ''}}"
         bindtap="switchLine"
         data-line="{{item}}">
-        {{item}}号线
+        <view class="sidebar-dot" style="background: {{lineColorMap[item] || '#E07A5F'}};"></view>
+        <text class="sidebar-text">{{item}}号线</text>
       </view>
     </scroll-view>
 
@@ -491,12 +498,18 @@
           data-filter="{{item.id}}">{{item.label}}</view>
       </view>
       <view wx:if="{{drawResult}}" class="draw-result-card {{drawShaking ? 'is-shaking' : ''}}">
+        <view class="ticket-washi-tape ticket-washi-tape--draw"></view>
         <view class="draw-result-top">
           <text class="draw-result-tag">{{drawResult.allCompleted ? '全网重温签' : '推荐目的地'}}</text>
           <text wx:if="{{drawResult.distanceText}}" class="draw-result-dist">{{drawResult.distanceText}}</text>
         </view>
         <text class="draw-result-name">{{drawResult.name}}</text>
         <text class="draw-result-lines">{{drawResult.lineText}}</text>
+        <view class="ticket-perforation ticket-perforation--draw">
+          <view class="ticket-notch ticket-notch--l"></view>
+          <view class="ticket-dash"></view>
+          <view class="ticket-notch ticket-notch--r"></view>
+        </view>
         <text class="draw-result-intro">{{drawResult.intro}}</text>
         <text wx:if="{{drawResult.isFallback}}" class="draw-result-fallback">当前筛选暂无未打卡站，已从全网为你抽取</text>
       </view>

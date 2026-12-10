@@ -160,7 +160,11 @@
 }
 
 .sheet-panel--journal .sheet-intro {
-  color: var(--text-primary, #3D3428);
+  color: var(--text-primary, #332B22);
+  background: var(--bg-page, #F8F6F2);
+  border: 1rpx dashed rgba(224, 122, 95, 0.3);
+  border-radius: 16rpx;
+  padding: 18rpx 20rpx;
 }
 
 .sheet-panel--night .sheet-intro {
@@ -333,13 +337,18 @@
 }
 
 .sheet-panel--journal .sheet-star-badge {
-  color: #9A6324;
-  background: rgba(226, 184, 87, 0.22);
+  color: #FFFFFF;
+  background: var(--gold, #E6A942);
+  border: 2rpx solid #FFFFFF;
+  border-radius: 10rpx;
+  box-shadow: 0 3rpx 8rpx rgba(230, 169, 66, 0.28);
+  transform: rotate(-1.5deg);
 }
 
 .sheet-panel--night .sheet-star-badge {
   color: #FFE9A8;
-  background: rgba(255, 233, 168, 0.16);
+  background: rgba(255, 233, 168, 0.18);
+  border: 1rpx solid rgba(255, 233, 168, 0.4);
 }
 
 .sheet-quiz-badge {
@@ -350,13 +359,18 @@
 }
 
 .sheet-panel--journal .sheet-quiz-badge {
-  color: #287D8C;
-  background: rgba(74, 178, 198, 0.16);
+  color: var(--success-dark, #3D8261);
+  background: var(--success-soft, rgba(79, 154, 118, 0.12));
+  border: 2rpx solid rgba(79, 154, 118, 0.45);
+  border-radius: 10rpx;
+  box-shadow: 0 3rpx 8rpx rgba(79, 154, 118, 0.14);
+  transform: rotate(1.5deg);
 }
 
 .sheet-panel--night .sheet-quiz-badge {
   color: #7CE8FF;
-  background: rgba(124, 232, 255, 0.16);
+  background: rgba(124, 232, 255, 0.18);
+  border: 1rpx solid rgba(124, 232, 255, 0.4);
 }
 
 .sheet-star-progress {

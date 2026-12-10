@@ -7,7 +7,7 @@ const achievementProgress = require('../../utils/achievementProgress.js');
 const progressStats = require('../../utils/progressStats.js');
 const nearestStationsUtil = require('../../utils/nearestStations.js');
 const { getDistance, formatDistance, isFarFromMetro } = require('../../utils/geo.js');
-const { formatLineLabel } = require('../../utils/lineLabels.js');
+const { formatLineLabel, LINE_COLORS } = require('../../utils/lineLabels.js');
 const backupUtil = require('../../utils/backup.js');
 const { evaluateUnlockedIds } = require('../../utils/achievementRules.js');
 const { statsSheetMethods } = require('./statsSheet.js');
@@ -218,6 +218,7 @@ Page({
     stations: [],
     currentLine: '1',
     currentLineLabel: '1号线',
+    lineColorMap: LINE_COLORS,
     lineKeys: [],
     checkedCount: 0,
     totalCount: 0,

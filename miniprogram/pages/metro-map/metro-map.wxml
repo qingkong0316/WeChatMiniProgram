@@ -98,6 +98,7 @@
           wx:for="{{recentTrail}}"
           wx:key="name"
           class="night-trail-card"
+          style="border-left: 4rpx solid {{item.lineColor}};"
           bindtap="onTrailTap"
           data-name="{{item.name}}">
           <view class="night-trail-top">
