@@ -1,6 +1,11 @@
 const { allLines } = require('../../data/lines.js');
 const { schematicLines, schematicStations } = require('../../data/metroSchematic.js');
+const shanghaiTerrain = require('../../data/shanghaiTerrain.js');
 const checkin = require('../../utils/checkin.js');
+const WORLD_BOUNDS = shanghaiTerrain.WORLD_BOUNDS;
+const TERRAIN_IMAGE_BOUNDS = shanghaiTerrain.TERRAIN_IMAGE_BOUNDS || WORLD_BOUNDS;
+const FOG_BOUNDS = TERRAIN_IMAGE_BOUNDS;
+const TERRAIN_IMAGE_SRC = '/images/map/shanghai-night-terrain.jpg';
 const metroMapState = require('../../utils/metroMapState.js');
 const renderer = require('../../utils/metroMapRenderer.js');
 const posterRenderer = require('../../utils/posterRenderer.js');
@@ -183,6 +188,9 @@ Page({
     showTrail: true,
     recentTrail: [],
     showSearchBar: false,
+    showPosterProgress: false,
+    posterProgress: 0,
+    posterStageText: '准备画布中…',
     searchQuery: '',
     searchResults: [],
     locatingUser: false,
@@ -284,6 +292,21 @@ Page({
 
   _stopAnimLoop() {},
 
+  _loadTerrainImage(canvas) {
+    if (!canvas || typeof canvas.createImage !== 'function' || this._terrainImage || this._terrainImageLoading) return;
+    this._terrainImageLoading = true;
+    const img = canvas.createImage();
+    img.onload = () => {
+      this._terrainImage = img;
+      this._terrainImageLoading = false;
+      this._scheduleDraw();
+    };
+    img.onerror = () => {
+      this._terrainImageLoading = false;
+    };
+    img.src = TERRAIN_IMAGE_SRC;
+  },
+
   _initCanvas() {
     this._canvasReady = false;
     wx.createSelectorQuery().select('#metroCanvas').fields({ node: true, size: true }).exec((res) => {
@@ -306,6 +329,7 @@ Page({
       this._canvas = canvas;
       this._ctx = ctx;
       this._canvasReady = true;
+      this._loadTerrainImage(canvas);
 
       if (this.data.filterLine) {
         this._fitToLine(this.data.filterLine);
@@ -700,7 +724,12 @@ Page({
     ctx.translate(this._offsetX, this._offsetY);
     ctx.scale(this._scale, this._scale);
 
-    // 0. 天文星盘外框与同心星轨
+    // 0. 上海及周边高清夜色地形底图（未加载完时以矢量离屏地形无缝兜底）+ 极淡中心星轨与指北针
+    if (this._terrainImage) {
+      renderer.drawTerrainLayer(ctx, this._terrainImage, TERRAIN_IMAGE_BOUNDS);
+    } else {
+      renderer.drawTerrainLayer(ctx, this._terrainCanvas, WORLD_BOUNDS);
+    }
     renderer.drawAstrolabeFrame(ctx, CONTENT_BOUNDS, ASTROLABE_ANCHOR);
 
     // 1. 暗银灰底轨（未点亮全统一成暗银灰；仅选中单线时克制透出该线轮廓）
@@ -717,16 +746,7 @@ Page({
       });
     }
 
-    // 2. 点亮区间透出线路彩色光轨（使用预计算缓存）
-    const litSegments = this._litSegments || [];
-    litSegments.forEach(seg => {
-      if (filterLine && seg.line.key !== filterLine) return;
-      if (hasTagFilter && (!matchFilter(seg.fromName) || !matchFilter(seg.toName))) return;
-      if (!seg.points.some(p => inView(p[0], p[1]))) return;
-      renderer.drawLitPathSegment(ctx, seg.line, seg.points, tick);
-    });
-
-    // 3. 未点亮站（统一暗银灰）
+    // 2. 未点亮站（统一暗银灰，置于迷雾层之下）
     const visibleStations = schematicStations.filter(st => inView(st.x, st.y));
     visibleStations.forEach(st => {
       if (checkedSet.has(st.name)) return;
@@ -735,6 +755,18 @@ Page({
       const subdued = (filterLine && !onLine) || (hasTagFilter && !matched);
       const emphasized = (!!filterLine && onLine && matched) || (hasTagFilter && matched && onLine);
       renderer.drawDarkStation(ctx, st, { emphasized, subdued });
+    });
+
+    // 3. 地铁区域专属战争迷雾层（仅罩住上海地铁网，周边清晰地貌不被遮挡）
+    renderer.drawFogLayer(ctx, this._fogCanvas, FOG_BOUNDS, filterLine ? 0.45 : 1);
+
+    // 4. 点亮区间透出线路彩色光轨（使用预计算缓存）
+    const litSegments = this._litSegments || [];
+    litSegments.forEach(seg => {
+      if (filterLine && seg.line.key !== filterLine) return;
+      if (hasTagFilter && (!matchFilter(seg.fromName) || !matchFilter(seg.toName))) return;
+      if (!seg.points.some(p => inView(p[0], p[1]))) return;
+      renderer.drawLitPathSegment(ctx, seg.line, seg.points, tick);
     });
 
     // 4. 点亮站点（统一星光金 & 双环星辉）
@@ -764,8 +796,18 @@ Page({
     }
     ctx.restore();
 
-    // 6. 站名显示规则：默认及中等倍率均保持纯净；仅在高倍率局部细看、或点击选中站时才稀疏显示
+    // 5b. 周边地理名称（东海 / 长江口 / 杭州湾 / 崇明岛等，中低倍率显示）
     const base = this._baseScale || 0.25;
+    renderer.drawTerrainLabels(ctx, shanghaiTerrain.TERRAIN_LABELS, {
+      scale: this._scale,
+      baseScale: base,
+      offsetX: this._offsetX,
+      offsetY: this._offsetY,
+      viewW: this._canvasW,
+      viewH: this._canvasH
+    });
+
+    // 6. 站名显示规则：默认及中等倍率均保持纯净；仅在高倍率局部细看、或点击选中站时才稀疏显示
     let labelPool = [];
     let maxLabels = 16;
     if (filterLine) {
@@ -986,6 +1028,16 @@ Page({
     });
     this._visitCountMap = visitCountMap;
     this._litSegments = renderer.buildLitSegments(schematicStations, checkedSet);
+    if (!this._terrainCanvas) {
+      this._terrainCanvas = renderer.buildTerrainCanvas(shanghaiTerrain);
+    }
+    this._fogCanvas = renderer.buildFogCanvas(
+      schematicStations,
+      checkedSet,
+      visitCountMap,
+      this._litSegments,
+      FOG_BOUNDS
+    );
     this._recentTrail = [...(this._records || [])]
       .sort((a, b) => (b.lastCheckInTime || b.checkInTime || 0) - (a.lastCheckInTime || a.checkInTime || 0))
       .slice(0, 8)
@@ -1050,16 +1102,20 @@ Page({
   onGeneratePoster() {
     if (this._posterBusy) return;
     this._posterBusy = true;
-    wx.showLoading({ title: '绘制星图中…', mask: true });
+    this.setData({
+      showPosterProgress: true,
+      posterProgress: 12,
+      posterStageText: '准备星夜画布…'
+    });
     wx.createSelectorQuery().in(this).select('#posterCanvas').fields({ node: true, size: true }).exec(res => {
       const node = res && res[0] && res[0].node;
       if (!node) {
         this._posterBusy = false;
-        wx.hideLoading();
+        this.setData({ showPosterProgress: false });
         wx.showToast({ title: '画布初始化失败', icon: 'none' });
         return;
       }
-      const dpr = 2;
+      const dpr = 1;
       const w = posterRenderer.POSTER_WIDTH;
       const h = posterRenderer.POSTER_HEIGHT;
       node.width = w * dpr;
@@ -1077,40 +1133,75 @@ Page({
       this._refreshOverlayCaches();
       const now = new Date();
       const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')} · 上海轨道交通`;
-      posterRenderer.drawSharePoster(ctx, {
-        width: w,
-        height: h,
-        records,
-        allLines,
-        schematicLines,
-        schematicStations,
-        unlockedCount,
-        quizPassedCount: this._quizPassedSet.size,
-        dateText,
-        visitCountMap: this._visitCountMap,
-        quizPassedSet: this._quizPassedSet
-      });
 
-      wx.canvasToTempFilePath({
-        canvas: node,
-        x: 0,
-        y: 0,
-        width: w,
-        height: h,
-        destWidth: w * dpr,
-        destHeight: h * dpr,
-        fileType: 'png',
-        success: (out) => {
-          this._posterBusy = false;
-          wx.hideLoading();
-          this.setData({ showPosterModal: true, posterTempPath: out.tempFilePath });
-        },
-        fail: () => {
-          this._posterBusy = false;
-          wx.hideLoading();
-          wx.showToast({ title: '海报导出失败', icon: 'none' });
-        }
-      });
+      const runPosterRender = (posterTerrainImg) => {
+        const posterState = posterRenderer.preparePosterState({
+          width: w,
+          height: h,
+          records,
+          allLines,
+          schematicLines,
+          schematicStations,
+          unlockedCount,
+          quizPassedCount: this._quizPassedSet.size,
+          dateText,
+          visitCountMap: this._visitCountMap,
+          quizPassedSet: this._quizPassedSet,
+          litSegments: this._litSegments,
+          terrainCanvas: posterTerrainImg || this._terrainCanvas,
+          fogCanvas: this._fogCanvas,
+          worldBounds: posterTerrainImg ? TERRAIN_IMAGE_BOUNDS : WORLD_BOUNDS,
+          fogBounds: FOG_BOUNDS
+        });
+
+        this.setData({ posterProgress: 28, posterStageText: '绘制星夜底图…' });
+        setTimeout(() => {
+          posterRenderer.drawPosterStep(ctx, 1, posterState);
+          this.setData({ posterProgress: 52, posterStageText: '铺陈地形与云雾…' });
+          setTimeout(() => {
+            posterRenderer.drawPosterStep(ctx, 2, posterState);
+            this.setData({ posterProgress: 78, posterStageText: '点亮星光与数据…' });
+            setTimeout(() => {
+              posterRenderer.drawPosterStep(ctx, 3, posterState);
+              this.setData({ posterProgress: 92, posterStageText: '正在生成图片…' });
+              wx.canvasToTempFilePath({
+                canvas: node,
+                x: 0,
+                y: 0,
+                width: w,
+                height: h,
+                destWidth: w * dpr,
+                destHeight: h * dpr,
+                fileType: 'jpg',
+                quality: 0.9,
+                success: (out) => {
+                  this._posterBusy = false;
+                  this.setData({
+                    showPosterProgress: false,
+                    posterProgress: 100,
+                    showPosterModal: true,
+                    posterTempPath: out.tempFilePath
+                  });
+                },
+                fail: () => {
+                  this._posterBusy = false;
+                  this.setData({ showPosterProgress: false });
+                  wx.showToast({ title: '海报导出失败', icon: 'none' });
+                }
+              });
+            }, 16);
+          }, 16);
+        }, 16);
+      };
+
+      if (typeof node.createImage === 'function') {
+        const pImg = node.createImage();
+        pImg.onload = () => runPosterRender(pImg);
+        pImg.onerror = () => runPosterRender(null);
+        pImg.src = TERRAIN_IMAGE_SRC;
+      } else {
+        runPosterRender(null);
+      }
     });
   },
 

@@ -138,6 +138,19 @@
 
   <canvas type="2d" id="posterCanvas" class="poster-hidden-canvas" />
 
+  <view wx:if="{{showPosterProgress}}" class="poster-overlay">
+    <view class="poster-progress-card">
+      <text class="poster-progress-title">正在绘制城市星图海报</text>
+      <view class="poster-progress-track">
+        <view class="poster-progress-fill" style="width: {{posterProgress}}%;"></view>
+      </view>
+      <view class="poster-progress-meta">
+        <text class="poster-progress-stage">{{posterStageText}}</text>
+        <text class="poster-progress-pct">{{posterProgress}}%</text>
+      </view>
+    </view>
+  </view>
+
   <view wx:if="{{showPosterModal}}" class="poster-overlay" catchtap="closePosterModal">
     <view class="poster-panel" catchtap="noop">
       <view class="poster-header">

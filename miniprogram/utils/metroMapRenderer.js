@@ -47,13 +47,13 @@ function drawNightSkyScreen(ctx, w, h, tick, options = {}) {
   const dimmed = !!options.dimmed;
   const grad = ctx.createLinearGradient(0, 0, 0, h);
   if (dimmed) {
-    grad.addColorStop(0, '#040611');
-    grad.addColorStop(0.55, '#080c20');
-    grad.addColorStop(1, '#0a0f22');
+    grad.addColorStop(0, '#040B1B');
+    grad.addColorStop(0.55, '#061229');
+    grad.addColorStop(1, '#081834');
   } else {
-    grad.addColorStop(0, '#050816');
-    grad.addColorStop(0.55, '#0b1028');
-    grad.addColorStop(1, '#0e142e');
+    grad.addColorStop(0, '#050F24');
+    grad.addColorStop(0.55, '#081836');
+    grad.addColorStop(1, '#0A1E42');
   }
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
@@ -502,34 +502,121 @@ function drawCornerConstellation(ctx, pts, nebulaCenter) {
   ctx.restore();
 }
 
-function drawRiverSilhouette(ctx) {
-  // 黄浦江与长江口极简水系暗纹（贴合上海真实地理方位，填补东侧与南侧空白）
-  const huangpu = [
-    [1380, 2430], [1560, 2120], [1690, 1820], [1760, 1520],
-    [1790, 1280], [1860, 1110], [1980, 960], [2120, 720], [2240, 380], [2340, 100]
-  ];
-  const yangtze = [
-    [1200, 50], [1780, 120], [2340, 260], [2780, 480], [3060, 680]
-  ];
+function tracePolygon(ctx, pts, toX, toY) {
+  if (!pts || pts.length < 3) return;
+  ctx.beginPath();
+  ctx.moveTo(toX(pts[0][0]), toY(pts[0][1]));
+  for (let i = 1; i < pts.length; i += 1) {
+    ctx.lineTo(toX(pts[i][0]), toY(pts[i][1]));
+  }
+  ctx.closePath();
+}
 
+function paintTerrainToContext(tctx, terrain, outW, outH) {
+  const b = terrain.WORLD_BOUNDS;
+  const bw = Math.max(1, b.maxX - b.minX);
+  const bh = Math.max(1, b.maxY - b.minY);
+  const sx = outW / bw;
+  const sy = outH / bh;
+  const toX = x => (x - b.minX) * sx;
+  const toY = y => (y - b.minY) * sy;
+
+  // 1. 深海夜色底图（东海 / 长江口 / 杭州湾）
+  const seaGrad = tctx.createLinearGradient(0, 0, outW, outH);
+  seaGrad.addColorStop(0, '#061128');
+  seaGrad.addColorStop(0.55, '#081836');
+  seaGrad.addColorStop(1, '#0B2046');
+  tctx.fillStyle = seaGrad;
+  tctx.fillRect(0, 0, outW, outH);
+
+  // 极淡航海经纬暗格与海面微纹
+  tctx.strokeStyle = 'rgba(120, 175, 240, 0.045)';
+  tctx.lineWidth = 1;
+  for (let x = 0; x <= outW; x += outW / 12) {
+    tctx.beginPath(); tctx.moveTo(x, 0); tctx.lineTo(x, outH); tctx.stroke();
+  }
+  for (let y = 0; y <= outH; y += outH / 10) {
+    tctx.beginPath(); tctx.moveTo(0, y); tctx.lineTo(outW, y); tctx.stroke();
+  }
+
+  // 2. 陆地与岛屿（清晰夜色石板蓝 + 近岸浅水柔光 + 明亮月光海岸线）
+  terrain.TERRAIN_LANDS.forEach(land => {
+    tracePolygon(tctx, land.points, toX, toY);
+    tctx.strokeStyle = 'rgba(74, 144, 224, 0.16)';
+    tctx.lineWidth = Math.max(5, 34 * sx);
+    tctx.stroke();
+    tctx.fillStyle = '#172544';
+    tctx.fill();
+    tctx.strokeStyle = 'rgba(142, 198, 250, 0.56)';
+    tctx.lineWidth = Math.max(1.3, 6.5 * sx);
+    tctx.stroke();
+  });
+
+  // 3. 湖泊（淀山湖 / 太湖 / 阳澄湖 / 滴水湖）
+  terrain.TERRAIN_LAKES.forEach(lake => {
+    tracePolygon(tctx, lake.points, toX, toY);
+    tctx.fillStyle = '#071B3E';
+    tctx.fill();
+    tctx.strokeStyle = 'rgba(130, 196, 252, 0.5)';
+    tctx.lineWidth = Math.max(1.2, 5.5 * sx);
+    tctx.stroke();
+  });
+
+  // 4. 市内与近郊水系（黄浦江 / 苏州河 / 大治河）
+  tctx.lineCap = 'round';
+  tctx.lineJoin = 'round';
+  terrain.TERRAIN_RIVERS.forEach(river => {
+    const pts = river.points;
+    if (!pts || pts.length < 2) return;
+    const drawPath = () => {
+      tctx.beginPath();
+      tctx.moveTo(toX(pts[0][0]), toY(pts[0][1]));
+      for (let i = 1; i < pts.length; i += 1) tctx.lineTo(toX(pts[i][0]), toY(pts[i][1]));
+      tctx.stroke();
+    };
+    tctx.strokeStyle = '#071A3C';
+    tctx.lineWidth = Math.max(2.5, (river.width || 14) * sx * 1.75);
+    drawPath();
+    tctx.strokeStyle = 'rgba(135, 198, 255, 0.44)';
+    tctx.lineWidth = Math.max(1.1, (river.width || 14) * sx * 0.3);
+    drawPath();
+  });
+}
+
+function buildTerrainCanvas(terrain) {
+  if (!terrain || typeof wx === 'undefined' || typeof wx.createOffscreenCanvas !== 'function') return null;
+  const W = 900;
+  const H = 1166;
+  const canvas = wx.createOffscreenCanvas({ type: '2d', width: W, height: H });
+  const tctx = canvas.getContext('2d');
+  if (!tctx) return null;
+  paintTerrainToContext(tctx, terrain, W, H);
+  return canvas;
+}
+
+function drawTerrainLayer(ctx, terrainCanvas, bounds) {
+  if (!terrainCanvas || !bounds) return;
+  ctx.drawImage(terrainCanvas, bounds.minX, bounds.minY, bounds.maxX - bounds.minX, bounds.maxY - bounds.minY);
+}
+
+function drawTerrainLabels(ctx, labels, options = {}) {
+  if (!Array.isArray(labels) || !labels.length) return;
+  const { scale = 1, baseScale = 1, offsetX = 0, offsetY = 0, viewW = 400, viewH = 700 } = options;
+  if (scale > baseScale * 2.4) return;
+  const fade = scale > baseScale * 1.7 ? Math.max(0, 1 - (scale - baseScale * 1.7) / (baseScale * 0.7)) : 1;
   ctx.save();
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-
-  // 柔和深海蓝水带
-  ctx.strokeStyle = '#3A78B8';
-  ctx.globalAlpha = 0.08;
-  ctx.lineWidth = 54;
-  strokePolyline(ctx, huangpu);
-  ctx.lineWidth = 110;
-  strokePolyline(ctx, yangtze);
-
-  // 极细星图岸线流光
-  ctx.strokeStyle = '#78B4E8';
-  ctx.globalAlpha = 0.14;
-  ctx.lineWidth = 2.2;
-  strokePolyline(ctx, huangpu);
-  strokePolyline(ctx, yangtze);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  labels.forEach(item => {
+    const sx = item.pos[0] * scale + offsetX;
+    const sy = item.pos[1] * scale + offsetY;
+    if (sx < -60 || sx > viewW + 60 || sy < -30 || sy > viewH + 30) return;
+    const isWater = item.kind === 'sea' || item.kind === 'lake';
+    ctx.font = isWater ? 'italic 13px serif' : '500 12px sans-serif';
+    ctx.fillStyle = isWater ? 'rgba(155, 206, 255, 0.68)' : 'rgba(218, 230, 252, 0.56)';
+    ctx.globalAlpha = fade;
+    ctx.fillText(item.text, sx, sy);
+  });
   ctx.restore();
 }
 
@@ -541,83 +628,21 @@ function drawAstrolabeFrame(ctx, bounds, anchor) {
   if (w <= 0 || h <= 0) return;
 
   ctx.save();
-  // 1. 外框与内细框
-  ctx.strokeStyle = '#FFE9A8';
-  ctx.globalAlpha = 0.14;
-  ctx.lineWidth = 2.5;
-  ctx.strokeRect(minX, minY, w, h);
-
-  ctx.globalAlpha = 0.08;
-  ctx.lineWidth = 1.2;
-  ctx.strokeRect(minX + 18, minY + 18, w - 36, h - 36);
-
-  // 2. 四角 L 型天文刻度准星
-  const corner = 46;
-  ctx.globalAlpha = 0.36;
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  ctx.moveTo(minX, minY + corner); ctx.lineTo(minX, minY); ctx.lineTo(minX + corner, minY);
-  ctx.moveTo(maxX - corner, minY); ctx.lineTo(maxX, minY); ctx.lineTo(maxX, minY + corner);
-  ctx.moveTo(minX, maxY - corner); ctx.lineTo(minX, maxY); ctx.lineTo(minX + corner, maxY);
-  ctx.moveTo(maxX - corner, maxY); ctx.lineTo(maxX, maxY); ctx.lineTo(maxX, maxY - corner);
-  ctx.stroke();
-
-  // 3. 剪裁框内绘制水系暗纹、同心星轨、天文刻度、放射经线与四角星座
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(minX + 18, minY + 18, w - 36, h - 36);
-  ctx.clip();
-
-  drawRiverSilhouette(ctx);
-
+  // 去掉孤立的矩形硬外框，仅保留轻柔的中心星轨暗纹与指北针
   const cx = anchor ? anchor.x : (minX + w / 2);
   const cy = anchor ? anchor.y : (minY + h / 2);
 
-  // 8 向极淡星象经线
-  ctx.strokeStyle = '#9EB4DC';
-  ctx.globalAlpha = 0.055;
-  ctx.lineWidth = 1.2;
-  for (let i = 0; i < 8; i += 1) {
-    const rad = (Math.PI * i) / 4;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(rad) * 160, cy + Math.sin(rad) * 160);
-    ctx.lineTo(cx + Math.cos(rad) * 1850, cy + Math.sin(rad) * 1850);
-    ctx.stroke();
-  }
-
-  // 同心星轨弧 + 刻度齿
-  ctx.setLineDash([12, 16]);
+  ctx.setLineDash([12, 18]);
   ctx.strokeStyle = '#B8C8EC';
-  ctx.globalAlpha = 0.09;
-  ctx.lineWidth = 1.6;
-  [480, 960, 1440].forEach(r => {
+  ctx.globalAlpha = 0.06;
+  ctx.lineWidth = 1.4;
+  [520, 1040, 1560].forEach(r => {
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
   });
   ctx.setLineDash([]);
 
-  ctx.globalAlpha = 0.16;
-  ctx.strokeStyle = '#FFE9A8';
-  ctx.lineWidth = 1.5;
-  for (let deg = 0; deg < 360; deg += 10) {
-    const rad = (deg * Math.PI) / 180;
-    const len = deg % 30 === 0 ? 18 : 9;
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(rad) * 960, cy + Math.sin(rad) * 960);
-    ctx.lineTo(cx + Math.cos(rad) * (960 + len), cy + Math.sin(rad) * (960 + len));
-    ctx.stroke();
-  }
-
-  // 四角主题星座图案填充空白角落
-  drawCornerConstellation(ctx, [[160, 320], [260, 260], [380, 330], [450, 440], [560, 470], [520, 580], [410, 540]], { x: 340, y: 420, r: 260 });
-  drawCornerConstellation(ctx, [[180, 1980], [290, 2060], [240, 2190], [390, 2240], [480, 2130]], { x: 320, y: 2120, r: 240 });
-  drawCornerConstellation(ctx, [[2620, 260], [2760, 320], [2860, 440], [2740, 560], [2600, 480], [2760, 320]], { x: 2740, y: 420, r: 250 });
-  drawCornerConstellation(ctx, [[2680, 1820], [2810, 1740], [2900, 1880], [2840, 2040], [2690, 2110]], { x: 2780, y: 1940, r: 240 });
-
-  ctx.restore();
-
-  // 4. 右上角极简指北针 N
   const nx = maxX - 58;
   const ny = minY + 62;
   ctx.globalAlpha = 0.34;
@@ -640,6 +665,198 @@ function drawAstrolabeFrame(ctx, bounds, anchor) {
   ctx.restore();
 }
 
+function buildFogCanvas(schematicStations, checkedSet, visitCountMap, litSegments, bounds) {
+  if (typeof wx === 'undefined' || typeof wx.createOffscreenCanvas !== 'function') return null;
+  const FOG_W = 640;
+  const FOG_H = 852;
+  const canvas = wx.createOffscreenCanvas({ type: '2d', width: FOG_W, height: FOG_H });
+  const fctx = canvas.getContext('2d');
+  if (!fctx) return null;
+
+  const bw = Math.max(1, bounds.maxX - bounds.minX);
+  const bh = Math.max(1, bounds.maxY - bounds.minY);
+  const sx = FOG_W / bw;
+  const sy = FOG_H / bh;
+  const toFx = x => (x - bounds.minX) * sx;
+  const toFy = y => (y - bounds.minY) * sy;
+
+  // 1. 构建“中心略浓、向外自然渐薄”的云层基础遮罩
+  fctx.clearRect(0, 0, FOG_W, FOG_H);
+  const stampMask = (wx, wy, worldR, peakAlpha = 0.85) => {
+    const cx = toFx(wx);
+    const cy = toFy(wy);
+    const r = worldR * sx;
+    const g = fctx.createRadialGradient(cx, cy, r * 0.12, cx, cy, r);
+    g.addColorStop(0, `rgba(255, 255, 255, ${peakAlpha})`);
+    g.addColorStop(0.5, `rgba(255, 255, 255, ${(peakAlpha * 0.52).toFixed(2)})`);
+    g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    fctx.fillStyle = g;
+    fctx.beginPath();
+    fctx.arc(cx, cy, r, 0, Math.PI * 2);
+    fctx.fill();
+  };
+
+  // 广域中心柔和渐薄晕染（消除中间一坨与四周的断层）
+  stampMask(1500, 1280, 2250, 0.56);
+  schematicLines.forEach(line => {
+    const pts = line.points;
+    if (!pts || pts.length < 2) return;
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const [x1, y1] = pts[i];
+      const [x2, y2] = pts[i + 1];
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      const steps = Math.max(1, Math.ceil(dist / 120));
+      for (let s = 0; s <= steps; s += 1) {
+        const t = s / steps;
+        stampMask(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 285, 0.78);
+      }
+    }
+  });
+
+  // 2. 填入更丰厚饱满的夜空云雾底色与翻涌云絮
+  fctx.globalCompositeOperation = 'source-in';
+  fctx.fillStyle = 'rgba(8, 15, 36, 0.74)';
+  fctx.fillRect(0, 0, FOG_W, FOG_H);
+
+  fctx.globalCompositeOperation = 'source-atop';
+  let seed = 137;
+  const rand = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 62; i += 1) {
+    const cx = rand() * FOG_W;
+    const cy = rand() * FOG_H;
+    const rx = (0.075 + rand() * 0.14) * FOG_W;
+    const ry = rx * (0.44 + rand() * 0.3);
+    fctx.save();
+    fctx.translate(cx, cy);
+    fctx.rotate((rand() - 0.5) * 0.8);
+    fctx.scale(1, ry / rx);
+    const darkCloud = fctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
+    darkCloud.addColorStop(0, 'rgba(5, 10, 26, 0.46)');
+    darkCloud.addColorStop(1, 'rgba(5, 10, 26, 0)');
+    fctx.fillStyle = darkCloud;
+    fctx.beginPath();
+    fctx.arc(0, 0, rx, 0, Math.PI * 2);
+    fctx.fill();
+    fctx.restore();
+  }
+  for (let i = 0; i < 96; i += 1) {
+    const cx = rand() * FOG_W;
+    const cy = rand() * FOG_H;
+    const rx = (0.05 + rand() * 0.095) * FOG_W;
+    const ry = rx * (0.35 + rand() * 0.28);
+    fctx.save();
+    fctx.translate(cx, cy);
+    fctx.rotate((rand() - 0.5) * 0.9);
+    fctx.scale(1, ry / rx);
+    const wisp = fctx.createRadialGradient(0, -rx * 0.1, rx * 0.04, 0, 0, rx);
+    wisp.addColorStop(0, 'rgba(170, 204, 254, 0.30)');
+    wisp.addColorStop(0.5, 'rgba(112, 150, 218, 0.14)');
+    wisp.addColorStop(1, 'rgba(112, 150, 218, 0)');
+    fctx.fillStyle = wisp;
+    fctx.beginPath();
+    fctx.arc(0, 0, rx, 0, Math.PI * 2);
+    fctx.fill();
+    fctx.restore();
+  }
+
+  // 2b. 四周散落飘浮的小云朵（整体同步提厚，由中向边自然渐薄）
+  fctx.globalCompositeOperation = 'source-over';
+  const centerFx = toFx(1500);
+  const centerFy = toFy(1280);
+  const maxDist = Math.hypot(FOG_W * 0.65, FOG_H * 0.65);
+  for (let i = 0; i < 68; i += 1) {
+    const cx = (0.04 + rand() * 0.92) * FOG_W;
+    const cy = (0.04 + rand() * 0.92) * FOG_H;
+    const distRatio = Math.min(1, Math.hypot(cx - centerFx, cy - centerFy) / maxDist);
+    if (distRatio < 0.22) continue;
+    const fade = Math.max(0.32, 1 - distRatio * 0.68);
+    const baseRx = (0.032 + rand() * 0.056) * FOG_W;
+    const baseRy = baseRx * (0.38 + rand() * 0.26);
+    const rot = (rand() - 0.5) * 0.65;
+    for (let p = 0; p < 3; p += 1) {
+      const ox = (p - 1) * baseRx * 0.48;
+      const oy = (p === 1 ? -baseRy * 0.22 : baseRy * 0.1);
+      const rx = baseRx * (p === 1 ? 1.0 : 0.74);
+      const ry = baseRy * (p === 1 ? 1.0 : 0.8);
+      fctx.save();
+      fctx.translate(cx + ox, cy + oy);
+      fctx.rotate(rot);
+      fctx.scale(1, ry / rx);
+      const puff = fctx.createRadialGradient(0, 0, rx * 0.05, 0, 0, rx);
+      puff.addColorStop(0, `rgba(174, 208, 254, ${(0.24 * fade).toFixed(3)})`);
+      puff.addColorStop(0.55, `rgba(114, 152, 218, ${(0.11 * fade).toFixed(3)})`);
+      puff.addColorStop(1, 'rgba(114, 152, 218, 0)');
+      fctx.fillStyle = puff;
+      fctx.beginPath();
+      fctx.arc(0, 0, rx, 0, Math.PI * 2);
+      fctx.fill();
+      fctx.restore();
+    }
+  }
+
+  // 3. 干净柔和破云：移除脏黄边缘光晕，用宽柔平滑渐变溶出通透星光走廊
+  fctx.globalCompositeOperation = 'destination-out';
+  const carveSoft = (wx, wy, worldR) => {
+    const cx = toFx(wx);
+    const cy = toFy(wy);
+    const r = worldR * sx;
+    const g = fctx.createRadialGradient(cx, cy, r * 0.06, cx, cy, r);
+    g.addColorStop(0, 'rgba(0, 0, 0, 1)');
+    g.addColorStop(0.35, 'rgba(0, 0, 0, 0.92)');
+    g.addColorStop(0.65, 'rgba(0, 0, 0, 0.45)');
+    g.addColorStop(0.88, 'rgba(0, 0, 0, 0.12)');
+    g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    fctx.fillStyle = g;
+    fctx.beginPath();
+    fctx.arc(cx, cy, r, 0, Math.PI * 2);
+    fctx.fill();
+  };
+
+  if (Array.isArray(litSegments) && litSegments.length) {
+    litSegments.forEach(seg => {
+      const pts = seg.points;
+      if (!pts || pts.length < 2) return;
+      for (let i = 0; i < pts.length - 1; i += 1) {
+        const [x1, y1] = pts[i];
+        const [x2, y2] = pts[i + 1];
+        const dist = Math.hypot(x2 - x1, y2 - y1);
+        const steps = Math.max(1, Math.ceil(dist / 65));
+        for (let s = 0; s <= steps; s += 1) {
+          const t = s / steps;
+          carveSoft(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 125);
+        }
+      }
+    });
+  }
+
+  schematicStations.forEach(st => {
+    if (!checkedSet.has(st.name)) return;
+    const visits = (visitCountMap && visitCountMap[st.name]) || 1;
+    const baseR = visits >= 10 ? 200 : (visits >= 3 ? 168 : 138);
+    carveSoft(st.x, st.y, baseR + (st.lines && st.lines.length > 1 ? 24 : 0));
+  });
+
+  fctx.globalCompositeOperation = 'source-over';
+  return canvas;
+}
+
+function drawFogLayer(ctx, fogCanvas, bounds, alpha = 1) {
+  if (!fogCanvas || alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(
+    fogCanvas,
+    bounds.minX,
+    bounds.minY,
+    bounds.maxX - bounds.minX,
+    bounds.maxY - bounds.minY
+  );
+  ctx.restore();
+}
+
 module.exports = {
   drawNightSkyScreen,
   drawAstrolabeFrame,
@@ -651,5 +868,10 @@ module.exports = {
   drawSelectedStationHighlight,
   drawVisibleStationLabels,
   buildLitSegments,
-  drawLitPathSegment
+  drawLitPathSegment,
+  buildTerrainCanvas,
+  drawTerrainLayer,
+  drawTerrainLabels,
+  buildFogCanvas,
+  drawFogLayer
 };

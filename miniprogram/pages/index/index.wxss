@@ -353,7 +353,8 @@ page {
 .progress-num {
   font-size: 22rpx;
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .progress-chevron {
@@ -387,50 +388,51 @@ page {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--accent);
+  background: linear-gradient(135deg, #E8876D 0%, #D96B4F 100%);
   color: #FFFFFF;
   font-size: 26rpx;
   font-weight: 600;
-  height: 72rpx;
+  height: 74rpx;
   line-height: normal;
   white-space: nowrap;
-  border-radius: 36rpx;
+  border-radius: 37rpx;
   margin: 0 !important;
   padding: 0 16rpx;
   border: none;
-  box-shadow: var(--shadow);
-  transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+  box-shadow: 0 6rpx 18rpx rgba(224, 122, 95, 0.24);
+  transition: background-color 0.3s ease, transform 0.14s ease, opacity 0.3s ease;
 }
 
 .btn-checkin-nearest:active {
-  transform: scale(0.98);
-  opacity: 0.92;
+  transform: scale(0.97);
+  opacity: 0.94;
 }
 
 .btn-checkin-nearest[disabled] {
-  background-color: var(--bg-muted) !important;
+  background: var(--bg-page) !important;
   color: var(--text-muted) !important;
   opacity: 1 !important;
   box-shadow: none;
-  border: 1rpx solid var(--border) !important;
+  border: 1.5rpx dashed rgba(139, 115, 85, 0.24) !important;
 }
 
 .btn-refresh {
   flex-shrink: 0;
-  background-color: transparent;
+  background-color: var(--bg-page);
   color: var(--text-secondary);
   font-size: 26rpx;
-  height: 72rpx;
-  line-height: 72rpx;
-  border-radius: 36rpx;
+  height: 74rpx;
+  line-height: 74rpx;
+  border-radius: 37rpx;
   padding: 0 28rpx;
   margin: 0 !important;
-  border: 1rpx solid var(--border);
-  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  border: none;
+  box-shadow: 0 2rpx 10rpx rgba(51, 43, 34, 0.05);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
 }
 
 .btn-refresh:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
   background-color: var(--bg-muted);
   color: var(--text-primary);
 }
@@ -498,10 +500,11 @@ page {
   align-items: center;
   gap: 12rpx;
   margin-bottom: 16rpx;
-  padding: 8rpx 16rpx;
+  padding: 10rpx 18rpx;
   background: var(--bg-surface);
-  border: 1rpx solid var(--border);
-  border-radius: 12rpx;
+  border: none;
+  border-radius: 999rpx;
+  box-shadow: var(--shadow);
 }
 
 .station-search-input {
@@ -1859,18 +1862,24 @@ page {
 }
 
 .search-scope-chip {
-  padding: 8rpx 18rpx;
+  padding: 8rpx 20rpx;
   font-size: 22rpx;
   color: var(--text-secondary);
-  background: var(--bg-muted);
+  background: var(--bg-surface);
   border-radius: 999rpx;
-  border: 1rpx solid var(--border-light);
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(51, 43, 34, 0.04);
+  transition: transform 0.12s ease;
+}
+
+.search-scope-chip:active {
+  transform: scale(0.96);
 }
 
 .search-scope-chip.active {
   color: var(--accent);
   background: var(--accent-soft);
-  border-color: rgba(193, 127, 89, 0.35);
+  border: 1.5rpx solid rgba(224, 122, 95, 0.4);
   font-weight: 600;
 }
 
@@ -2505,15 +2514,16 @@ page {
   align-items: center;
   gap: 14rpx;
   padding: 18rpx 20rpx;
-  border-radius: 14rpx;
+  border-radius: 16rpx;
   background: var(--bg-page);
-  border: 1.5rpx solid var(--border);
+  border: 1.5rpx solid transparent;
   font-size: 26rpx;
   color: var(--text-primary);
+  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 
 .quiz-opt:active {
-  opacity: 0.78;
+  transform: scale(0.98);
 }
 
 .quiz-opt.is-correct {
@@ -2552,13 +2562,15 @@ page {
 }
 
 .quiz-feedback.is-correct {
-  background: rgba(74, 178, 198, 0.12);
-  color: #216E7C;
+  background: var(--success-soft);
+  border: 1.5rpx dashed rgba(79, 154, 118, 0.45);
+  color: var(--success-dark);
 }
 
 .quiz-feedback.is-wrong {
-  background: rgba(184, 90, 78, 0.1);
-  color: #9E473D;
+  background: rgba(224, 122, 95, 0.1);
+  border: 1.5rpx dashed rgba(224, 122, 95, 0.45);
+  color: #B4523A;
 }
 
 .quiz-feedback-title {
@@ -2576,9 +2588,10 @@ page {
   margin-top: 20rpx;
   text-align: center;
   padding: 18rpx 0;
-  border-radius: 14rpx;
-  background: var(--accent);
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #E8876D 0%, #D96B4F 100%);
   color: #FFFFFF;
   font-size: 26rpx;
   font-weight: 600;
+  box-shadow: 0 6rpx 18rpx rgba(224, 122, 95, 0.24);
 }
